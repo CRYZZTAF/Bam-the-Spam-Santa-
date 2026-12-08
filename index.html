@@ -1174,18 +1174,18 @@ function endGame(won) {
   overlay.classList.remove('hidden');
   playMenuMusic();
 
-  // Добавляем кнопку "Бросить вызов"
+  // Экран проигрыша с кнопкой вызова
   mainMenu.innerHTML = `
     <h1>🎅 ИГРА ОКОНЧЕНА</h1>
     <p>Терпение лопнуло. Новый год под угрозой!</p>
     <p style="font-size:22px;color:#ffe66d;margin-top:14px;">Очки: ${score}<br>Время: ${Math.floor(gameTime)} сек</p>
     
-    <div class="menu-buttons" style="margin-top: 30px; gap: 15px;">
-      <button id="restartBtn" class="btn-img">
+    <div class="menu-buttons" style="margin-top: 20px; gap: 12px; width: 100%;">
+      <button id="restartBtn" class="btn-img" style="height: 80px;">
         <img src="sprites/igrat.png" alt="Ещё раз">
       </button>
-      <button id="challengeBtn" class="text-btn blue">📤 БРОСИТЬ ВЫЗОВ</button>
-      <button id="toMenuBtn" class="text-btn">В МЕНЮ</button>
+      <button id="challengeBtn" class="text-btn blue" style="width: 80%;">📤 БРОСИТЬ ВЫЗОВ</button>
+      <button id="toMenuBtn" class="text-btn" style="width: 80%;">В МЕНЮ</button>
     </div>
   `;
 
@@ -1196,23 +1196,19 @@ function endGame(won) {
   document.getElementById('challengeBtn').addEventListener('click', () => {
     playClick();
     
-    // Формируем ссылку с текущим счетом
-    const baseUrl = window.location.href.split('?')[0];
-    const challengeUrl = `${baseUrl}?challenger=${encodeURIComponent(playerNickname)}&score=${score}`;
+    // Текст с упоминанием бота
+    const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд? Играй тут: @spam_santa_game_bot`;
     
-    const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд?`;
-    
-    // Пытаемся использовать Web Share API (работает в Telegram и мобильных браузерах)
+    // Пытаемся использовать Web Share API
     if (navigator.share) {
       navigator.share({
         title: 'Вызов от Деда Мороза!',
-        text: text,
-        url: challengeUrl
+        text: text
       }).catch((error) => console.log('Ошибка шаринга:', error));
     } else {
-      // Если Web Share не поддерживается (например, на ПК), копируем в буфер
-      navigator.clipboard.writeText(text + " " + challengeUrl).then(() => {
-        showToast('Ссылка скопирована!', '#3498db');
+      // Если Web Share не поддерживается (ПК), копируем в буфер
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Текст скопирован!', '#3498db');
       }).catch(() => {
         showToast('Не удалось скопировать', '#e74c3c');
       });
@@ -1227,11 +1223,9 @@ window.addEventListener('load', () => {
   const scoreStr = urlParams.get('score');
 
   if (challenger && scoreStr) {
-    // Показываем плашку
     challengeBanner.innerHTML = `⚔️ Вызов от <b>${challenger}</b>!<br>Он набрал ${scoreStr} очков.<br>Побей его рекорд!`;
     challengeBanner.classList.add('show');
     
-    // Скрываем через 10 секунд
     setTimeout(() => {
       challengeBanner.classList.remove('show');
     }, 10000);
