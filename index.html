@@ -126,7 +126,7 @@
     top: 15px; right: 15px;
     display: flex; align-items: center; gap: 6px;
     z-index: 11;
-    margin-right: 50px; /* Отступ от кнопки паузы */
+    margin-right: 50px; 
   }
   .coin-widget img {
     width: 36px; height: 36px;
@@ -199,6 +199,7 @@
   }
   .text-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #000; }
   .text-btn.green { background: #2ecc71; }
+  .text-btn.blue { background: #3498db; }
 
   #overlay h1 {
     font-size: 26px; margin: 0 0 10px;
@@ -308,6 +309,17 @@
   .shop-item .buy-btn.bought { background: #7f8c8d; cursor: default; }
   .shop-item .buy-btn.not-enough { background: #e74c3c; }
 
+  /* --- ПЛАШКА ВЫЗОВА --- */
+  #challengeBanner {
+    position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+    background: rgba(230, 126, 34, 0.95);
+    border: 3px solid #000; border-radius: 12px;
+    padding: 10px 15px; color: #fff; font-weight: bold;
+    box-shadow: 0 4px 0 #000; z-index: 30; text-align: center;
+    display: none; pointer-events: none; width: 80%; max-width: 350px;
+  }
+  #challengeBanner.show { display: block; }
+
   .hidden { display: none !important; }
   
   #toast {
@@ -324,13 +336,15 @@
 <div id="gameWrap">
   <canvas id="canvas"></canvas>
   
+  <!-- Плашка вызова -->
+  <div id="challengeBanner"></div>
+
   <div id="ui" class="hidden">
     <div class="hud">
       <div class="lives" id="hudLives">❤❤❤</div>
       <div class="score" id="hudScore">0</div>
     </div>
     
-    <!-- Кнопка паузы -->
     <button id="pauseBtn">❚❚</button>
 
     <div class="btnRow">
@@ -467,7 +481,6 @@ const bgMusic = new Audio('Марина Девятова - Кабы Не Был�
 bgMusic.loop = true;
 bgMusic.preload = 'auto';
 
-// НОВАЯ МУЗЫКА ДЛЯ БОЯ
 const battleMusic = new Audio('Christmas_Song_-_Jingle_Bells_Time_77072086.mp3');
 battleMusic.loop = true;
 battleMusic.preload = 'auto';
@@ -650,6 +663,8 @@ const closeStatsBtn = document.getElementById('closeStatsBtn');
 const pauseModal = document.getElementById('pauseModal');
 const resumeBtn = document.getElementById('resumeBtn');
 const toMainMenuBtn = document.getElementById('toMainMenuBtn');
+
+const challengeBanner = document.getElementById('challengeBanner');
 
 let W = 0, H = 0, DPR = 1;
 
@@ -1159,6 +1174,7 @@ function endGame(won) {
   overlay.classList.remove('hidden');
   playMenuMusic();
 
+  // Добавляем кнопку "Бросить вызов"
   mainMenu.innerHTML = `
     <h1>🎅 ИГРА ОКОНЧЕНА</h1>
     <p>Терпение лопнуло. Новый год под угрозой!</p>
@@ -1168,13 +1184,59 @@ function endGame(won) {
       <button id="restartBtn" class="btn-img">
         <img src="sprites/igrat.png" alt="Ещё раз">
       </button>
+      <button id="challengeBtn" class="text-btn blue">📤 БРОСИТЬ ВЫЗОВ</button>
       <button id="toMenuBtn" class="text-btn">В МЕНЮ</button>
     </div>
   `;
 
   document.getElementById('restartBtn').addEventListener('click', startGame);
   document.getElementById('toMenuBtn').addEventListener('click', returnToMenu);
+  
+  // Логика вызова друга
+  document.getElementById('challengeBtn').addEventListener('click', () => {
+    playClick();
+    
+    // Формируем ссылку с текущим счетом
+    const baseUrl = window.location.href.split('?')[0];
+    const challengeUrl = `${baseUrl}?challenger=${encodeURIComponent(playerNickname)}&score=${score}`;
+    
+    const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд?`;
+    
+    // Пытаемся использовать Web Share API (работает в Telegram и мобильных браузерах)
+    if (navigator.share) {
+      navigator.share({
+        title: 'Вызов от Деда Мороза!',
+        text: text,
+        url: challengeUrl
+      }).catch((error) => console.log('Ошибка шаринга:', error));
+    } else {
+      // Если Web Share не поддерживается (например, на ПК), копируем в буфер
+      navigator.clipboard.writeText(text + " " + challengeUrl).then(() => {
+        showToast('Ссылка скопирована!', '#3498db');
+      }).catch(() => {
+        showToast('Не удалось скопировать', '#e74c3c');
+      });
+    }
+  });
 }
+
+// --- ОБРАБОТКА ВХОДЯЩЕГО ВЫЗОВА ---
+window.addEventListener('load', () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const challenger = urlParams.get('challenger');
+  const scoreStr = urlParams.get('score');
+
+  if (challenger && scoreStr) {
+    // Показываем плашку
+    challengeBanner.innerHTML = `⚔️ Вызов от <b>${challenger}</b>!<br>Он набрал ${scoreStr} очков.<br>Побей его рекорд!`;
+    challengeBanner.classList.add('show');
+    
+    // Скрываем через 10 секунд
+    setTimeout(() => {
+      challengeBanner.classList.remove('show');
+    }, 10000);
+  }
+});
 
 startBtn.addEventListener('click', startGame);
 
