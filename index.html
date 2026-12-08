@@ -41,7 +41,6 @@
   .hud .lives { color: #ff5a5a; letter-spacing: 2px; }
   .hud .score { color: #ffe66d; }
 
-  /* Кнопка паузы */
   #pauseBtn {
     position: absolute; top: 10px; right: 12px;
     width: 44px; height: 44px;
@@ -56,7 +55,6 @@
   }
   #pauseBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
   
-  /* --- КНОПКИ В ИГРЕ --- */
   .btnRow {
     position: absolute; bottom: 10px; left: 0; right: 0;
     display: flex; gap: 2px; padding: 0 4px; box-sizing: border-box;
@@ -75,17 +73,15 @@
     transform: scale(1.15); 
   }
 
-  /* --- ОВЕРЛЕЙ --- */
   #overlay {
     position: absolute; inset: 0;
     display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    background: rgba(0,0,0,.6);
+    background: transparent;
     color: #fff; text-align: center; padding: 15px;
     box-sizing: border-box; z-index: 10; pointer-events: auto;
   }
   
-  /* --- ПРОФИЛЬ --- */
   .profile-widget {
     position: absolute;
     top: 15px; left: 15px;
@@ -120,7 +116,6 @@
     transition: width 0.3s ease;
   }
 
-  /* --- МОНЕТЫ (СПРАВА) --- */
   .coin-widget {
     position: absolute;
     top: 15px; right: 15px;
@@ -138,7 +133,6 @@
     color: #ffe66d; text-shadow: 2px 2px 0 #000;
   }
 
-  /* --- КОНТЕЙНЕР ДЛЯ КНОПОК МЕНЮ --- */
   .menu-buttons {
     display: flex;
     flex-direction: column;
@@ -159,7 +153,6 @@
     height: 100%; width: auto; object-fit: contain;
   }
 
-  /* --- НАСТРОЙКИ, МАГАЗИН, ПАУЗА --- */
   .settings-panel, .shop-panel, .pause-panel {
     background: rgba(45, 27, 61, 0.95);
     border: 4px solid #000; border-radius: 16px;
@@ -206,8 +199,12 @@
     color: #ffe66d; text-shadow: 3px 3px 0 #000; line-height: 1.1;
   }
 
-  /* --- МОДАЛЬНЫЕ ОКНА --- */
-  #nicknameModal, #statsModal, #pauseModal {
+  #mainMenu {
+    position: relative;
+    z-index: 12;
+  }
+
+  #nicknameModal, #statsModal, #pauseModal, #locationMenu {
     position: absolute; inset: 0;
     background: rgba(0,0,0,0.85);
     display: flex; justify-content: center; align-items: center;
@@ -228,7 +225,6 @@
   .modal-btns { display: flex; gap: 10px; }
   .modal-btns button { flex: 1; font-size: 16px; padding: 10px; }
 
-  /* --- ТАБЛИЦА РЕКОРДОВ --- */
   .stats-table {
     width: 100%;
     border-collapse: collapse;
@@ -248,7 +244,6 @@
     border-bottom: 1px solid #333;
   }
 
-  /* --- СЕТКА МАГАЗИНА --- */
   .shop-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -309,7 +304,6 @@
   .shop-item .buy-btn.bought { background: #7f8c8d; cursor: default; }
   .shop-item .buy-btn.not-enough { background: #e74c3c; }
 
-  /* --- ПЛАШКА ВЫЗОВА --- */
   #challengeBanner {
     position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
     background: rgba(230, 126, 34, 0.95);
@@ -336,7 +330,6 @@
 <div id="gameWrap">
   <canvas id="canvas"></canvas>
   
-  <!-- Плашка вызова -->
   <div id="challengeBanner"></div>
 
   <div id="ui" class="hidden">
@@ -360,7 +353,6 @@
   </div>
 
   <div id="overlay">
-    <!-- ПРОФИЛЬ -->
     <div id="profileWidget" class="profile-widget">
       <div class="profile-name" id="uiNickname">Игрок</div>
       <div class="profile-level" id="uiLevel">Ур. 1</div>
@@ -369,7 +361,6 @@
       </div>
     </div>
 
-    <!-- МОНЕТЫ (СПРАВА) -->
     <div class="coin-widget">
       <img src="sprites/coin.png" alt="coin">
       <span class="coin-count" id="uiCoins">0</span>
@@ -391,7 +382,6 @@
       </div>
     </div>
     
-    <!-- ЭКРАН НАСТРОЕК -->
     <div id="settingsMenu" class="hidden">
       <img src="sprites/settings.png" class="settings-title" alt="Настройки">
       <div class="settings-panel">
@@ -404,7 +394,6 @@
       </div>
     </div>
 
-    <!-- ЭКРАН МАГАЗИНА -->
     <div id="shopMenu" class="hidden">
       <img src="sprites/shop.png" class="shop-title" alt="Магазин">
       <div class="shop-panel">
@@ -416,7 +405,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПАУЗЫ -->
   <div id="pauseModal" class="hidden">
     <div class="modal-content">
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">ПАУЗА</h2>
@@ -425,7 +413,15 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО СМЕНЫ НИКА -->
+  <div id="locationMenu" class="hidden">
+    <h1 style="font-size: 22px; color: #ffe66d; text-shadow: 2px 2px 0 #000;">Выбери локацию</h1>
+    <div class="menu-buttons" style="gap: 15px;">
+      <button id="btnLocDefault" class="text-btn green" style="width: 250px;">Обычная комната</button>
+      <button id="btnLocIce" class="text-btn blue" style="width: 250px;">Ледяная (10+ ур)</button>
+      <button id="btnLocBack" class="text-btn" style="width: 250px; background: #7f8c8d;">Назад</button>
+    </div>
+  </div>
+
   <div id="nicknameModal" class="hidden">
     <div class="modal-content">
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">Твой ник</h2>
@@ -437,7 +433,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО РЕКОРДОВ -->
   <div id="statsModal" class="hidden">
     <div class="modal-content">
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">🏆 Лучшие рекорды</h2>
@@ -461,7 +456,11 @@
 
 const SPRITES = {
   room: 'sprites/igra fon.png', 
+  iceFon: 'sprites/ice-fon.png',
   santa: 'sprites/moroz-idle.png',
+  iceSanta: 'sprites/ice-moroz.png',
+  iceYes: 'sprites/ice-yes.png',
+  iceNo: 'sprites/ice-no.png',
   gift1: 'sprites/podarok-1.png',
   gift2: 'sprites/podarok-2.png',
   gift3: 'sprites/podarok-3.png',
@@ -503,7 +502,6 @@ let playerLevel = parseInt(localStorage.getItem('santa_level')) || 1;
 let xpNeeded = 1000 + (playerLevel - 1) * 250;
 let playerCoins = parseInt(localStorage.getItem('santa_coins')) || 0;
 
-// Массив рекордов
 let topRecords = JSON.parse(localStorage.getItem('santa_records')) || [];
 
 // --- МАГАЗИН ---
@@ -575,7 +573,6 @@ function addCoins(amount) {
   updateProfileUI();
 }
 
-// --- ОБНОВЛЕНИЕ МАГАЗИНА ---
 function updateShopUI() {
   const grid = document.getElementById('shopGrid');
   if (!grid) return;
@@ -584,20 +581,12 @@ function updateShopUI() {
   SHOP_ITEMS.forEach(item => {
     const isBought = ownedItems.includes(item.id);
     const canAfford = playerCoins >= item.price;
-    
     const div = document.createElement('div');
     div.className = 'shop-item';
-    
     let btnClass = 'buy-btn';
     let btnText = 'Купить';
-    
-    if (isBought) {
-      btnClass += ' bought';
-      btnText = 'Куплено';
-    } else if (!canAfford) {
-      btnClass += ' not-enough';
-      btnText = 'Мало ❄️';
-    }
+    if (isBought) { btnClass += ' bought'; btnText = 'Куплено'; }
+    else if (!canAfford) { btnClass += ' not-enough'; btnText = 'Мало ❄️'; }
 
     div.innerHTML = `
       <img class="item-icon" src="sprites/${item.img}" alt="${item.name}">
@@ -626,7 +615,6 @@ function updateShopUI() {
   });
 }
 
-// --- КАНВАС И ЭЛЕМЕНТЫ ---
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const overlay = document.getElementById('overlay');
@@ -664,6 +652,11 @@ const pauseModal = document.getElementById('pauseModal');
 const resumeBtn = document.getElementById('resumeBtn');
 const toMainMenuBtn = document.getElementById('toMainMenuBtn');
 
+const locationMenu = document.getElementById('locationMenu');
+const btnLocDefault = document.getElementById('btnLocDefault');
+const btnLocIce = document.getElementById('btnLocIce');
+const btnLocBack = document.getElementById('btnLocBack');
+
 const challengeBanner = document.getElementById('challengeBanner');
 
 let W = 0, H = 0, DPR = 1;
@@ -683,6 +676,9 @@ resize();
 const STATE = { MENU: 0, PLAY: 1, OVER: 2, PAUSE: 3 };
 let state = STATE.MENU;
 
+const LOCATIONS = { DEFAULT: 'default', ICE: 'ice' };
+let currentLocation = LOCATIONS.DEFAULT;
+
 let lives = 3;
 let maxLives = 3;
 let score = 0;
@@ -691,7 +687,10 @@ let spawnTimer = 0;
 let baseSpawnInterval = 2.5; 
 let cards = [];
 let gifts = [];
+let iceObjects = [];
+let iceSpawnTimer = 0;
 let selectedCard = null;
+let selectedIceObj = null;
 let lastTime = 0;
 let shake = 0;
 let particles = [];
@@ -709,6 +708,12 @@ const santaFrameHeight = 256;
 const santaTotalFrames = 8;
 const santaFPS = 2;
 let santaAnimTime = 0;
+
+const iceSantaFrameWidth = 256;
+const iceSantaFrameHeight = 320;
+const iceSantaTotalFrames = 8;
+const iceSantaFPS = 2;
+let iceSantaAnimTime = 0;
 
 const roomFrameWidth = 1080;   
 const roomFrameHeight = 1919;  
@@ -734,6 +739,9 @@ const CARD_H = 162;
 const GIFT_W = 64;
 const GIFT_H = 64;
 
+const ICE_OBJ_W = 128; 
+const ICE_OBJ_H = 160;
+
 function randRange(a, b) { return a + Math.random() * (b - a); }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -742,10 +750,8 @@ class Card {
     this.isSpam = Math.random() < 0.5;
     this.isGirl = !this.isSpam && Math.random() < 0.5;
     this.text = this.isSpam ? pick(SPAM_TEXTS) : pick(LETTER_TEXTS);
-    
     this.w = CARD_W;
     this.h = CARD_H;
-    
     this.x = randRange(10, Math.max(11, W - this.w - 10));
     this.y = -this.h - 10;
     const chaos = Math.min(score / 100, 1);
@@ -759,24 +765,17 @@ class Card {
   }
   update(dt) {
     if (effectFreezeTime > 0) return; 
-
     let currentVy = this.baseVy;
     if (effectSlowFallTime > 0) currentVy *= 0.5;
     currentVy *= speedModifier;
-
     this.y += currentVy * dt;
     this.wobble += dt * 4;
     this.x += Math.sin(this.wobble) * 12 * dt * (score > 60 ? 1.6 : 1);
-    if (score < 100) {
-      this.x = Math.max(4, Math.min(W - this.w - 4, this.x));
-    }
-    if (this.y > H) {
-      this.gone = true;
-    }
+    if (score < 100) this.x = Math.max(4, Math.min(W - this.w - 4, this.x));
+    if (this.y > H) this.gone = true;
   }
   contains(px, py) {
-    return px >= this.x && px <= this.x + this.w &&
-           py >= this.y && py <= this.y + this.h;
+    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
   }
 }
 
@@ -798,8 +797,38 @@ class Gift {
     if (this.y > H) this.gone = true;
   }
   contains(px, py) {
-    return px >= this.x && px <= this.x + this.w &&
-           py >= this.y && py <= this.y + this.h;
+    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
+  }
+}
+
+class IceObject {
+  constructor() {
+    this.isGood = Math.random() < 0.5;
+    this.text = this.isGood ? pick(LETTER_TEXTS) : pick(SPAM_TEXTS);
+    this.w = ICE_OBJ_W;
+    this.h = ICE_OBJ_H;
+    this.x = randRange(10, Math.max(11, W - this.w - 10));
+    this.y = -this.h - 10;
+    const chaos = Math.min(score / 100, 1);
+    this.baseVy = randRange(60, 90) + chaos * randRange(50, 120);
+    this.wobble = Math.random() * Math.PI * 2;
+    this.gone = false;
+    this.selected = false;
+  }
+  update(dt) {
+    if (effectFreezeTime > 0) return;
+    let currentVy = this.baseVy;
+    if (effectSlowFallTime > 0) currentVy *= 0.5;
+    currentVy *= speedModifier;
+    this.y += currentVy * dt;
+    this.wobble += dt * 3;
+    this.x += Math.sin(this.wobble) * 15 * dt;
+    if (this.x < 0) this.x = 0;
+    if (this.x > W - this.w) this.x = W - this.w;
+    if (this.y > H) this.gone = true;
+  }
+  contains(px, py) {
+    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
   }
 }
 
@@ -812,72 +841,132 @@ function spawnGift() {
   gifts.push(new Gift());
 }
 
+function spawnIceObject() {
+  if (effectNoSpawnTime > 0) return;
+  iceObjects.push(new IceObject());
+}
+
 function selectCard(card) {
   if (selectedCard) selectedCard.selected = false;
+  if (selectedIceObj) { selectedIceObj.selected = false; selectedIceObj = null; }
   selectedCard = card;
   card.selected = true;
   playClick();
 }
 
-function doAction(action) {
-  if (state !== STATE.PLAY || !selectedCard) return;
+function selectIceObj(obj) {
+  if (selectedCard) { selectedCard.selected = false; selectedCard = null; }
+  if (selectedIceObj) selectedIceObj.selected = false;
+  selectedIceObj = obj;
+  obj.selected = true;
   playClick();
+}
 
-  const card = selectedCard;
-  const isLetter = !card.isSpam;
-  let correct = false;
+function doAction(action) {
+  if (state !== STATE.PLAY) return;
+  
+  if (currentLocation === LOCATIONS.DEFAULT) {
+    if (!selectedCard) return;
+    playClick();
 
-  if (action === 'reply') correct = isLetter;
-  else if (action === 'ban') correct = card.isSpam;
+    const card = selectedCard;
+    const isLetter = !card.isSpam;
+    let correct = false;
 
-  if (correct) {
-    let points = 10;
-    if (effectDoubleScoreTime > 0) points *= 2;
-    
-    score += points;
-    addXp(10);
-    
-    let coinsToAdd = 1;
-    if (ownedItems.includes('phone') && Math.random() < 0.15) {
-      coinsToAdd = 2;
-      showToast('+2 ❄️ 📱', '#9bffb0');
+    if (action === 'reply') correct = isLetter;
+    else if (action === 'ban') correct = card.isSpam;
+
+    if (correct) {
+      let points = 10;
+      if (effectDoubleScoreTime > 0) points *= 2;
+      score += points;
+      addXp(10);
+      let coinsToAdd = 1;
+      if (ownedItems.includes('phone') && Math.random() < 0.15) {
+        coinsToAdd = 2;
+        showToast('+2 ❄️ 📱', '#9bffb0');
+      } else {
+        showToast(`+${points} ✅`, '#9bffb0');
+      }
+      addCoins(coinsToAdd);
+      spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#9bffb0');
     } else {
-      showToast(`+${points} ✅`, '#9bffb0');
-    }
-    addCoins(coinsToAdd);
-    
-    spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#9bffb0');
-  } else {
-    let saved = false;
-    if (ownedItems.includes('cat') && !catSaveUsed && Math.random() < 0.2) {
-      saved = true;
-      catSaveUsed = true;
-      showToast('🐈 Кот спас!', '#f1c40f');
-      spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#f1c40f');
-    }
-
-    if (!saved) {
-      lives--;
-      shake = 12;
-      const msg = (action === 'ban' && isLetter) ? 'Ты забанил Машу! Она плачет!' :
-                  (action === 'reply' && card.isSpam) ? 'Отправил миллион мошенникам!' :
-                  'Ошибка!';
-      showToast(msg, '#ff6b6b');
-      spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#ff6b6b');
-      
-      if (lives === 1 && ownedItems.includes('kakao') && effectFreezeTime <= 0) {
-        effectFreezeTime = 5;
-        showToast('🥛 Время замерло!', '#9bffb0');
-        ownedItems = ownedItems.filter(i => i !== 'kakao');
-        localStorage.setItem('santa_owned', JSON.stringify(ownedItems));
-        updateShopUI();
+      let saved = false;
+      if (ownedItems.includes('cat') && !catSaveUsed && Math.random() < 0.2) {
+        saved = true;
+        catSaveUsed = true;
+        showToast('🐈 Кот спас!', '#f1c40f');
+        spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#f1c40f');
+      }
+      if (!saved) {
+        lives--;
+        shake = 12;
+        const msg = (action === 'ban' && isLetter) ? 'Ты забанил Машу! Она плачет!' : (action === 'reply' && card.isSpam) ? 'Отправил миллион мошенникам!' : 'Ошибка!';
+        showToast(msg, '#ff6b6b');
+        spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#ff6b6b');
+        if (lives === 1 && ownedItems.includes('kakao') && effectFreezeTime <= 0) {
+          effectFreezeTime = 5;
+          showToast('🥛 Время замерло!', '#9bffb0');
+          ownedItems = ownedItems.filter(i => i !== 'kakao');
+          localStorage.setItem('santa_owned', JSON.stringify(ownedItems));
+          updateShopUI();
+        }
       }
     }
-  }
 
-  cards = cards.filter(c => c !== card);
-  selectedCard = null;
-  card.alive = false;
+    cards = cards.filter(c => c !== card);
+    selectedCard = null;
+    card.alive = false;
+  } else {
+    if (!selectedIceObj) return;
+    playClick();
+
+    const obj = selectedIceObj;
+    let correct = false;
+    if (action === 'reply') correct = obj.isGood;
+    else if (action === 'ban') correct = !obj.isGood;
+
+    if (correct) {
+      let points = 10;
+      if (effectDoubleScoreTime > 0) points *= 2;
+      score += points;
+      addXp(10);
+      let coinsToAdd = 1;
+      if (ownedItems.includes('phone') && Math.random() < 0.15) {
+        coinsToAdd = 2;
+        showToast('+2 ❄️ 📱', '#9bffb0');
+      } else {
+        showToast(`+${points} ✅`, '#9bffb0');
+      }
+      addCoins(coinsToAdd);
+      spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#9bffb0');
+    } else {
+      let saved = false;
+      if (ownedItems.includes('cat') && !catSaveUsed && Math.random() < 0.2) {
+        saved = true;
+        catSaveUsed = true;
+        showToast('🐈 Кот спас!', '#f1c40f');
+        spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#f1c40f');
+      }
+      if (!saved) {
+        lives--;
+        shake = 12;
+        const msg = (action === 'ban' && obj.isGood) ? 'Ты забанил Машу! Она плачет!' : (action === 'reply' && !obj.isGood) ? 'Отправил миллион мошенникам!' : 'Ошибка!';
+        showToast(msg, '#ff6b6b');
+        spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#ff6b6b');
+        if (lives === 1 && ownedItems.includes('kakao') && effectFreezeTime <= 0) {
+          effectFreezeTime = 5;
+          showToast('🥛 Время замерло!', '#9bffb0');
+          ownedItems = ownedItems.filter(i => i !== 'kakao');
+          localStorage.setItem('santa_owned', JSON.stringify(ownedItems));
+          updateShopUI();
+        }
+      }
+    }
+
+    iceObjects = iceObjects.filter(o => o !== obj);
+    selectedIceObj = null;
+  }
 
   updateHUD();
   if (lives <= 0) endGame(false);
@@ -886,7 +975,6 @@ function doAction(action) {
 function collectGift(gift) {
   playClick();
   gifts = gifts.filter(g => g !== gift);
-  
   if (gift.type === 1) {
     effectNoSpawnTime = 10;
     showToast('🎁 Без писем 10 сек!', '#3498db');
@@ -909,16 +997,19 @@ function cardFell(card) {
   if (lives <= 0) endGame(false);
 }
 
+function iceObjFell(obj) {
+  lives--;
+  shake = 12;
+  showToast('Не успел! ❌', '#ff6b6b');
+  iceObjects = iceObjects.filter(o => o !== obj);
+  if (selectedIceObj === obj) selectedIceObj = null;
+  updateHUD();
+  if (lives <= 0) endGame(false);
+}
+
 function spawnParticles(x, y, color) {
   for (let i = 0; i < 12; i++) {
-    particles.push({
-      x, y,
-      vx: randRange(-120, 120),
-      vy: randRange(-160, -20),
-      life: 0.6,
-      color,
-      size: randRange(3, 6)
-    });
+    particles.push({ x, y, vx: randRange(-120, 120), vy: randRange(-160, -20), life: 0.6, color, size: randRange(3, 6) });
   }
 }
 
@@ -944,18 +1035,17 @@ function pointerPos(e) {
 canvas.addEventListener('pointerdown', (e) => {
   if (state !== STATE.PLAY) return;
   const p = pointerPos(e);
-  
   for (let i = gifts.length - 1; i >= 0; i--) {
-    if (gifts[i].contains(p.x, p.y)) {
-      collectGift(gifts[i]);
-      return;
-    }
+    if (gifts[i].contains(p.x, p.y)) { collectGift(gifts[i]); return; }
   }
 
-  for (let i = cards.length - 1; i >= 0; i--) {
-    if (cards[i].contains(p.x, p.y)) {
-      selectCard(cards[i]);
-      break;
+  if (currentLocation === LOCATIONS.DEFAULT) {
+    for (let i = cards.length - 1; i >= 0; i--) {
+      if (cards[i].contains(p.x, p.y)) { selectCard(cards[i]); break; }
+    }
+  } else {
+    for (let i = iceObjects.length - 1; i >= 0; i--) {
+      if (iceObjects[i].contains(p.x, p.y)) { selectIceObj(iceObjects[i]); break; }
     }
   }
   e.preventDefault();
@@ -965,12 +1055,20 @@ btnReply.addEventListener('click', () => doAction('reply'));
 btnBan.addEventListener('click', () => doAction('ban'));
 
 function updateButtons() {
-  const has = !!selectedCard && state === STATE.PLAY;
-  btnReply.disabled = !has;
-  btnBan.disabled = !has;
+  if (state !== STATE.PLAY) {
+    btnReply.disabled = true;
+    btnBan.disabled = true;
+    return;
+  }
+  if (currentLocation === LOCATIONS.DEFAULT) {
+    btnReply.disabled = !selectedCard;
+    btnBan.disabled = !selectedCard;
+  } else {
+    btnReply.disabled = !selectedIceObj;
+    btnBan.disabled = !selectedIceObj;
+  }
 }
 
-// --- УПРАВЛЕНИЕ ПАУЗОЙ ---
 pauseBtn.addEventListener('click', () => {
   if (state === STATE.PLAY) {
     state = STATE.PAUSE;
@@ -992,10 +1090,9 @@ resumeBtn.addEventListener('click', () => {
 toMainMenuBtn.addEventListener('click', () => {
   playClick();
   pauseModal.classList.add('hidden');
-  endGame(false); 
+  state = STATE.MENU;
+  returnToMenu();
 });
-
-// --- УПРАВЛЕНИЕ МЕНЮ ---
 
 volSlider.value = masterVolume;
 volSlider.addEventListener('input', (e) => {
@@ -1006,29 +1103,10 @@ volSlider.addEventListener('input', (e) => {
   localStorage.setItem('santa_vol', masterVolume);
 });
 
-settingsBtn.addEventListener('click', () => {
-  playClick();
-  mainMenu.classList.add('hidden');
-  settingsMenu.classList.remove('hidden');
-});
-
-shopBtn.addEventListener('click', () => {
-  playClick();
-  mainMenu.classList.add('hidden');
-  shopMenu.classList.remove('hidden');
-});
-
-backBtn.addEventListener('click', () => {
-  playClick();
-  settingsMenu.classList.add('hidden');
-  mainMenu.classList.remove('hidden');
-});
-
-shopBackBtn.addEventListener('click', () => {
-  playClick();
-  shopMenu.classList.add('hidden');
-  mainMenu.classList.remove('hidden');
-});
+settingsBtn.addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); settingsMenu.classList.remove('hidden'); });
+shopBtn.addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); shopMenu.classList.remove('hidden'); });
+backBtn.addEventListener('click', () => { playClick(); settingsMenu.classList.add('hidden'); mainMenu.classList.remove('hidden'); });
+shopBackBtn.addEventListener('click', () => { playClick(); shopMenu.classList.add('hidden'); mainMenu.classList.remove('hidden'); });
 
 resetBtn.addEventListener('click', () => {
   playClick();
@@ -1052,10 +1130,7 @@ profileWidget.addEventListener('click', () => {
   statsModal.classList.remove('hidden');
 });
 
-closeStatsBtn.addEventListener('click', () => {
-  playClick();
-  statsModal.classList.add('hidden');
-});
+closeStatsBtn.addEventListener('click', () => { playClick(); statsModal.classList.add('hidden'); });
 
 document.getElementById('uiNickname').addEventListener('click', (e) => {
   e.stopPropagation(); 
@@ -1076,21 +1151,61 @@ saveNickBtn.addEventListener('click', () => {
   playClick();
 });
 
-cancelNickBtn.addEventListener('click', () => {
-  nicknameModal.classList.add('hidden');
+cancelNickBtn.addEventListener('click', () => { nicknameModal.classList.add('hidden'); playClick(); });
+
+function openLocationMenu() {
   playClick();
+  mainMenu.classList.add('hidden');
+  locationMenu.classList.remove('hidden');
+  
+  if (playerLevel >= 10) {
+    btnLocIce.disabled = false;
+    btnLocIce.style.opacity = '1';
+    btnLocIce.innerText = 'Ледяная локация ❄️';
+  } else {
+    btnLocIce.disabled = true;
+    btnLocIce.style.opacity = '0.5';
+    btnLocIce.innerText = 'Ледяная (Нужен 10 ур)';
+  }
+}
+
+startBtn.addEventListener('click', openLocationMenu);
+
+btnLocDefault.addEventListener('click', () => {
+  playClick();
+  currentLocation = LOCATIONS.DEFAULT;
+  locationMenu.classList.add('hidden');
+  startGame();
 });
 
-// --- ЗАПУСК ИГРЫ И КОНЕЦ ---
+btnLocIce.addEventListener('click', () => {
+  playClick();
+  if (playerLevel >= 10) {
+    currentLocation = LOCATIONS.ICE;
+    locationMenu.classList.add('hidden');
+    startGame();
+  }
+});
+
+btnLocBack.addEventListener('click', () => {
+  playClick();
+  locationMenu.classList.add('hidden');
+  mainMenu.classList.remove('hidden');
+});
 
 function startGame() {
   playClick();
   stopMenuMusic();
   playBattleMusic(); 
   
+  // Возвращаем профиль и монеты
+  profileWidget.style.display = '';
+  document.querySelector('.coin-widget').style.display = '';
+
   overlay.classList.add('hidden');
   uiOverlay.classList.remove('hidden');
   pauseModal.classList.add('hidden');
+  locationMenu.classList.add('hidden');
 
   speedModifier = 1.0;
   if (ownedItems.includes('termos')) speedModifier *= 0.85;
@@ -1102,18 +1217,15 @@ function startGame() {
 
   score = 0;
   gameTime = 0; 
-  cards = [];
-  gifts = [];
-  selectedCard = null;
-  particles = [];
-  spawnTimer = 1.0;
-  baseSpawnInterval = 2.5;
-  shake = 0;
+  cards = []; gifts = []; iceObjects = [];
+  selectedCard = null; selectedIceObj = null; particles = [];
+  spawnTimer = 1.0; iceSpawnTimer = 1.0; baseSpawnInterval = 2.5; shake = 0;
   
-  effectNoSpawnTime = 0;
-  effectSlowFallTime = 0;
-  effectDoubleScoreTime = 0;
-  effectFreezeTime = 0;
+  effectNoSpawnTime = 0; effectSlowFallTime = 0; effectDoubleScoreTime = 0; effectFreezeTime = 0;
+
+  iceSantaAnimTime = 0;
+  santaAnimTime = 0;
+  roomAnimTime = 0;
   
   state = STATE.PLAY;
   updateHUD();
@@ -1126,42 +1238,61 @@ function returnToMenu() {
   stopBattleMusic();
   playMenuMusic();
   
+  // Возвращаем профиль и монеты
+  profileWidget.style.display = '';
+  document.querySelector('.coin-widget').style.display = '';
+
+  currentLocation = LOCATIONS.DEFAULT;
+  cards = [];
+  gifts = [];
+  iceObjects = [];
+  selectedCard = null;
+  selectedIceObj = null;
+  particles = [];
+  shake = 0;
+  canvas.style.transform = '';
+  
   mainMenu.innerHTML = `
     <h1>🎮 BAN THE SPAM, SANTA!</h1>
     <div class="menu-buttons">
-      <button id="startBtn" class="btn-img">
-        <img src="sprites/igrat.png" alt="Играть">
-      </button>
-      <button id="shopBtn" class="btn-img">
-        <img src="sprites/shop.png" alt="Магазин">
-      </button>
-      <button id="settingsBtn" class="btn-img">
-        <img src="sprites/settings.png" alt="Настройки">
-      </button>
+      <button id="startBtn" class="btn-img"><img src="sprites/igrat.png" alt="Играть"></button>
+      <button id="shopBtn" class="btn-img"><img src="sprites/shop.png" alt="Магазин"></button>
+      <button id="settingsBtn" class="btn-img"><img src="sprites/settings.png" alt="Настройки"></button>
     </div>
   `;
   
-  document.getElementById('startBtn').addEventListener('click', startGame);
-  document.getElementById('settingsBtn').addEventListener('click', () => {
-    playClick();
-    mainMenu.classList.add('hidden');
-    settingsMenu.classList.remove('hidden');
-  });
-  document.getElementById('shopBtn').addEventListener('click', () => {
-    playClick();
-    mainMenu.classList.add('hidden');
-    shopMenu.classList.remove('hidden');
-  });
+  document.getElementById('startBtn').addEventListener('click', openLocationMenu);
+  document.getElementById('settingsBtn').addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); settingsMenu.classList.remove('hidden'); });
+  document.getElementById('shopBtn').addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); shopMenu.classList.remove('hidden'); });
   
   overlay.classList.remove('hidden');
+  mainMenu.classList.remove('hidden');
+  settingsMenu.classList.add('hidden');
+  shopMenu.classList.add('hidden');
   uiOverlay.classList.add('hidden');
+  
+  updateProfileUI();
+  
   state = STATE.MENU;
+  lastTime = performance.now();
 }
 
+// === ЕДИНОЕ ОКНО ПОРАЖЕНИЯ ===
 function endGame(won) {
   state = STATE.OVER;
   stopBattleMusic(); 
-  
+
+  // Очистка игровых объектов
+  selectedCard = null;
+  selectedIceObj = null;
+  cards = [];
+  iceObjects = [];
+  gifts = [];
+  particles = [];
+  shake = 0;
+  canvas.style.transform = '';
+
+  // Сохранение рекорда
   if (score > 0) {
     topRecords.push({ score: score, time: Math.floor(gameTime) });
     topRecords.sort((a, b) => b.score - a.score);
@@ -1169,54 +1300,74 @@ function endGame(won) {
     localStorage.setItem('santa_records', JSON.stringify(topRecords));
   }
 
+  // Скрываем игровой UI и модалки
   uiOverlay.classList.add('hidden');
   pauseModal.classList.add('hidden');
+  settingsMenu.classList.add('hidden');
+  shopMenu.classList.add('hidden');
+  locationMenu.classList.add('hidden');
+
+  // Скрываем профиль и монеты — они не нужны на экране поражения
+  profileWidget.style.display = 'none';
+  document.querySelector('.coin-widget').style.display = 'none';
+
+  // Показываем оверлей
   overlay.classList.remove('hidden');
   playMenuMusic();
 
-  // Экран проигрыша с кнопкой вызова
+  // Обновляем содержимое меню
   mainMenu.innerHTML = `
     <h1>🎅 ИГРА ОКОНЧЕНА</h1>
     <p>Терпение лопнуло. Новый год под угрозой!</p>
     <p style="font-size:22px;color:#ffe66d;margin-top:14px;">Очки: ${score}<br>Время: ${Math.floor(gameTime)} сек</p>
-    
     <div class="menu-buttons" style="margin-top: 20px; gap: 12px; width: 100%;">
-      <button id="restartBtn" class="btn-img" style="height: 80px;">
-        <img src="sprites/igrat.png" alt="Ещё раз">
-      </button>
+      <button id="restartBtn" class="btn-img" style="height: 80px;"><img src="sprites/igrat.png" alt="Ещё раз"></button>
       <button id="challengeBtn" class="text-btn blue" style="width: 80%;">📤 БРОСИТЬ ВЫЗОВ</button>
       <button id="toMenuBtn" class="text-btn" style="width: 80%;">В МЕНЮ</button>
     </div>
   `;
+  mainMenu.classList.remove('hidden');
 
-  document.getElementById('restartBtn').addEventListener('click', startGame);
-  document.getElementById('toMenuBtn').addEventListener('click', returnToMenu);
-  
-  // Логика вызова друга
-  document.getElementById('challengeBtn').addEventListener('click', () => {
-    playClick();
-    
-    // Текст с упоминанием бота
-    const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд? Играй тут: @spam_santa_game_bot`;
-    
-    // Пытаемся использовать Web Share API
-    if (navigator.share) {
-      navigator.share({
-        title: 'Вызов от Деда Мороза!',
-        text: text
-      }).catch((error) => console.log('Ошибка шаринга:', error));
-    } else {
-      // Если Web Share не поддерживается (ПК), копируем в буфер
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Текст скопирован!', '#3498db');
-      }).catch(() => {
-        showToast('Не удалось скопировать', '#e74c3c');
+  // === ВАЖНО: вешаем обработчики после того, как DOM обновился ===
+  setTimeout(() => {
+    const restartBtn = document.getElementById('restartBtn');
+    const challengeBtn = document.getElementById('challengeBtn');
+    const toMenuBtn = document.getElementById('toMenuBtn');
+
+    if (restartBtn) {
+      restartBtn.addEventListener('click', () => {
+        playClick();
+        profileWidget.style.display = '';
+        document.querySelector('.coin-widget').style.display = '';
+        startGame();
       });
     }
-  });
+
+    if (toMenuBtn) {
+      toMenuBtn.addEventListener('click', () => {
+        playClick();
+        profileWidget.style.display = '';
+        document.querySelector('.coin-widget').style.display = '';
+        returnToMenu();
+      });
+    }
+
+    if (challengeBtn) {
+      challengeBtn.addEventListener('click', () => {
+        playClick();
+        const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд? Играй тут: @spam_santa_game_bot`;
+        if (navigator.share) {
+          navigator.share({ title: 'Вызов от Деда Мороза!', text: text }).catch((error) => console.log('Ошибка шаринга:', error));
+        } else {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast('Текст скопирован!', '#3498db'))
+            .catch(() => showToast('Не удалось скопировать', '#e74c3c'));
+        }
+      });
+    }
+  }, 0);
 }
 
-// --- ОБРАБОТКА ВХОДЯЩЕГО ВЫЗОВА ---
 window.addEventListener('load', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const challenger = urlParams.get('challenger');
@@ -1225,41 +1376,78 @@ window.addEventListener('load', () => {
   if (challenger && scoreStr) {
     challengeBanner.innerHTML = `⚔️ Вызов от <b>${challenger}</b>!<br>Он набрал ${scoreStr} очков.<br>Побей его рекорд!`;
     challengeBanner.classList.add('show');
-    
-    setTimeout(() => {
-      challengeBanner.classList.remove('show');
-    }, 10000);
+    setTimeout(() => challengeBanner.classList.remove('show'), 10000);
   }
 });
 
-startBtn.addEventListener('click', startGame);
-
-// --- ОТРИСОВКА ИГРЫ ---
+// --- ОТРИСОВКА ---
 
 let snowflakes = [];
 function initSnow() {
   snowflakes = [];
   for (let i = 0; i < 40; i++) {
-    snowflakes.push({
-      x: Math.random() * W, y: Math.random() * H,
-      r: randRange(1.5, 3.5), vy: randRange(15, 45), vx: randRange(-8, 8)
-    });
+    snowflakes.push({ x: Math.random() * W, y: Math.random() * H, r: randRange(1.5, 3.5), vy: randRange(15, 45), vx: randRange(-8, 8) });
   }
 }
 
-function drawBackground(dt) {
-  if (images.room && images.room.complete) {
-    roomAnimTime += dt;
-    const frame = Math.floor(roomAnimTime * roomFPS) % roomTotalFrames;
-    const sx = frame * roomFrameWidth;
+function drawMenuBackground(dt) {
+  const bgImg = images.room;
+  if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
     const scale = Math.max(W / roomFrameWidth, H / roomFrameHeight);
     const dw = roomFrameWidth * scale;
     const dh = roomFrameHeight * scale;
     const dx = (W - dw) / 2;
     const dy = (H - dh) / 2;
-    ctx.drawImage(images.room, sx, 0, roomFrameWidth, roomFrameHeight, dx, dy, dw, dh);
+    ctx.drawImage(bgImg, 0, 0, roomFrameWidth, roomFrameHeight, dx, dy, dw, dh);
   } else {
     ctx.fillStyle = '#3a2a4d';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  for (const s of snowflakes) {
+    s.y += s.vy * dt; s.x += s.vx * dt;
+    if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
+    ctx.fillStyle = 'rgba(255,255,255,.4)';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  if (images.santa && images.santa.complete) {
+    santaAnimTime += dt;
+    const frame = Math.floor(santaAnimTime * santaFPS) % santaTotalFrames;
+    const sx = frame * santaFrameWidth;
+    const scaleFactor = 1.2;
+    const drawW = santaFrameWidth * scaleFactor;
+    const drawH = santaFrameHeight * scaleFactor;
+    const drawX = W * 0.5 - drawW / 2;
+    const drawY = H * 0.72 - drawH / 2;
+    ctx.drawImage(images.santa, sx, 0, santaFrameWidth, santaFrameHeight, drawX, drawY, drawW, drawH);
+  }
+}
+
+function drawBackground(dt) {
+  let bgImg = currentLocation === LOCATIONS.ICE ? images.iceFon : images.room;
+  
+  if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+    if (currentLocation === LOCATIONS.DEFAULT) {
+      roomAnimTime += dt;
+      const frame = Math.floor(roomAnimTime * roomFPS) % roomTotalFrames;
+      const sx = frame * roomFrameWidth;
+      const scale = Math.max(W / roomFrameWidth, H / roomFrameHeight);
+      const dw = roomFrameWidth * scale;
+      const dh = roomFrameHeight * scale;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) / 2;
+      ctx.drawImage(bgImg, sx, 0, roomFrameWidth, roomFrameHeight, dx, dy, dw, dh);
+    } else {
+      const scale = Math.max(W / 1080, H / 1919);
+      const dw = 1080 * scale;
+      const dh = 1919 * scale;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) / 2;
+      ctx.drawImage(bgImg, dx, dy, dw, dh);
+    }
+  } else {
+    ctx.fillStyle = currentLocation === LOCATIONS.ICE ? '#1a2a4a' : '#3a2a4d';
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -1274,16 +1462,29 @@ function drawBackground(dt) {
 }
 
 function drawSantaSprite(dt) {
-  if (!images.santa || !images.santa.complete) return;
-  santaAnimTime += dt;
-  const frame = Math.floor(santaAnimTime * santaFPS) % santaTotalFrames;
-  const sx = frame * santaFrameWidth;
+  let santaImg = currentLocation === LOCATIONS.ICE ? images.iceSanta : images.santa;
+  if (!santaImg || !santaImg.complete) return;
+  
+  let frameW, frameH, totalFrames, fps;
+  if (currentLocation === LOCATIONS.ICE) {
+    frameW = iceSantaFrameWidth; frameH = iceSantaFrameHeight; totalFrames = iceSantaTotalFrames; fps = iceSantaFPS;
+    iceSantaAnimTime += dt;
+  } else {
+    frameW = santaFrameWidth; frameH = santaFrameHeight; totalFrames = santaTotalFrames; fps = santaFPS;
+    santaAnimTime += dt;
+  }
+  
+  let animTime = currentLocation === LOCATIONS.ICE ? iceSantaAnimTime : santaAnimTime;
+  const frame = Math.floor(animTime * fps) % totalFrames;
+  const sx = frame * frameW;
+  
   const scaleFactor = 1.2; 
-  const drawW = santaFrameWidth * scaleFactor;
-  const drawH = santaFrameHeight * scaleFactor;
+  const drawW = frameW * scaleFactor;
+  const drawH = frameH * scaleFactor;
   const drawX = W * 0.5 - drawW / 2;
   const drawY = H * 0.72 - drawH / 2; 
-  ctx.drawImage(images.santa, sx, 0, santaFrameWidth, santaFrameHeight, drawX, drawY, drawW, drawH);
+  
+  ctx.drawImage(santaImg, sx, 0, frameW, frameH, drawX, drawY, drawW, drawH);
 }
 
 function drawCard(c) {
@@ -1296,30 +1497,20 @@ function drawCard(c) {
   let textShadow = '#000';
 
   if (!c.isSpam) {
-    if (c.isGirl) {
-      img = images.cardLetterGirl;
-      textColor = '#d81b60'; 
-      textShadow = '#fff';
-    } else {
-      img = images.cardLetterBoy;
-      textColor = '#fff'; 
-      textShadow = '#000';
-    }
+    if (c.isGirl) { img = images.cardLetterGirl; textColor = '#d81b60'; textShadow = '#fff'; }
+    else { img = images.cardLetterBoy; textColor = '#fff'; textShadow = '#000'; }
   } else {
-    textColor = '#ffeb3b'; 
-    textShadow = '#b71c1c';
+    textColor = '#ffeb3b'; textShadow = '#b71c1c';
   }
 
   if (img && img.complete) {
     ctx.drawImage(img, -c.w/2, -c.h/2, c.w, c.h);
   } else {
-    ctx.fillStyle = '#333';
-    roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.fill();
+    ctx.fillStyle = '#333'; roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.fill();
   }
 
   if (c.selected) {
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = '#2ecc71';
+    ctx.lineWidth = 6; ctx.strokeStyle = '#2ecc71';
     roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.stroke();
   }
 
@@ -1327,7 +1518,6 @@ function drawCard(c) {
   ctx.font = 'bold 16px "Comic Sans MS", sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  
   ctx.lineWidth = 3;
   ctx.strokeStyle = textShadow;
   
@@ -1350,7 +1540,6 @@ function wrapTextLines(text, maxWidth) {
   let line = '';
   let lines = [];
   ctx.font = 'bold 16px "Comic Sans MS", sans-serif';
-  
   for (let n = 0; n < words.length; n++) {
     const test = line + words[n] + ' ';
     if (ctx.measureText(test).width > maxWidth && n > 0) {
@@ -1366,14 +1555,59 @@ function wrapTextLines(text, maxWidth) {
 
 function drawGift(g) {
   if (!images['gift'+g.type] || !images['gift'+g.type].complete) {
-    ctx.fillStyle = 'red';
-    ctx.fillRect(g.x, g.y, g.w, g.h);
+    ctx.fillStyle = 'red'; ctx.fillRect(g.x, g.y, g.w, g.h);
     return;
   }
   ctx.save();
   ctx.translate(g.x + g.w / 2, g.y + g.h / 2);
   ctx.rotate(Math.sin(g.y * 0.05) * 0.1);
   ctx.drawImage(images['gift'+g.type], -g.w / 2, -g.h / 2, g.w, g.h);
+  ctx.restore();
+}
+
+function drawIceObject(obj) {
+  let img = obj.isGood ? images.iceYes : images.iceNo;
+  
+  if (!img || !img.complete) {
+    ctx.fillStyle = obj.isGood ? 'rgba(46, 204, 113, 0.8)' : 'rgba(231, 76, 60, 0.8)';
+    roundRect(obj.x, obj.y, obj.w, obj.h, 10); ctx.fill();
+    return;
+  }
+  
+  ctx.save();
+  ctx.translate(obj.x + obj.w / 2, obj.y + obj.h / 2);
+  ctx.rotate(Math.sin(obj.wobble) * 0.05);
+  
+  ctx.drawImage(img, -obj.w/2, -obj.h/2, obj.w, obj.h);
+  
+  if (obj.selected) {
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#00ffff';
+    roundRect(-obj.w/2, -obj.h/2, obj.w, obj.h, 10);
+    ctx.stroke();
+  }
+  
+  let textColor = obj.isGood ? '#e0ffff' : '#ff9999';
+  let textShadow = obj.isGood ? '#003366' : '#660000';
+  
+  ctx.fillStyle = textColor;
+  ctx.font = 'bold 14px "Comic Sans MS", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = textShadow;
+  
+  const textBoxW = obj.w - 30;
+  const lines = wrapTextLines(obj.text, textBoxW);
+  const lineHeight = 16;
+  const totalH = lines.length * lineHeight;
+  
+  lines.forEach((line, i) => {
+    const yOffset = -totalH / 2 + lineHeight / 2 + i * lineHeight;
+    ctx.strokeText(line, 0, yOffset);
+    ctx.fillText(line, 0, yOffset);
+  });
+  
   ctx.restore();
 }
 
@@ -1401,11 +1635,23 @@ function drawParticles(dt) {
 function loop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
+
+  if (dt > 0.1) {
+    requestAnimationFrame(loop);
+    return;
+  }
+  
+  if (state === STATE.MENU) {
+    drawMenuBackground(dt);
+    requestAnimationFrame(loop);
+    return;
+  }
   
   if (state === STATE.PAUSE) {
     drawBackground(0); 
     for (const c of cards) drawCard(c);
     for (const g of gifts) drawGift(g);
+    for (const o of iceObjects) drawIceObject(o);
     requestAnimationFrame(loop);
     return;
   }
@@ -1414,29 +1660,41 @@ function loop(now) {
 
   if (state === STATE.PLAY) {
     gameTime += dt; 
-
     if (effectNoSpawnTime > 0) effectNoSpawnTime -= dt;
     if (effectSlowFallTime > 0) effectSlowFallTime -= dt;
     if (effectDoubleScoreTime > 0) effectDoubleScoreTime -= dt;
     if (effectFreezeTime > 0) effectFreezeTime -= dt;
 
-    spawnTimer -= dt;
-    if (spawnTimer <= 0 && effectFreezeTime <= 0) { 
-      spawnCard();
-      const chaos = Math.min(score / 100, 1);
-      baseSpawnInterval = 2.5 - chaos * 1.5; 
-      spawnTimer = Math.max(0.8, baseSpawnInterval * randRange(0.8, 1.2)); 
-      if (score >= 100 && Math.random() < 0.2) spawnCard(); 
+    if (currentLocation === LOCATIONS.DEFAULT) {
+      spawnTimer -= dt;
+      if (spawnTimer <= 0 && effectFreezeTime <= 0) { 
+        spawnCard();
+        const chaos = Math.min(score / 100, 1);
+        baseSpawnInterval = 2.5 - chaos * 1.5; 
+        spawnTimer = Math.max(0.8, baseSpawnInterval * randRange(0.8, 1.2)); 
+        if (score >= 100 && Math.random() < 0.2) spawnCard(); 
+      }
+
+      for (let i = cards.length - 1; i >= 0; i--) {
+        const c = cards[i]; c.update(dt);
+        if (c.gone) cardFell(c);
+      }
+    } else {
+      iceSpawnTimer -= dt;
+      if (iceSpawnTimer <= 0 && effectFreezeTime <= 0) {
+        spawnIceObject();
+        const chaos = Math.min(score / 100, 1);
+        let interval = 1.8 - chaos * 0.8;
+        iceSpawnTimer = Math.max(0.6, interval * randRange(0.8, 1.2));
+      }
+      
+      for (let i = iceObjects.length - 1; i >= 0; i--) {
+        const o = iceObjects[i]; o.update(dt);
+        if (o.gone) iceObjFell(o);
+      }
     }
 
-    if (Math.random() < 0.0005 && gifts.length === 0) {
-      spawnGift();
-    }
-
-    for (let i = cards.length - 1; i >= 0; i--) {
-      const c = cards[i]; c.update(dt);
-      if (c.gone) cardFell(c);
-    }
+    if (Math.random() < 0.0005 && gifts.length === 0) spawnGift();
 
     for (let i = gifts.length - 1; i >= 0; i--) {
       const g = gifts[i]; g.update(dt);
@@ -1444,8 +1702,13 @@ function loop(now) {
     }
 
     drawParticles(dt);
-    for (const c of cards) drawCard(c);
+    if (currentLocation === LOCATIONS.DEFAULT) {
+      for (const c of cards) drawCard(c);
+    } else {
+      for (const o of iceObjects) drawIceObject(o);
+    }
     for (const g of gifts) drawGift(g);
+    
     updateButtons();
 
     if (shake > 0) {
@@ -1464,18 +1727,13 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 
-// Инициализация
 window.addEventListener('click', () => {
   if (state === STATE.MENU) playMenuMusic();
 }, { once: true });
 
 document.addEventListener('pointerdown', () => {
-  if (bgMusic.paused && state === STATE.MENU) {
-    bgMusic.play().catch(()=>{});
-  }
-  if (battleMusic.paused && state === STATE.PLAY) {
-    battleMusic.play().catch(()=>{});
-  }
+  if (bgMusic.paused && state === STATE.MENU) bgMusic.play().catch(()=>{});
+  if (battleMusic.paused && state === STATE.PLAY) battleMusic.play().catch(()=>{});
 }, { once: true });
 
 updateProfileUI();
