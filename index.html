@@ -490,6 +490,16 @@ clickSound.preload = 'auto';
 let masterVolume = parseFloat(localStorage.getItem('santa_vol')) || 0.5;
 
 // --- ПРОФИЛЬ, УРОВНИ, МОНЕТЫ, РЕКОРДЫ ---
+
+// === ОДНОРАЗОВЫЙ СБРОС ПРОФИЛЯ ДО 1 УРОВНЯ ===
+// Если в localStorage сохранился уровень > 1 (тестовые данные), сбрасываем
+let savedLevel = parseInt(localStorage.getItem('santa_level')) || 1;
+if (savedLevel > 1) {
+  localStorage.removeItem('santa_xp');
+  localStorage.removeItem('santa_level');
+  localStorage.removeItem('santa_coins');
+}
+
 let playerNickname = localStorage.getItem('santa_nick');
 if (!playerNickname) {
   const nicks = ['ДедМороз', 'Санта', 'Морозко', 'Подарок', 'Ёлочка', 'Снеговик'];
@@ -1158,6 +1168,7 @@ function openLocationMenu() {
   mainMenu.classList.add('hidden');
   locationMenu.classList.remove('hidden');
   
+  // === ПРОВЕРКА 10 УРОВНЯ ===
   if (playerLevel >= 10) {
     btnLocIce.disabled = false;
     btnLocIce.style.opacity = '1';
@@ -1198,7 +1209,6 @@ function startGame() {
   stopMenuMusic();
   playBattleMusic(); 
   
-  // Возвращаем профиль и монеты
   profileWidget.style.display = '';
   document.querySelector('.coin-widget').style.display = '';
 
@@ -1238,7 +1248,6 @@ function returnToMenu() {
   stopBattleMusic();
   playMenuMusic();
   
-  // Возвращаем профиль и монеты
   profileWidget.style.display = '';
   document.querySelector('.coin-widget').style.display = '';
 
@@ -1277,12 +1286,10 @@ function returnToMenu() {
   lastTime = performance.now();
 }
 
-// === ЕДИНОЕ ОКНО ПОРАЖЕНИЯ ===
 function endGame(won) {
   state = STATE.OVER;
   stopBattleMusic(); 
 
-  // Очистка игровых объектов
   selectedCard = null;
   selectedIceObj = null;
   cards = [];
@@ -1292,7 +1299,6 @@ function endGame(won) {
   shake = 0;
   canvas.style.transform = '';
 
-  // Сохранение рекорда
   if (score > 0) {
     topRecords.push({ score: score, time: Math.floor(gameTime) });
     topRecords.sort((a, b) => b.score - a.score);
@@ -1300,22 +1306,18 @@ function endGame(won) {
     localStorage.setItem('santa_records', JSON.stringify(topRecords));
   }
 
-  // Скрываем игровой UI и модалки
   uiOverlay.classList.add('hidden');
   pauseModal.classList.add('hidden');
   settingsMenu.classList.add('hidden');
   shopMenu.classList.add('hidden');
   locationMenu.classList.add('hidden');
 
-  // Скрываем профиль и монеты — они не нужны на экране поражения
   profileWidget.style.display = 'none';
   document.querySelector('.coin-widget').style.display = 'none';
 
-  // Показываем оверлей
   overlay.classList.remove('hidden');
   playMenuMusic();
 
-  // Обновляем содержимое меню
   mainMenu.innerHTML = `
     <h1>🎅 ИГРА ОКОНЧЕНА</h1>
     <p>Терпение лопнуло. Новый год под угрозой!</p>
@@ -1328,7 +1330,6 @@ function endGame(won) {
   `;
   mainMenu.classList.remove('hidden');
 
-  // === ВАЖНО: вешаем обработчики после того, как DOM обновился ===
   setTimeout(() => {
     const restartBtn = document.getElementById('restartBtn');
     const challengeBtn = document.getElementById('challengeBtn');
