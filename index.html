@@ -144,13 +144,17 @@
   .btn-img {
     border: none; background: transparent; padding: 0; cursor: pointer;
     transition: transform .05s;
-    height: 100px; 
+    height: 200px; 
     display: flex; justify-content: center; align-items: center;
+    margin-top: -40px; 
+    max-width: 90vw; 
   }
+  .btn-img:first-child { margin-top: 0; }
   .btn-img:active { transform: scale(0.95); }
   
   .btn-img img {
     height: 100%; width: auto; object-fit: contain;
+    max-width: 100%;
   }
 
   .settings-panel, .shop-panel, .pause-panel {
@@ -194,14 +198,19 @@
   .text-btn.green { background: #2ecc71; }
   .text-btn.blue { background: #3498db; }
 
-  #overlay h1 {
-    font-size: 26px; margin: 0 0 10px;
-    color: #ffe66d; text-shadow: 3px 3px 0 #000; line-height: 1.1;
-  }
-
   #mainMenu {
     position: relative;
     z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #mainMenu > img {
+    width: 90%;
+    max-width: 800px; /* Увеличено в 2 раза (было 400) */
+    margin-bottom: 10px;
+    image-rendering: pixelated;
   }
 
   #nicknameModal, #statsModal, #pauseModal, #locationMenu {
@@ -367,7 +376,7 @@
     </div>
 
     <div id="mainMenu">
-      <h1>🎮 BAN THE SPAM, SANTA!</h1>
+      <img src="sprites/nazvanie.png" alt="Ban the Spam, Santa!">
       
       <div class="menu-buttons">
         <button id="startBtn" class="btn-img">
@@ -397,9 +406,7 @@
     <div id="shopMenu" class="hidden">
       <img src="sprites/shop.png" class="shop-title" alt="Магазин">
       <div class="shop-panel">
-        <div class="shop-grid" id="shopGrid">
-          <!-- Заполняется из JS -->
-        </div>
+        <div class="shop-grid" id="shopGrid"></div>
         <button id="shopBackBtn" class="text-btn green">НАЗАД</button>
       </div>
     </div>
@@ -440,9 +447,7 @@
         <thead>
           <tr><th>#</th><th>Очки</th><th>Время</th></tr>
         </thead>
-        <tbody id="statsBody">
-          <!-- Заполняется из JS -->
-        </tbody>
+        <tbody id="statsBody"></tbody>
       </table>
       <button id="closeStatsBtn" class="text-btn green" style="margin-top:10px;">ЗАКРЫТЬ</button>
     </div>
@@ -490,21 +495,17 @@ clickSound.preload = 'auto';
 let masterVolume = parseFloat(localStorage.getItem('santa_vol')) || 0.5;
 
 // --- ПРОФИЛЬ, УРОВНИ, МОНЕТЫ, РЕКОРДЫ ---
-
-// === ОДНОРАЗОВЫЙ СБРОС ПРОФИЛЯ ДО 1 УРОВНЯ ===
-// Если в localStorage сохранился уровень > 1 (тестовые данные), сбрасываем
-let savedLevel = parseInt(localStorage.getItem('santa_level')) || 1;
-if (savedLevel > 1) {
-  localStorage.removeItem('santa_xp');
-  localStorage.removeItem('santa_level');
-  localStorage.removeItem('santa_coins');
-}
-
 let playerNickname = localStorage.getItem('santa_nick');
 if (!playerNickname) {
   const nicks = ['ДедМороз', 'Санта', 'Морозко', 'Подарок', 'Ёлочка', 'Снеговик'];
   playerNickname = nicks[Math.floor(Math.random() * nicks.length)] + Math.floor(Math.random() * 100);
   localStorage.setItem('santa_nick', playerNickname);
+}
+
+if (!localStorage.getItem('santa_reset_v1')) {
+  localStorage.setItem('santa_level', 1);
+  localStorage.setItem('santa_xp', 0);
+  localStorage.setItem('santa_reset_v1', 'true');
 }
 
 let playerXp = parseInt(localStorage.getItem('santa_xp')) || 0;
@@ -514,7 +515,6 @@ let playerCoins = parseInt(localStorage.getItem('santa_coins')) || 0;
 
 let topRecords = JSON.parse(localStorage.getItem('santa_records')) || [];
 
-// --- МАГАЗИН ---
 const SHOP_ITEMS = [
   { id: 'phone', name: 'Смартфон', img: 'phone.png', price: 100, desc: '+15% к снежинкам' },
   { id: 'termos', name: 'Термос', img: 'termos.png', price: 150, desc: 'Падают на 15% медленнее' },
@@ -1168,7 +1168,6 @@ function openLocationMenu() {
   mainMenu.classList.add('hidden');
   locationMenu.classList.remove('hidden');
   
-  // === ПРОВЕРКА 10 УРОВНЯ ===
   if (playerLevel >= 10) {
     btnLocIce.disabled = false;
     btnLocIce.style.opacity = '1';
@@ -1262,7 +1261,7 @@ function returnToMenu() {
   canvas.style.transform = '';
   
   mainMenu.innerHTML = `
-    <h1>🎮 BAN THE SPAM, SANTA!</h1>
+    <img src="sprites/nazvanie.png" alt="Ban the Spam, Santa!" style="width: 90%; max-width: 800px; margin-bottom: 10px; image-rendering: pixelated;">
     <div class="menu-buttons">
       <button id="startBtn" class="btn-img"><img src="sprites/igrat.png" alt="Играть"></button>
       <button id="shopBtn" class="btn-img"><img src="sprites/shop.png" alt="Магазин"></button>
@@ -1380,8 +1379,6 @@ window.addEventListener('load', () => {
     setTimeout(() => challengeBanner.classList.remove('show'), 10000);
   }
 });
-
-// --- ОТРИСОВКА ---
 
 let snowflakes = [];
 function initSnow() {
