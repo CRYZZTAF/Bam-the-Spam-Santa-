@@ -26,10 +26,7 @@
     width: 100%; height: 100%;
     image-rendering: pixelated;
   }
-  #ui {
-    position: absolute; inset: 0;
-    pointer-events: none;
-  }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
   .hud {
     position: absolute; top: 8px; left: 0; right: 0;
     display: flex; justify-content: space-between;
@@ -45,8 +42,7 @@
     position: absolute; top: 10px; right: 12px;
     width: 44px; height: 44px;
     background: rgba(0,0,0,0.6);
-    border: 3px solid #000;
-    border-radius: 12px;
+    border: 3px solid #000; border-radius: 12px;
     color: #fff; font-size: 20px; font-weight: bold;
     display: flex; justify-content: center; align-items: center;
     cursor: pointer; pointer-events: auto; z-index: 12;
@@ -54,7 +50,7 @@
     transition: transform .05s;
   }
   #pauseBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
-  
+
   .btnRow {
     position: absolute; bottom: 10px; left: 0; right: 0;
     display: flex; gap: 2px; padding: 0 4px; box-sizing: border-box;
@@ -67,11 +63,7 @@
   }
   .btnRow button:active { transform: scale(0.95); }
   .btnRow button:disabled { opacity: .5; filter: grayscale(.8); }
-  
-  .btnRow button img {
-    width: 100%; height: 100%; object-fit: contain;
-    transform: scale(1.15); 
-  }
+  .btnRow button img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.15); }
 
   #overlay {
     position: absolute; inset: 0;
@@ -81,13 +73,11 @@
     color: #fff; text-align: center; padding: 15px;
     box-sizing: border-box; z-index: 10; pointer-events: auto;
   }
-  
+
   .profile-widget {
-    position: absolute;
-    top: 15px; left: 15px;
-    background: rgba(0, 0, 0, 0.6);
-    border: 3px solid #000;
-    border-radius: 12px;
+    position: absolute; top: 15px; left: 15px;
+    background: rgba(0,0,0,0.6);
+    border: 3px solid #000; border-radius: 12px;
     padding: 8px 10px;
     display: flex; flex-direction: column;
     align-items: flex-start; gap: 4px;
@@ -96,66 +86,35 @@
     box-shadow: 0 4px 0 #000;
   }
   .profile-widget:active { transform: scale(0.95); }
-  
-  .profile-name {
-    font-size: 14px; font-weight: bold;
-    color: #ffe66d; text-shadow: 2px 2px 0 #000;
-  }
-  .profile-level {
-    font-size: 11px; color: #fff;
-  }
-  .xp-bar-bg {
-    width: 100px; height: 6px;
-    background: #333; border-radius: 4px;
-    border: 1px solid #000; overflow: hidden;
-    margin-top: 2px;
-  }
-  .xp-bar-fill {
-    height: 100%; background: #2ecc71;
-    width: 0%;
-    transition: width 0.3s ease;
-  }
+  .profile-name { font-size: 14px; font-weight: bold; color: #ffe66d; text-shadow: 2px 2px 0 #000; }
+  .profile-level { font-size: 11px; color: #fff; }
+  .xp-bar-bg { width: 100px; height: 6px; background: #333; border-radius: 4px; border: 1px solid #000; overflow: hidden; margin-top: 2px; }
+  .xp-bar-fill { height: 100%; background: #2ecc71; width: 0%; transition: width 0.3s ease; }
 
   .coin-widget {
-    position: absolute;
-    top: 15px; right: 15px;
+    position: absolute; top: 15px; right: 15px;
     display: flex; align-items: center; gap: 6px;
-    z-index: 11;
-    margin-right: 50px; 
+    z-index: 11; margin-right: 50px;
   }
-  .coin-widget img {
-    width: 36px; height: 36px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 0 #000);
-  }
-  .coin-widget .coin-count {
-    font-size: 20px; font-weight: bold;
-    color: #ffe66d; text-shadow: 2px 2px 0 #000;
-  }
+  .coin-widget img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 2px 0 #000); }
+  .coin-widget .coin-count { font-size: 20px; font-weight: bold; color: #ffe66d; text-shadow: 2px 2px 0 #000; }
 
   .menu-buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0px;
-    margin-top: 15px;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0px; margin-top: 15px;
   }
-  
+
+  /* РАЗМЕР КНОПОК ГЛАВНОГО МЕНЮ */
   .btn-img {
     border: none; background: transparent; padding: 0; cursor: pointer;
     transition: transform .05s;
-    height: 200px; 
+    height: 200px;
     display: flex; justify-content: center; align-items: center;
-    margin-top: -40px; 
-    max-width: 90vw; 
+    margin-top: -40px; max-width: 90vw;
   }
   .btn-img:first-child { margin-top: 0; }
   .btn-img:active { transform: scale(0.95); }
-  
-  .btn-img img {
-    height: 100%; width: auto; object-fit: contain;
-    max-width: 100%;
-  }
+  .btn-img img { height: 100%; width: auto; object-fit: contain; max-width: 100%; }
 
   .settings-panel, .shop-panel, .pause-panel {
     background: rgba(45, 27, 61, 0.95);
@@ -163,276 +122,99 @@
     padding: 15px; width: 100%; max-width: 400px;
     box-shadow: 0 8px 0 #000;
     display: flex; flex-direction: column;
-    max-height: 80vh;
-    box-sizing: border-box;
+    max-height: 80vh; box-sizing: border-box;
   }
-  
-  .settings-title, .shop-title, .pause-title { 
-    height: 60px; margin-bottom: 10px; object-fit: contain; 
-  }
-  
-  .slider-group {
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    font-size: 16px; font-weight: bold; text-shadow: 2px 2px 0 #000;
-  }
+  .settings-title, .shop-title, .pause-title { height: 60px; margin-bottom: 10px; object-fit: contain; }
+  .slider-group { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 16px; font-weight: bold; text-shadow: 2px 2px 0 #000; }
   input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none; height: 24px; width: 24px;
-    border-radius: 50%; background: #ffe66d; border: 3px solid #000;
-    cursor: pointer; margin-top: -6px;
-  }
-  input[type=range]::-webkit-slider-runnable-track {
-    width: 100%; height: 10px; background: #4a3a5d;
-    border-radius: 6px; border: 2px solid #000;
-  }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; border-radius: 50%; background: #ffe66d; border: 3px solid #000; cursor: pointer; margin-top: -6px; }
+  input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 10px; background: #4a3a5d; border-radius: 6px; border: 2px solid #000; }
 
-  /* Стили для кнопок-картинок (назад, сброс рекорда) */
   .btn-icon {
     border: none; background: transparent; padding: 0; cursor: pointer;
-    transition: transform .05s;
-    height: 64px;
+    transition: transform .05s; height: 64px;
     display: flex; justify-content: center; align-items: center;
     margin-top: 10px;
   }
   .btn-icon:active { transform: scale(0.95); }
-  .btn-icon img {
-    height: 100%; width: auto; object-fit: contain;
-    max-width: 100%;
-  }
+  .btn-icon img { height: 100%; width: auto; object-fit: contain; max-width: 100%; }
 
   .text-btn {
     border: 4px solid #000; border-radius: 14px;
     background: #e74c3c; color: #fff; font-family: inherit;
     font-size: 18px; font-weight: bold; padding: 12px 20px;
     text-shadow: 2px 2px 0 #000; box-shadow: 0 6px 0 #000;
-    cursor: pointer;
-    margin-top: 10px; 
+    cursor: pointer; margin-top: 10px;
   }
   .text-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #000; }
   .text-btn.green { background: #2ecc71; }
   .text-btn.blue { background: #3498db; }
 
-  #overlay h1 {
-    font-size: 26px; margin: 0 0 10px;
-    color: #ffe66d; text-shadow: 3px 3px 0 #000; line-height: 1.1;
-  }
-
+  #overlay h1 { font-size: 26px; margin: 0 0 10px; color: #ffe66d; text-shadow: 3px 3px 0 #000; line-height: 1.1; }
   #mainMenu { position: relative; z-index: 12; }
 
-  #nicknameModal, #statsModal, #pauseModal, #locationMenu {
+  #nicknameModal, #statsModal, #pauseModal, #locationMenu, #modeMenu {
     position: absolute; inset: 0;
     background: rgba(0,0,0,0.85);
     display: flex; justify-content: center; align-items: center;
     z-index: 20; pointer-events: auto;
   }
   .modal-content {
-    background: #2d1b3d; border: 4px solid #000;
-    border-radius: 16px; padding: 20px;
-    display: flex; flex-direction: column; gap: 15px;
-    width: 90%; max-width: 320px;
-    box-shadow: 0 8px 0 #000;
+    background: #2d1b3d; border: 4px solid #000; border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; gap: 15px;
+    width: 90%; max-width: 320px; box-shadow: 0 8px 0 #000;
   }
-  .modal-content input {
-    font-family: inherit; font-size: 18px;
-    padding: 10px; border-radius: 8px; border: 3px solid #000;
-    outline: none; text-align: center;
-  }
+  .modal-content input { font-family: inherit; font-size: 18px; padding: 10px; border-radius: 8px; border: 3px solid #000; outline: none; text-align: center; }
   .modal-btns { display: flex; gap: 10px; }
   .modal-btns button { flex: 1; font-size: 16px; padding: 10px; }
 
-  .stats-table {
-    width: 100%;
-    border-collapse: collapse;
-    color: #fff;
-    font-size: 15px;
-    margin-top: 10px;
-  }
-  .stats-table th {
-    color: #ffe66d;
-    text-shadow: 1px 1px 0 #000;
-    border-bottom: 2px solid #444;
-    padding-bottom: 5px;
-    text-align: left;
-  }
-  .stats-table td {
-    padding: 6px 0;
-    border-bottom: 1px solid #333;
-  }
+  .stats-table { width: 100%; border-collapse: collapse; color: #fff; font-size: 15px; margin-top: 10px; }
+  .stats-table th { color: #ffe66d; text-shadow: 1px 1px 0 #000; border-bottom: 2px solid #444; padding-bottom: 5px; text-align: left; }
+  .stats-table td { padding: 6px 0; border-bottom: 1px solid #333; }
 
-  .shop-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    overflow-y: auto;
-    padding-bottom: 10px;
-    flex-grow: 1;
-  }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow-y: auto; padding-bottom: 10px; flex-grow: 1; }
   .shop-grid::-webkit-scrollbar { width: 6px; }
   .shop-grid::-webkit-scrollbar-thumb { background: #555; border-radius: 3px; }
-
-  .shop-item {
-    background: rgba(0,0,0,0.5);
-    border: 3px solid #000;
-    border-radius: 12px;
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-    min-height: 140px;
-  }
-  
-  .shop-item img.item-icon {
-    width: 40px; height: 40px;
-    object-fit: contain;
-    margin-bottom: 4px;
-    image-rendering: auto; 
-  }
-  .shop-item .item-name {
-    font-size: 12px; font-weight: bold; color: #fff;
-    text-align: center; text-shadow: 1px 1px 0 #000;
-    margin-bottom: 2px; line-height: 1.1;
-  }
-  .shop-item .item-desc {
-    font-size: 9px; color: #bbb;
-    text-align: center; line-height: 1.1;
-    margin-bottom: 4px; flex-grow: 1;
-  }
-  .shop-item .item-price {
-    display: flex; align-items: center; gap: 4px;
-    font-size: 12px; font-weight: bold; color: #ffe66d;
-    margin-bottom: 4px;
-  }
-  .shop-item .item-price img {
-    width: 14px; height: 14px; margin: 0; object-fit: contain;
-  }
-  .shop-item .buy-btn {
-    background: #2ecc71; border: 2px solid #000;
-    border-radius: 6px; color: #fff; font-size: 11px; font-weight: bold;
-    padding: 3px 6px; cursor: pointer; width: 100%;
-    text-shadow: 1px 1px 0 #000; box-shadow: 0 3px 0 #000;
-    font-family: inherit;
-  }
+  .shop-item { background: rgba(0,0,0,0.5); border: 3px solid #000; border-radius: 12px; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; position: relative; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); min-height: 140px; }
+  .shop-item img.item-icon { width: 40px; height: 40px; object-fit: contain; margin-bottom: 4px; image-rendering: auto; }
+  .shop-item .item-name { font-size: 12px; font-weight: bold; color: #fff; text-align: center; text-shadow: 1px 1px 0 #000; margin-bottom: 2px; line-height: 1.1; }
+  .shop-item .item-desc { font-size: 9px; color: #bbb; text-align: center; line-height: 1.1; margin-bottom: 4px; flex-grow: 1; }
+  .shop-item .item-price { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: bold; color: #ffe66d; margin-bottom: 4px; }
+  .shop-item .item-price img { width: 14px; height: 14px; margin: 0; object-fit: contain; }
+  .shop-item .buy-btn { background: #2ecc71; border: 2px solid #000; border-radius: 6px; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 6px; cursor: pointer; width: 100%; text-shadow: 1px 1px 0 #000; box-shadow: 0 3px 0 #000; font-family: inherit; }
   .shop-item .buy-btn:active { transform: translateY(3px); box-shadow: none; }
   .shop-item .buy-btn.bought { background: #7f8c8d; cursor: default; }
   .shop-item .buy-btn.not-enough { background: #e74c3c; }
 
-  #challengeBanner {
-    position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
-    background: rgba(230, 126, 34, 0.95);
-    border: 3px solid #000; border-radius: 12px;
-    padding: 10px 15px; color: #fff; font-weight: bold;
-    box-shadow: 0 4px 0 #000; z-index: 30; text-align: center;
-    display: none; pointer-events: none; width: 80%; max-width: 350px;
-  }
+  #challengeBanner { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); background: rgba(230, 126, 34, 0.95); border: 3px solid #000; border-radius: 12px; padding: 10px 15px; color: #fff; font-weight: bold; box-shadow: 0 4px 0 #000; z-index: 30; text-align: center; display: none; pointer-events: none; width: 80%; max-width: 350px; }
   #challengeBanner.show { display: block; }
 
   .hidden { display: none !important; }
-  
-  #toast {
-    position: absolute; left: 50%; top: 40%;
-    transform: translate(-50%,-50%) scale(0);
-    font-size: 22px; font-weight: bold; color: #fff;
-    text-shadow: 3px 3px 0 #000; text-align: center;
-    pointer-events: none; z-index: 9; transition: transform .15s;
-  }
+  #toast { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%) scale(0); font-size: 22px; font-weight: bold; color: #fff; text-shadow: 3px 3px 0 #000; text-align: center; pointer-events: none; z-index: 9; transition: transform .15s; }
   #toast.show { transform: translate(-50%,-50%) scale(1); }
 
-  /* --- ЭКРАН ЗАГРУЗКИ --- */
-  #splashScreen {
-    position: absolute; inset: 0;
-    background: transparent;
-    display: flex; flex-direction: column;
-    justify-content: flex-end;
-    align-items: center;
-    z-index: 100;
-    opacity: 1;
-    transition: opacity 0.8s ease;
-    pointer-events: none;
-  }
-  #splashScreen.fade-out {
-    opacity: 0;
-    pointer-events: none;
-  }
-  #splashScreen img {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 600px;
-    image-rendering: pixelated;
-    animation: pulse 2s infinite ease-in-out;
-    filter: drop-shadow(0 0 20px rgba(0,0,0,0.9));
-  }
-  @keyframes pulse {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -50%) scale(1.03); }
-  }
+  #splashScreen { position: absolute; inset: 0; background: transparent; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; z-index: 100; opacity: 1; transition: opacity 0.8s ease; pointer-events: none; }
+  #splashScreen.fade-out { opacity: 0; pointer-events: none; }
+  #splashScreen img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 600px; image-rendering: pixelated; animation: pulse 2s infinite ease-in-out; filter: drop-shadow(0 0 20px rgba(0,0,0,0.9)); }
+  @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.03); } }
+  #loadingBarContainer { width: 80%; max-width: 400px; height: 24px; background: rgba(0,0,0,0.6); border: 4px solid #000; border-radius: 12px; box-shadow: 0 6px 0 #000, inset 0 0 10px rgba(0,0,0,0.8); margin-bottom: 60px; position: relative; overflow: hidden; }
+  #loadingBarFill { height: 100%; width: 0%; background: #e74c3c; border-radius: 6px; transition: width 0.05s linear; box-shadow: inset 0 3px 0 rgba(255,255,255,0.3); }
 
-  #loadingBarContainer {
-    width: 80%;
-    max-width: 400px;
-    height: 24px;
-    background: rgba(0,0,0,0.6);
-    border: 4px solid #000;
-    border-radius: 12px;
-    box-shadow: 0 6px 0 #000, inset 0 0 10px rgba(0,0,0,0.8);
-    margin-bottom: 60px;
-    position: relative;
-    overflow: hidden;
-  }
-  #loadingBarFill {
-    height: 100%;
-    width: 0%;
-    background: #e74c3c;
-    border-radius: 6px;
-    transition: width 0.05s linear;
-    box-shadow: inset 0 3px 0 rgba(255,255,255,0.3);
-  }
-
-  /* --- МЕНЮ ВЫБОРА ЛОКАЦИИ --- */
-  #locationMenu {
-    background: rgba(0,0,0,0.85);
-    flex-direction: column;
-  }
-  .location-btn {
-    border: none; background: transparent; padding: 0; cursor: pointer;
-    transition: transform .05s;
-    width: 90%;
-    max-width: 400px;
-    margin: 10px 0;
-    position: relative;
-  }
+  #locationMenu, #modeMenu { background: rgba(0,0,0,0.85); flex-direction: column; }
+  /* РАЗМЕР КНОПОК ВЫБОРА ЛОКАЦИЙ */
+  .location-btn { border: none; background: transparent; padding: 0; cursor: pointer; transition: transform .05s; width: 90%; max-width: 400px; margin: 10px 0; position: relative; }
   .location-btn:active { transform: scale(0.97); }
-  .location-btn img {
-    width: 100%;
-    height: auto;
-    display: block;
-    image-rendering: pixelated;
-    filter: drop-shadow(0 4px 0 #000);
-  }
-  .location-btn.disabled {
-    opacity: 0.5;
-    filter: grayscale(0.8);
-    pointer-events: none;
-  }
+  .location-btn img { width: 100%; height: auto; display: block; image-rendering: pixelated; filter: drop-shadow(0 4px 0 #000); }
+  .location-btn.disabled { opacity: 0.5; filter: grayscale(0.8); pointer-events: none; }
 </style>
 </head>
 <body>
 <div id="gameWrap">
-  <!-- ЭКРАН ЗАГРУЗКИ -->
   <div id="splashScreen">
     <img src="sprites/nazvanie.png" alt="Ban the Spam, Santa!">
-    <div id="loadingBarContainer">
-      <div id="loadingBarFill"></div>
-    </div>
+    <div id="loadingBarContainer"><div id="loadingBarFill"></div></div>
   </div>
-
   <canvas id="canvas"></canvas>
-  
   <div id="challengeBanner"></div>
 
   <div id="ui" class="hidden">
@@ -440,18 +222,11 @@
       <div class="lives" id="hudLives">❤❤❤</div>
       <div class="score" id="hudScore">0</div>
     </div>
-    
     <button id="pauseBtn">❚❚</button>
-
     <div class="btnRow">
-      <button id="btnReply" disabled>
-        <img src="sprites/button-otvet.png" alt="Ответить">
-      </button>
-      <button id="btnBan" disabled>
-        <img src="sprites/ban.png" alt="Бан">
-      </button>
+      <button id="btnReply" disabled><img src="sprites/button-otvet.png" alt="Ответить"></button>
+      <button id="btnBan" disabled><img src="sprites/ban.png" alt="Бан"></button>
     </div>
-    
     <div id="toast"></div>
   </div>
 
@@ -459,11 +234,8 @@
     <div id="profileWidget" class="profile-widget hidden">
       <div class="profile-name" id="uiNickname">Игрок</div>
       <div class="profile-level" id="uiLevel">Ур. 1</div>
-      <div class="xp-bar-bg">
-        <div class="xp-bar-fill" id="uiXpFill"></div>
-      </div>
+      <div class="xp-bar-bg"><div class="xp-bar-fill" id="uiXpFill"></div></div>
     </div>
-
     <div class="coin-widget hidden" id="coinWidget">
       <img src="sprites/coin.png" alt="coin">
       <span class="coin-count" id="uiCoins">0</span>
@@ -471,18 +243,12 @@
 
     <div id="mainMenu" class="hidden">
       <div class="menu-buttons">
-        <button id="startBtn" class="btn-img">
-          <img src="sprites/igrat.png" alt="Играть">
-        </button>
-        <button id="shopBtn" class="btn-img">
-          <img src="sprites/shop.png" alt="Магазин">
-        </button>
-        <button id="settingsBtn" class="btn-img">
-          <img src="sprites/settings.png" alt="Настройки">
-        </button>
+        <button id="startBtn" class="btn-img"><img src="sprites/igrat.png" alt="Играть"></button>
+        <button id="shopBtn" class="btn-img"><img src="sprites/shop.png" alt="Магазин"></button>
+        <button id="settingsBtn" class="btn-img"><img src="sprites/settings.png" alt="Настройки"></button>
       </div>
     </div>
-    
+
     <div id="settingsMenu" class="hidden">
       <img src="sprites/settings.png" class="settings-title" alt="Настройки">
       <div class="settings-panel">
@@ -490,12 +256,8 @@
           <span>🎵 Громкость</span>
           <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.5">
         </div>
-        <button id="resetBtn" class="btn-icon">
-          <img src="sprites/record.png" alt="Сбросить рекорд">
-        </button>
-        <button id="backBtn" class="btn-icon">
-          <img src="sprites/nazad.png" alt="Назад">
-        </button>
+        <button id="resetBtn" class="btn-icon"><img src="sprites/record.png" alt="Сбросить рекорд"></button>
+        <button id="backBtn" class="btn-icon"><img src="sprites/nazad.png" alt="Назад"></button>
       </div>
     </div>
 
@@ -503,9 +265,7 @@
       <img src="sprites/shop.png" class="shop-title" alt="Магазин">
       <div class="shop-panel">
         <div class="shop-grid" id="shopGrid"></div>
-        <button id="shopBackBtn" class="btn-icon">
-          <img src="sprites/nazad.png" alt="Назад">
-        </button>
+        <button id="shopBackBtn" class="btn-icon"><img src="sprites/nazad.png" alt="Назад"></button>
       </div>
     </div>
   </div>
@@ -514,23 +274,20 @@
     <div class="modal-content">
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">ПАУЗА</h2>
       <button id="resumeBtn" class="text-btn green">ПРОДОЛЖИТЬ</button>
-      <button id="toMainMenuBtn" class="btn-icon">
-        <img src="sprites/nazad.png" alt="В главное меню">
-      </button>
+      <button id="toMainMenuBtn" class="btn-icon"><img src="sprites/nazad.png" alt="В главное меню"></button>
     </div>
   </div>
 
-  <!-- МЕНЮ ВЫБОРА ЛОКАЦИИ (БЕЗ НАДПИСИ) -->
   <div id="locationMenu" class="hidden">
-    <button id="btnLocDefault" class="location-btn">
-      <img src="sprites/shtab.png" alt="Обычная комната">
-    </button>
-    <button id="btnLocIce" class="location-btn">
-      <img src="sprites/pishera.png" alt="Ледяная пещера">
-    </button>
-    <button id="btnLocBack" class="btn-icon">
-      <img src="sprites/nazad.png" alt="Назад">
-    </button>
+    <button id="modeBtn" class="location-btn"><img src="sprites/reshimi.png" alt="Режимы"></button>
+    <button id="btnLocDefault" class="location-btn"><img src="sprites/shtab.png" alt="Обычная комната"></button>
+    <button id="btnLocIce" class="location-btn"><img src="sprites/pishera.png" alt="Ледяная пещера"></button>
+    <button id="btnLocBack" class="btn-icon"><img src="sprites/nazad.png" alt="Назад"></button>
+  </div>
+
+  <div id="modeMenu" class="hidden">
+    <button id="btnModeBasketball" class="location-btn"><img src="sprites/zal 1.png" alt="Баскетбол"></button>
+    <button id="btnModeBack" class="btn-icon"><img src="sprites/nazad.png" alt="Назад"></button>
   </div>
 
   <div id="nicknameModal" class="hidden">
@@ -538,9 +295,7 @@
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">Твой ник</h2>
       <input type="text" id="nicknameInput" maxlength="12" placeholder="Введи ник...">
       <div class="modal-btns">
-        <button id="cancelNickBtn" class="btn-icon" style="width: 48%;">
-          <img src="sprites/nazad.png" alt="Отмена">
-        </button>
+        <button id="cancelNickBtn" class="btn-icon" style="width: 48%;"><img src="sprites/nazad.png" alt="Отмена"></button>
         <button id="saveNickBtn" class="text-btn green" style="flex: 1;">ОК</button>
       </div>
     </div>
@@ -550,25 +305,21 @@
     <div class="modal-content">
       <h2 style="margin:0; color:#ffe66d; text-shadow:2px 2px 0 #000;">🏆 Лучшие рекорды</h2>
       <table class="stats-table" id="statsTable">
-        <thead>
-          <tr><th>#</th><th>Очки</th><th>Время</th></tr>
-        </thead>
+        <thead><tr><th>#</th><th>Очки</th><th>Время</th></tr></thead>
         <tbody id="statsBody"></tbody>
       </table>
-      <button id="closeStatsBtn" class="btn-icon">
-        <img src="sprites/nazad.png" alt="Закрыть">
-      </button>
+      <button id="closeStatsBtn" class="btn-icon"><img src="sprites/nazad.png" alt="Закрыть"></button>
     </div>
   </div>
 </div>
 
 <script>
 // ============================================================
-//  BAN THE SPAM, SANTA!
+//  BAN THE SPAM, SANTA! + BASKETBALL
 // ============================================================
 
 const SPRITES = {
-  room: 'sprites/igra fon.png', 
+  room: 'sprites/igra fon.png',
   iceFon: 'sprites/ice-fon.png',
   santa: 'sprites/moroz-idle.png',
   iceSanta: 'sprites/ice-moroz.png',
@@ -579,7 +330,10 @@ const SPRITES = {
   gift3: 'sprites/podarok-3.png',
   cardSpam: 'sprites/brown.png',
   cardLetterGirl: 'sprites/pink.png',
-  cardLetterBoy: 'sprites/red.png'
+  cardLetterBoy: 'sprites/red.png',
+  zal: 'sprites/zal 1.png',
+  mandarin: 'sprites/mandarin.png',
+  kolco: 'sprites/kolco.png'
 };
 const images = {};
 for (const k in SPRITES) {
@@ -588,39 +342,29 @@ for (const k in SPRITES) {
   images[k] = im;
 }
 
-// --- АУДИО ---
 const bgMusic = new Audio('music game.mp3');
-bgMusic.loop = true;
-bgMusic.preload = 'auto';
-
+bgMusic.loop = true; bgMusic.preload = 'auto';
 const battleMusic = new Audio('Christmas_Song_-_Jingle_Bells_Time_77072086.mp3');
-battleMusic.loop = true;
-battleMusic.preload = 'auto';
-
-const clickSound = new Audio('button.mp3');
-clickSound.preload = 'auto';
+battleMusic.loop = true; battleMusic.preload = 'auto';
+const clickSound = new Audio('button.mp3'); clickSound.preload = 'auto';
 
 let masterVolume = parseFloat(localStorage.getItem('santa_vol')) || 0.5;
 
-// --- ПРОФИЛЬ, УРОВНИ, МОНЕТЫ, РЕКОРДЫ ---
 let playerNickname = localStorage.getItem('santa_nick');
 if (!playerNickname) {
   const nicks = ['ДедМороз', 'Санта', 'Морозко', 'Подарок', 'Ёлочка', 'Снеговик'];
   playerNickname = nicks[Math.floor(Math.random() * nicks.length)] + Math.floor(Math.random() * 100);
   localStorage.setItem('santa_nick', playerNickname);
 }
-
 if (!localStorage.getItem('santa_reset_v1')) {
   localStorage.setItem('santa_level', 1);
   localStorage.setItem('santa_xp', 0);
   localStorage.setItem('santa_reset_v1', 'true');
 }
-
 let playerXp = parseInt(localStorage.getItem('santa_xp')) || 0;
 let playerLevel = parseInt(localStorage.getItem('santa_level')) || 1;
 let xpNeeded = 1000 + (playerLevel - 1) * 250;
 let playerCoins = parseInt(localStorage.getItem('santa_coins')) || 0;
-
 let topRecords = JSON.parse(localStorage.getItem('santa_records')) || [];
 
 const SHOP_ITEMS = [
@@ -631,37 +375,17 @@ const SHOP_ITEMS = [
   { id: 'powerbank', name: 'Повербанк', img: 'powerbank.png', price: 600, desc: 'Падают на 20% медленнее' },
   { id: 'kakao', name: 'Какао', img: 'kakao.png', price: 800, desc: 'Заморозка 5 сек при 1 жизни' }
 ];
-
 let ownedItems = JSON.parse(localStorage.getItem('santa_owned')) || [];
 
 bgMusic.volume = masterVolume;
 battleMusic.volume = masterVolume;
 clickSound.volume = masterVolume;
 
-function playClick() {
-  clickSound.currentTime = 0;
-  clickSound.volume = masterVolume;
-  clickSound.play().catch(e => {});
-}
-
-function playMenuMusic() {
-  bgMusic.volume = masterVolume;
-  bgMusic.play().catch(e => {});
-}
-
-function stopMenuMusic() {
-  bgMusic.pause();
-  bgMusic.currentTime = 0;
-}
-
-function playBattleMusic() {
-  battleMusic.volume = masterVolume;
-  battleMusic.play().catch(e => {});
-}
-
-function stopBattleMusic() {
-  battleMusic.pause();
-}
+function playClick() { clickSound.currentTime = 0; clickSound.volume = masterVolume; clickSound.play().catch(e=>{}); }
+function playMenuMusic() { bgMusic.volume = masterVolume; bgMusic.play().catch(e=>{}); }
+function stopMenuMusic() { bgMusic.pause(); bgMusic.currentTime = 0; }
+function playBattleMusic() { battleMusic.volume = masterVolume; battleMusic.play().catch(e=>{}); }
+function stopBattleMusic() { battleMusic.pause(); }
 
 function updateProfileUI() {
   document.getElementById('uiNickname').textContent = playerNickname;
@@ -675,8 +399,7 @@ function updateProfileUI() {
 function addXp(amount) {
   playerXp += amount;
   if (playerXp >= xpNeeded) {
-    playerXp -= xpNeeded;
-    playerLevel++;
+    playerXp -= xpNeeded; playerLevel++;
     xpNeeded = 1000 + (playerLevel - 1) * 250;
     showToast('🎉 Новый уровень! ' + playerLevel, '#ffe66d');
   }
@@ -695,7 +418,6 @@ function updateShopUI() {
   const grid = document.getElementById('shopGrid');
   if (!grid) return;
   grid.innerHTML = '';
-  
   SHOP_ITEMS.forEach(item => {
     const isBought = ownedItems.includes(item.id);
     const canAfford = playerCoins >= item.price;
@@ -705,7 +427,6 @@ function updateShopUI() {
     let btnText = 'Купить';
     if (isBought) { btnClass += ' bought'; btnText = 'Куплено'; }
     else if (!canAfford) { btnClass += ' not-enough'; btnText = 'Мало ❄️'; }
-
     div.innerHTML = `
       <img class="item-icon" src="sprites/${item.img}" alt="${item.name}">
       <div class="item-name">${item.name}</div>
@@ -715,7 +436,6 @@ function updateShopUI() {
     `;
     grid.appendChild(div);
   });
-
   grid.querySelectorAll('.buy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.id;
@@ -742,6 +462,7 @@ const shopMenu = document.getElementById('shopMenu');
 const uiOverlay = document.getElementById('ui');
 
 const startBtn = document.getElementById('startBtn');
+const modeBtn = document.getElementById('modeBtn');
 const settingsBtn = document.getElementById('settingsBtn');
 const shopBtn = document.getElementById('shopBtn');
 const backBtn = document.getElementById('backBtn');
@@ -776,17 +497,18 @@ const btnLocDefault = document.getElementById('btnLocDefault');
 const btnLocIce = document.getElementById('btnLocIce');
 const btnLocBack = document.getElementById('btnLocBack');
 
+const modeMenu = document.getElementById('modeMenu');
+const btnModeBasketball = document.getElementById('btnModeBasketball');
+const btnModeBack = document.getElementById('btnModeBack');
+
 const challengeBanner = document.getElementById('challengeBanner');
 
 let W = 0, H = 0, DPR = 1;
-
 function resize() {
   const wrap = document.getElementById('gameWrap');
-  W = wrap.clientWidth;
-  H = wrap.clientHeight;
+  W = wrap.clientWidth; H = wrap.clientHeight;
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = W * DPR;
-  canvas.height = H * DPR;
+  canvas.width = W * DPR; canvas.height = H * DPR;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 window.addEventListener('resize', resize);
@@ -794,51 +516,36 @@ resize();
 
 const STATE = { MENU: 0, PLAY: 1, OVER: 2, PAUSE: 3 };
 let state = STATE.MENU;
-
 const LOCATIONS = { DEFAULT: 'default', ICE: 'ice' };
 let currentLocation = LOCATIONS.DEFAULT;
+let currentMode = 'classic';
 
-let lives = 3;
-let maxLives = 3;
-let score = 0;
-let gameTime = 0; 
-let spawnTimer = 0;
-let baseSpawnInterval = 2.5; 
-let cards = [];
-let gifts = [];
-let iceObjects = [];
-let iceSpawnTimer = 0;
-let selectedCard = null;
-let selectedIceObj = null;
-let lastTime = 0;
-let shake = 0;
-let particles = [];
+let lives = 3, maxLives = 3, score = 0, gameTime = 0;
+let spawnTimer = 0, baseSpawnInterval = 2.5;
+let cards = [], gifts = [], iceObjects = [];
+let iceSpawnTimer = 0, selectedCard = null, selectedIceObj = null;
+let lastTime = 0, shake = 0, particles = [];
+let effectNoSpawnTime = 0, effectSlowFallTime = 0, effectDoubleScoreTime = 0, effectFreezeTime = 0;
+let catSaveUsed = false, speedModifier = 1.0;
 
-let effectNoSpawnTime = 0;
-let effectSlowFallTime = 0;
-let effectDoubleScoreTime = 0;
-let effectFreezeTime = 0; 
-let catSaveUsed = false;  
-
-let speedModifier = 1.0;
-
-const santaFrameWidth = 256;
-const santaFrameHeight = 256;
-const santaTotalFrames = 8;
-const santaFPS = 2;
+// Санта
+const santaFrameWidth = 256, santaFrameHeight = 256, santaTotalFrames = 8, santaFPS = 2;
 let santaAnimTime = 0;
-
-const iceSantaFrameWidth = 256;
-const iceSantaFrameHeight = 320;
-const iceSantaTotalFrames = 8;
-const iceSantaFPS = 2;
+const iceSantaFrameWidth = 256, iceSantaFrameHeight = 320, iceSantaTotalFrames = 8, iceSantaFPS = 2;
 let iceSantaAnimTime = 0;
-
-const roomFrameWidth = 1080;   
-const roomFrameHeight = 1919;  
-const roomTotalFrames = 2;     
-const roomFPS = 2;             
+const roomFrameWidth = 1080, roomFrameHeight = 1919, roomTotalFrames = 2, roomFPS = 2;
 let roomAnimTime = 0;
+const zalFrameWidth = 1080, zalFrameHeight = 1919, zalTotalFrames = 2, zalFPS = 2;
+let zalAnimTime = 0;
+
+// Баскетбол
+let basketballHits = 0, basketballStreak = 0;
+let mandarin = null;
+let hoop = { x: 0, y: 0, w: 100, h: 100 };
+let throwZone = { y: 0, h: 0 };
+let dragStart = null, dragCurrent = null, isDragging = false;
+let basketballHUD = null;
+const MANDARIN_SIZE = 128, KOLCO_SIZE = 128;
 
 const LETTER_TEXTS = [
   'Хочу щенка!', 'Подари робота!', 'Сделай, чтобы папа не храпел',
@@ -852,14 +559,7 @@ const SPAM_TEXTS = [
   'Ваш аккаунт Ёлка-Банк заблокирован!', 'Приз! Жми сюда!',
   'Выплата 500000 ₽!', 'Скидка на ёлку только сейчас!'
 ];
-
-const CARD_W = 130; 
-const CARD_H = 162; 
-const GIFT_W = 64;
-const GIFT_H = 64;
-
-const ICE_OBJ_W = 128; 
-const ICE_OBJ_H = 160;
+const CARD_W = 130, CARD_H = 162, GIFT_W = 64, GIFT_H = 64, ICE_OBJ_W = 128, ICE_OBJ_H = 160;
 
 function randRange(a, b) { return a + Math.random() * (b - a); }
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -869,8 +569,7 @@ class Card {
     this.isSpam = Math.random() < 0.5;
     this.isGirl = !this.isSpam && Math.random() < 0.5;
     this.text = this.isSpam ? pick(SPAM_TEXTS) : pick(LETTER_TEXTS);
-    this.w = CARD_W;
-    this.h = CARD_H;
+    this.w = CARD_W; this.h = CARD_H;
     this.x = randRange(10, Math.max(11, W - this.w - 10));
     this.y = -this.h - 10;
     const chaos = Math.min(score / 100, 1);
@@ -878,36 +577,29 @@ class Card {
     this.vy = this.baseVy;
     this.rot = randRange(-0.12, 0.12);
     this.wobble = Math.random() * Math.PI * 2;
-    this.alive = true;
-    this.gone = false;
-    this.selected = false;
+    this.alive = true; this.gone = false; this.selected = false;
   }
   update(dt) {
-    if (effectFreezeTime > 0) return; 
-    let currentVy = this.baseVy;
-    if (effectSlowFallTime > 0) currentVy *= 0.5;
-    currentVy *= speedModifier;
-    this.y += currentVy * dt;
+    if (effectFreezeTime > 0) return;
+    let vy = this.baseVy;
+    if (effectSlowFallTime > 0) vy *= 0.5;
+    vy *= speedModifier;
+    this.y += vy * dt;
     this.wobble += dt * 4;
     this.x += Math.sin(this.wobble) * 12 * dt * (score > 60 ? 1.6 : 1);
     if (score < 100) this.x = Math.max(4, Math.min(W - this.w - 4, this.x));
     if (this.y > H) this.gone = true;
   }
-  contains(px, py) {
-    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
-  }
+  contains(px, py) { return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h; }
 }
 
 class Gift {
   constructor() {
     this.type = Math.floor(Math.random() * 3) + 1;
-    this.w = GIFT_W;
-    this.h = GIFT_H;
+    this.w = GIFT_W; this.h = GIFT_H;
     this.x = randRange(20, Math.max(21, W - this.w - 20));
-    this.y = -this.h - 10;
-    this.vy = 80;
-    this.alive = true;
-    this.gone = false;
+    this.y = -this.h - 10; this.vy = 80;
+    this.alive = true; this.gone = false;
   }
   update(dt) {
     if (effectFreezeTime > 0) return;
@@ -915,178 +607,125 @@ class Gift {
     this.x += Math.sin(this.y * 0.02) * 20 * dt;
     if (this.y > H) this.gone = true;
   }
-  contains(px, py) {
-    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
-  }
+  contains(px, py) { return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h; }
 }
 
 class IceObject {
   constructor() {
     this.isGood = Math.random() < 0.5;
     this.text = this.isGood ? pick(LETTER_TEXTS) : pick(SPAM_TEXTS);
-    this.w = ICE_OBJ_W;
-    this.h = ICE_OBJ_H;
+    this.w = ICE_OBJ_W; this.h = ICE_OBJ_H;
     this.x = randRange(10, Math.max(11, W - this.w - 10));
     this.y = -this.h - 10;
     const chaos = Math.min(score / 100, 1);
     this.baseVy = randRange(60, 90) + chaos * randRange(50, 120);
     this.wobble = Math.random() * Math.PI * 2;
-    this.gone = false;
-    this.selected = false;
+    this.gone = false; this.selected = false;
   }
   update(dt) {
     if (effectFreezeTime > 0) return;
-    let currentVy = this.baseVy;
-    if (effectSlowFallTime > 0) currentVy *= 0.5;
-    currentVy *= speedModifier;
-    this.y += currentVy * dt;
+    let vy = this.baseVy;
+    if (effectSlowFallTime > 0) vy *= 0.5;
+    vy *= speedModifier;
+    this.y += vy * dt;
     this.wobble += dt * 3;
     this.x += Math.sin(this.wobble) * 15 * dt;
     if (this.x < 0) this.x = 0;
     if (this.x > W - this.w) this.x = W - this.w;
     if (this.y > H) this.gone = true;
   }
-  contains(px, py) {
-    return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h;
-  }
+  contains(px, py) { return px >= this.x && px <= this.x + this.w && py >= this.y && py <= this.y + this.h; }
 }
 
-function spawnCard() {
-  if (effectNoSpawnTime > 0) return;
-  cards.push(new Card());
-}
-
-function spawnGift() {
-  gifts.push(new Gift());
-}
-
-function spawnIceObject() {
-  if (effectNoSpawnTime > 0) return;
-  iceObjects.push(new IceObject());
-}
+function spawnCard() { if (effectNoSpawnTime > 0) return; cards.push(new Card()); }
+function spawnGift() { gifts.push(new Gift()); }
+function spawnIceObject() { if (effectNoSpawnTime > 0) return; iceObjects.push(new IceObject()); }
 
 function selectCard(card) {
   if (selectedCard) selectedCard.selected = false;
   if (selectedIceObj) { selectedIceObj.selected = false; selectedIceObj = null; }
-  selectedCard = card;
-  card.selected = true;
-  playClick();
+  selectedCard = card; card.selected = true; playClick();
 }
-
 function selectIceObj(obj) {
   if (selectedCard) { selectedCard.selected = false; selectedCard = null; }
   if (selectedIceObj) selectedIceObj.selected = false;
-  selectedIceObj = obj;
-  obj.selected = true;
-  playClick();
+  selectedIceObj = obj; obj.selected = true; playClick();
 }
 
 function doAction(action) {
   if (state !== STATE.PLAY) return;
-  
   if (currentLocation === LOCATIONS.DEFAULT) {
     if (!selectedCard) return;
     playClick();
-
     const card = selectedCard;
     const isLetter = !card.isSpam;
-    let correct = false;
-
-    if (action === 'reply') correct = isLetter;
-    else if (action === 'ban') correct = card.isSpam;
-
+    let correct = action === 'reply' ? isLetter : card.isSpam;
     if (correct) {
       let points = 10;
       if (effectDoubleScoreTime > 0) points *= 2;
-      score += points;
-      addXp(10);
+      score += points; addXp(10);
       let coinsToAdd = 1;
-      if (ownedItems.includes('phone') && Math.random() < 0.15) {
-        coinsToAdd = 2;
-        showToast('+2 ❄️ 📱', '#9bffb0');
-      } else {
-        showToast(`+${points} ✅`, '#9bffb0');
-      }
+      if (ownedItems.includes('phone') && Math.random() < 0.15) { coinsToAdd = 2; showToast('+2 ❄️ 📱', '#9bffb0'); }
+      else showToast(`+${points} ✅`, '#9bffb0');
       addCoins(coinsToAdd);
       spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#9bffb0');
     } else {
       let saved = false;
       if (ownedItems.includes('cat') && !catSaveUsed && Math.random() < 0.2) {
-        saved = true;
-        catSaveUsed = true;
-        showToast('🐈 Кот спас!', '#f1c40f');
+        saved = true; catSaveUsed = true; showToast('🐈 Кот спас!', '#f1c40f');
         spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#f1c40f');
       }
       if (!saved) {
-        lives--;
-        shake = 12;
+        lives--; shake = 12;
         const msg = (action === 'ban' && isLetter) ? 'Ты забанил Машу! Она плачет!' : (action === 'reply' && card.isSpam) ? 'Отправил миллион мошенникам!' : 'Ошибка!';
         showToast(msg, '#ff6b6b');
         spawnParticles(card.x + card.w / 2, card.y + card.h / 2, '#ff6b6b');
         if (lives === 1 && ownedItems.includes('kakao') && effectFreezeTime <= 0) {
-          effectFreezeTime = 5;
-          showToast('🥛 Время замерло!', '#9bffb0');
+          effectFreezeTime = 5; showToast('🥛 Время замерло!', '#9bffb0');
           ownedItems = ownedItems.filter(i => i !== 'kakao');
           localStorage.setItem('santa_owned', JSON.stringify(ownedItems));
           updateShopUI();
         }
       }
     }
-
     cards = cards.filter(c => c !== card);
-    selectedCard = null;
-    card.alive = false;
+    selectedCard = null; card.alive = false;
   } else {
     if (!selectedIceObj) return;
     playClick();
-
     const obj = selectedIceObj;
-    let correct = false;
-    if (action === 'reply') correct = obj.isGood;
-    else if (action === 'ban') correct = !obj.isGood;
-
+    let correct = action === 'reply' ? obj.isGood : !obj.isGood;
     if (correct) {
       let points = 10;
       if (effectDoubleScoreTime > 0) points *= 2;
-      score += points;
-      addXp(10);
+      score += points; addXp(10);
       let coinsToAdd = 1;
-      if (ownedItems.includes('phone') && Math.random() < 0.15) {
-        coinsToAdd = 2;
-        showToast('+2 ❄️ 📱', '#9bffb0');
-      } else {
-        showToast(`+${points} ✅`, '#9bffb0');
-      }
+      if (ownedItems.includes('phone') && Math.random() < 0.15) { coinsToAdd = 2; showToast('+2 ❄️ 📱', '#9bffb0'); }
+      else showToast(`+${points} ✅`, '#9bffb0');
       addCoins(coinsToAdd);
       spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#9bffb0');
     } else {
       let saved = false;
       if (ownedItems.includes('cat') && !catSaveUsed && Math.random() < 0.2) {
-        saved = true;
-        catSaveUsed = true;
-        showToast('🐈 Кот спас!', '#f1c40f');
+        saved = true; catSaveUsed = true; showToast('🐈 Кот спас!', '#f1c40f');
         spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#f1c40f');
       }
       if (!saved) {
-        lives--;
-        shake = 12;
+        lives--; shake = 12;
         const msg = (action === 'ban' && obj.isGood) ? 'Ты забанил Машу! Она плачет!' : (action === 'reply' && !obj.isGood) ? 'Отправил миллион мошенникам!' : 'Ошибка!';
         showToast(msg, '#ff6b6b');
         spawnParticles(obj.x + obj.w / 2, obj.y + obj.h / 2, '#ff6b6b');
         if (lives === 1 && ownedItems.includes('kakao') && effectFreezeTime <= 0) {
-          effectFreezeTime = 5;
-          showToast('🥛 Время замерло!', '#9bffb0');
+          effectFreezeTime = 5; showToast('🥛 Время замерло!', '#9bffb0');
           ownedItems = ownedItems.filter(i => i !== 'kakao');
           localStorage.setItem('santa_owned', JSON.stringify(ownedItems));
           updateShopUI();
         }
       }
     }
-
     iceObjects = iceObjects.filter(o => o !== obj);
     selectedIceObj = null;
   }
-
   updateHUD();
   if (lives <= 0) endGame(false);
 }
@@ -1094,22 +733,13 @@ function doAction(action) {
 function collectGift(gift) {
   playClick();
   gifts = gifts.filter(g => g !== gift);
-  if (gift.type === 1) {
-    effectNoSpawnTime = 10;
-    showToast('🎁 Без писем 10 сек!', '#3498db');
-  } else if (gift.type === 2) {
-    effectSlowFallTime = 10;
-    showToast('🎁 Медленнее 10 сек!', '#f1c40f');
-  } else if (gift.type === 3) {
-    effectDoubleScoreTime = 10;
-    showToast('🎁 x2 Очки 10 сек!', '#e74c3c');
-  }
+  if (gift.type === 1) { effectNoSpawnTime = 10; showToast('🎁 Без писем 10 сек!', '#3498db'); }
+  else if (gift.type === 2) { effectSlowFallTime = 10; showToast('🎁 Медленнее 10 сек!', '#f1c40f'); }
+  else if (gift.type === 3) { effectDoubleScoreTime = 10; showToast('🎁 x2 Очки 10 сек!', '#e74c3c'); }
 }
 
 function cardFell(card) {
-  lives--;
-  shake = 12;
-  showToast('Не успел! ❌', '#ff6b6b');
+  lives--; shake = 12; showToast('Не успел! ❌', '#ff6b6b');
   cards = cards.filter(c => c !== card);
   if (selectedCard === card) selectedCard = null;
   updateHUD();
@@ -1117,9 +747,7 @@ function cardFell(card) {
 }
 
 function iceObjFell(obj) {
-  lives--;
-  shake = 12;
-  showToast('Не успел! ❌', '#ff6b6b');
+  lives--; shake = 12; showToast('Не успел! ❌', '#ff6b6b');
   iceObjects = iceObjects.filter(o => o !== obj);
   if (selectedIceObj === obj) selectedIceObj = null;
   updateHUD();
@@ -1151,22 +779,192 @@ function pointerPos(e) {
   return { x: t.clientX - rect.left, y: t.clientY - rect.top };
 }
 
-canvas.addEventListener('pointerdown', (e) => {
-  if (state !== STATE.PLAY) return;
-  const p = pointerPos(e);
-  for (let i = gifts.length - 1; i >= 0; i--) {
-    if (gifts[i].contains(p.x, p.y)) { collectGift(gifts[i]); return; }
+// ===== БАСКЕТБОЛ =====
+function startBasketball() {
+  currentMode = 'basketball';
+  lives = 999; score = 0; gameTime = 0;
+  basketballHits = 0; basketballStreak = 0;
+
+  if (!basketballHUD) {
+    basketballHUD = document.createElement('div');
+    basketballHUD.id = 'basketballHUD';
+    basketballHUD.style.cssText = `position: absolute; top: 50px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 24px; font-weight: bold; text-shadow: 3px 3px 0 #000; pointer-events: none; z-index: 15; display: flex; gap: 20px;`;
+    basketballHUD.innerHTML = `
+      <span style="background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 10px; border: 2px solid #000;">🏀 <span id="basketHits">0</span></span>
+      <span style="background: rgba(0,0,0,0.6); padding: 4px 12px; border-radius: 10px; border: 2px solid #000;">🔥 <span id="basketStreak">0</span></span>
+    `;
+    document.getElementById('gameWrap').appendChild(basketballHUD);
+  }
+  document.getElementById('basketHits').textContent = '0';
+  document.getElementById('basketStreak').textContent = '0';
+  basketballHUD.classList.remove('hidden');
+
+  overlay.classList.add('hidden');
+  uiOverlay.classList.add('hidden');
+  pauseBtn.classList.remove('hidden');
+
+  hoop.w = 100; hoop.h = 100;
+  respawnHoop();
+  throwZone.y = H * 0.7; throwZone.h = H * 0.3;
+
+  mandarin = null; dragStart = null; dragCurrent = null; isDragging = false;
+  state = STATE.PLAY;
+  lastTime = performance.now();
+}
+
+function respawnHoop() {
+  hoop.x = randRange(hoop.w / 2, W - hoop.w / 2);
+  hoop.y = H * 0.3;
+}
+
+function updateBasketball(dt) {
+  zalAnimTime += dt;
+  if (mandarin && mandarin.active) {
+    mandarin.x += mandarin.vx * dt;
+    mandarin.y += mandarin.vy * dt;
+    mandarin.vy += 1800 * dt; 
+
+    const dx = Math.abs(mandarin.x - hoop.x);
+    const dy = Math.abs(mandarin.y - hoop.y);
+    if (mandarin.vy > 0 && dx < hoop.w / 2 && dy < hoop.h / 2 && mandarin.y > hoop.y - 30 && mandarin.y < hoop.y + 30) {
+      basketballHits++; basketballStreak++;
+      document.getElementById('basketHits').textContent = basketballHits;
+      document.getElementById('basketStreak').textContent = basketballStreak;
+      let points = 10, coins = 1;
+      if (basketballStreak >= 8 && basketballStreak % 8 === 0) { points *= 2; coins *= 2; showToast('🔥 СТРИК! x2', '#e74c3c'); }
+      score += points; addCoins(coins); addXp(10);
+      spawnParticles(hoop.x, hoop.y, '#ffe66d');
+      mandarin.active = false; mandarin = null; respawnHoop();
+      return;
+    }
+    if (mandarin.y > H + 100 || mandarin.x < -100 || mandarin.x > W + 100) {
+      mandarin.active = false; mandarin = null; respawnHoop();
+    }
+  }
+}
+
+function drawBasketball(dt) {
+  const zalImg = images.zal;
+  if (zalImg && zalImg.complete && zalImg.naturalWidth > 0) {
+    zalAnimTime += dt;
+    const frame = Math.floor(zalAnimTime * zalFPS) % zalTotalFrames;
+    const sx = frame * zalFrameWidth;
+    const scale = Math.max(W / zalFrameWidth, H / zalFrameHeight);
+    const dw = zalFrameWidth * scale, dh = zalFrameHeight * scale;
+    const dx = (W - dw) / 2, dy = (H - dh) / 2;
+    ctx.drawImage(zalImg, sx, 0, zalFrameWidth, zalFrameHeight, dx, dy, dw, dh);
+  } else { ctx.fillStyle = '#3a2a4d'; ctx.fillRect(0, 0, W, H); }
+
+  if (images.kolco && images.kolco.complete) {
+    ctx.drawImage(images.kolco, hoop.x - KOLCO_SIZE / 2, hoop.y - KOLCO_SIZE / 2, KOLCO_SIZE, KOLCO_SIZE);
+  } else {
+    ctx.save(); ctx.strokeStyle = '#ff6b35'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.ellipse(hoop.x, hoop.y, hoop.w / 2, hoop.h / 2, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   }
 
-  if (currentLocation === LOCATIONS.DEFAULT) {
-    for (let i = cards.length - 1; i >= 0; i--) {
-      if (cards[i].contains(p.x, p.y)) { selectCard(cards[i]); break; }
-    }
-  } else {
-    for (let i = iceObjects.length - 1; i >= 0; i--) {
-      if (iceObjects[i].contains(p.x, p.y)) { selectIceObj(iceObjects[i]); break; }
+  if (mandarin && mandarin.active) {
+    if (images.mandarin && images.mandarin.complete) {
+      ctx.drawImage(images.mandarin, mandarin.x - MANDARIN_SIZE / 2, mandarin.y - MANDARIN_SIZE / 2, MANDARIN_SIZE, MANDARIN_SIZE);
+    } else {
+      ctx.fillStyle = 'orange'; ctx.beginPath(); ctx.arc(mandarin.x, mandarin.y, 30, 0, Math.PI * 2); ctx.fill();
     }
   }
+
+  if (isDragging && dragStart && dragCurrent) {
+    ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = '#00ff00';
+    ctx.fillRect(0, throwZone.y, W, throwZone.h); ctx.restore();
+    const dx = dragStart.x - dragCurrent.x;
+    const dy = dragStart.y - dragCurrent.y;
+    const power = Math.min(1, Math.sqrt(dx * dx + dy * dy) / 300);
+    const angle = Math.atan2(dy, dx);
+    const arcLength = 100 * power;
+    ctx.save(); ctx.strokeStyle = '#ffff00'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]);
+    ctx.beginPath();
+    ctx.moveTo(dragStart.x, dragStart.y);
+    ctx.quadraticCurveTo(
+      dragStart.x + Math.cos(angle) * arcLength * 0.5,
+      dragStart.y + Math.sin(angle) * arcLength * 0.5 - 50,
+      dragStart.x + Math.cos(angle) * arcLength,
+      dragStart.y + Math.sin(angle) * arcLength
+    );
+    ctx.stroke(); ctx.restore();
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    ctx.globalAlpha = Math.max(0, p.life / 0.6);
+    ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function handleBasketballTouchStart(p) {
+  if (p.y > throwZone.y) {
+    isDragging = true;
+    dragStart = { x: p.x, y: p.y };
+    dragCurrent = { x: p.x, y: p.y };
+  }
+}
+function handleBasketballTouchMove(p) {
+  if (isDragging && dragStart) dragCurrent = { x: p.x, y: p.y };
+}
+function handleBasketballTouchEnd() {
+  if (!isDragging || !dragStart || !dragCurrent) {
+    isDragging = false; dragStart = null; dragCurrent = null; return;
+  }
+  const dx = dragStart.x - dragCurrent.x;
+  const dy = dragStart.y - dragCurrent.y;
+  const power = Math.min(1, Math.sqrt(dx * dx + dy * dy) / 300);
+  const angle = Math.atan2(dy, dx);
+  const speed = (800 + power * 600); 
+  if (mandarin === null) {
+    mandarin = { x: dragStart.x, y: dragStart.y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, active: true };
+    playClick();
+  }
+  isDragging = false; dragStart = null; dragCurrent = null;
+}
+
+// ===== ОБРАБОТКА КАСАНИЙ =====
+canvas.addEventListener('pointerdown', (e) => {
+  const p = pointerPos(e);
+  if (state !== STATE.PLAY) return;
+  if (currentMode === 'basketball') {
+    handleBasketballTouchStart(p);
+  } else {
+    for (let i = gifts.length - 1; i >= 0; i--) {
+      if (gifts[i].contains(p.x, p.y)) { collectGift(gifts[i]); return; }
+    }
+    if (currentLocation === LOCATIONS.DEFAULT) {
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (cards[i].contains(p.x, p.y)) { selectCard(cards[i]); break; }
+      }
+    } else {
+      for (let i = iceObjects.length - 1; i >= 0; i--) {
+        if (iceObjects[i].contains(p.x, p.y)) { selectIceObj(iceObjects[i]); break; }
+      }
+    }
+  }
+  e.preventDefault();
+}, { passive: false });
+
+canvas.addEventListener('pointermove', (e) => {
+  if (state !== STATE.PLAY || currentMode !== 'basketball') return;
+  const p = pointerPos(e);
+  handleBasketballTouchMove(p);
+  e.preventDefault();
+}, { passive: false });
+
+canvas.addEventListener('pointerup', (e) => {
+  if (state !== STATE.PLAY || currentMode !== 'basketball') return;
+  handleBasketballTouchEnd();
+  e.preventDefault();
+}, { passive: false });
+
+canvas.addEventListener('pointercancel', (e) => {
+  if (state !== STATE.PLAY || currentMode !== 'basketball') return;
+  handleBasketballTouchEnd();
   e.preventDefault();
 }, { passive: false });
 
@@ -1174,17 +972,11 @@ btnReply.addEventListener('click', () => doAction('reply'));
 btnBan.addEventListener('click', () => doAction('ban'));
 
 function updateButtons() {
-  if (state !== STATE.PLAY) {
-    btnReply.disabled = true;
-    btnBan.disabled = true;
-    return;
-  }
+  if (state !== STATE.PLAY) { btnReply.disabled = true; btnBan.disabled = true; return; }
   if (currentLocation === LOCATIONS.DEFAULT) {
-    btnReply.disabled = !selectedCard;
-    btnBan.disabled = !selectedCard;
+    btnReply.disabled = !selectedCard; btnBan.disabled = !selectedCard;
   } else {
-    btnReply.disabled = !selectedIceObj;
-    btnBan.disabled = !selectedIceObj;
+    btnReply.disabled = !selectedIceObj; btnBan.disabled = !selectedIceObj;
   }
 }
 
@@ -1193,7 +985,7 @@ pauseBtn.addEventListener('click', () => {
     state = STATE.PAUSE;
     pauseModal.classList.remove('hidden');
     stopBattleMusic();
-    uiOverlay.classList.add('hidden'); 
+    uiOverlay.classList.add('hidden');
   }
 });
 
@@ -1202,8 +994,8 @@ resumeBtn.addEventListener('click', () => {
   state = STATE.PLAY;
   pauseModal.classList.add('hidden');
   uiOverlay.classList.remove('hidden');
-  playBattleMusic(); 
-  lastTime = performance.now(); 
+  playBattleMusic();
+  lastTime = performance.now();
 });
 
 toMainMenuBtn.addEventListener('click', () => {
@@ -1252,7 +1044,7 @@ profileWidget.addEventListener('click', () => {
 closeStatsBtn.addEventListener('click', () => { playClick(); statsModal.classList.add('hidden'); });
 
 document.getElementById('uiNickname').addEventListener('click', (e) => {
-  e.stopPropagation(); 
+  e.stopPropagation();
   playClick();
   nicknameInput.value = playerNickname;
   nicknameModal.classList.remove('hidden');
@@ -1269,14 +1061,13 @@ saveNickBtn.addEventListener('click', () => {
   nicknameModal.classList.add('hidden');
   playClick();
 });
-
 cancelNickBtn.addEventListener('click', () => { nicknameModal.classList.add('hidden'); playClick(); });
 
-function openLocationMenu() {
+// ===== КНОПКИ ВЫБОРА ЛОКАЦИИ/РЕЖИМА =====
+startBtn.addEventListener('click', () => {
   playClick();
   mainMenu.classList.add('hidden');
   locationMenu.classList.remove('hidden');
-  
   if (playerLevel >= 10) {
     btnLocIce.classList.remove('disabled');
     btnLocIce.style.pointerEvents = 'auto';
@@ -1284,9 +1075,25 @@ function openLocationMenu() {
     btnLocIce.classList.add('disabled');
     btnLocIce.style.pointerEvents = 'none';
   }
-}
+});
 
-startBtn.addEventListener('click', openLocationMenu);
+modeBtn.addEventListener('click', () => {
+  playClick();
+  locationMenu.classList.add('hidden');
+  modeMenu.classList.remove('hidden');
+});
+
+btnModeBasketball.addEventListener('click', () => {
+  playClick();
+  modeMenu.classList.add('hidden');
+  startBasketball();
+});
+
+btnModeBack.addEventListener('click', () => {
+  playClick();
+  modeMenu.classList.add('hidden');
+  locationMenu.classList.remove('hidden');
+});
 
 btnLocDefault.addEventListener('click', () => {
   playClick();
@@ -1312,16 +1119,16 @@ btnLocBack.addEventListener('click', () => {
 
 function startGame() {
   playClick();
+  currentMode = 'classic';
   stopMenuMusic();
-  playBattleMusic(); 
-  
+  playBattleMusic();
   profileWidget.style.display = '';
   coinWidget.style.display = '';
-
   overlay.classList.add('hidden');
   uiOverlay.classList.remove('hidden');
   pauseModal.classList.add('hidden');
   locationMenu.classList.add('hidden');
+  modeMenu.classList.add('hidden');
 
   speedModifier = 1.0;
   if (ownedItems.includes('termos')) speedModifier *= 0.85;
@@ -1330,19 +1137,15 @@ function startGame() {
   maxLives = ownedItems.includes('heart') ? 4 : 3;
   lives = maxLives;
   catSaveUsed = false;
-
-  score = 0;
-  gameTime = 0; 
+  score = 0; gameTime = 0;
   cards = []; gifts = []; iceObjects = [];
   selectedCard = null; selectedIceObj = null; particles = [];
   spawnTimer = 1.0; iceSpawnTimer = 1.0; baseSpawnInterval = 2.5; shake = 0;
-  
   effectNoSpawnTime = 0; effectSlowFallTime = 0; effectDoubleScoreTime = 0; effectFreezeTime = 0;
+  iceSantaAnimTime = 0; santaAnimTime = 0; roomAnimTime = 0;
 
-  iceSantaAnimTime = 0;
-  santaAnimTime = 0;
-  roomAnimTime = 0;
-  
+  if (basketballHUD) basketballHUD.classList.add('hidden');
+
   state = STATE.PLAY;
   updateHUD();
   updateButtons();
@@ -1353,20 +1156,15 @@ function returnToMenu() {
   playClick();
   stopBattleMusic();
   playMenuMusic();
-  
   profileWidget.style.display = '';
   coinWidget.style.display = '';
-
   currentLocation = LOCATIONS.DEFAULT;
-  cards = [];
-  gifts = [];
-  iceObjects = [];
-  selectedCard = null;
-  selectedIceObj = null;
-  particles = [];
-  shake = 0;
-  canvas.style.transform = '';
-  
+  currentMode = 'classic';
+  cards = []; gifts = []; iceObjects = [];
+  selectedCard = null; selectedIceObj = null; particles = [];
+  shake = 0; canvas.style.transform = '';
+  if (basketballHUD) basketballHUD.classList.add('hidden');
+
   mainMenu.innerHTML = `
     <div class="menu-buttons">
       <button id="startBtn" class="btn-img"><img src="sprites/igrat.png" alt="Играть"></button>
@@ -1375,34 +1173,29 @@ function returnToMenu() {
     </div>
   `;
   mainMenu.classList.remove('hidden');
-  
-  document.getElementById('startBtn').addEventListener('click', openLocationMenu);
+  document.getElementById('startBtn').addEventListener('click', () => {
+    playClick(); mainMenu.classList.add('hidden'); locationMenu.classList.remove('hidden');
+    if (playerLevel >= 10) { btnLocIce.classList.remove('disabled'); btnLocIce.style.pointerEvents = 'auto'; }
+    else { btnLocIce.classList.add('disabled'); btnLocIce.style.pointerEvents = 'none'; }
+  });
   document.getElementById('settingsBtn').addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); settingsMenu.classList.remove('hidden'); });
   document.getElementById('shopBtn').addEventListener('click', () => { playClick(); mainMenu.classList.add('hidden'); shopMenu.classList.remove('hidden'); });
-  
+
   overlay.classList.remove('hidden');
   settingsMenu.classList.add('hidden');
   shopMenu.classList.add('hidden');
   uiOverlay.classList.add('hidden');
-  
   updateProfileUI();
-  
   state = STATE.MENU;
   lastTime = performance.now();
 }
 
 function endGame(won) {
   state = STATE.OVER;
-  stopBattleMusic(); 
-
-  selectedCard = null;
-  selectedIceObj = null;
-  cards = [];
-  iceObjects = [];
-  gifts = [];
-  particles = [];
-  shake = 0;
-  canvas.style.transform = '';
+  stopBattleMusic();
+  selectedCard = null; selectedIceObj = null;
+  cards = []; iceObjects = []; gifts = []; particles = [];
+  shake = 0; canvas.style.transform = '';
 
   if (score > 0) {
     topRecords.push({ score: score, time: Math.floor(gameTime) });
@@ -1416,7 +1209,7 @@ function endGame(won) {
   settingsMenu.classList.add('hidden');
   shopMenu.classList.add('hidden');
   locationMenu.classList.add('hidden');
-
+  if (basketballHUD) basketballHUD.classList.add('hidden');
   profileWidget.style.display = 'none';
   coinWidget.style.display = 'none';
 
@@ -1430,49 +1223,24 @@ function endGame(won) {
     <div class="menu-buttons" style="margin-top: 20px; gap: 12px; width: 100%;">
       <button id="restartBtn" class="btn-img" style="height: 80px;"><img src="sprites/igrat.png" alt="Ещё раз"></button>
       <button id="challengeBtn" class="text-btn blue" style="width: 80%;">📤 БРОСИТЬ ВЫЗОВ</button>
-      <button id="toMenuBtn" class="btn-icon" style="width: 80%;">
-        <img src="sprites/nazad.png" alt="В меню">
-      </button>
+      <button id="toMenuBtn" class="btn-icon" style="width: 80%;"><img src="sprites/nazad.png" alt="В меню"></button>
     </div>
   `;
   mainMenu.classList.remove('hidden');
 
   setTimeout(() => {
-    const restartBtn = document.getElementById('restartBtn');
-    const challengeBtn = document.getElementById('challengeBtn');
-    const toMenuBtn = document.getElementById('toMenuBtn');
-
-    if (restartBtn) {
-      restartBtn.addEventListener('click', () => {
-        playClick();
-        profileWidget.style.display = '';
-        coinWidget.style.display = '';
-        startGame();
-      });
-    }
-
-    if (toMenuBtn) {
-      toMenuBtn.addEventListener('click', () => {
-        playClick();
-        profileWidget.style.display = '';
-        coinWidget.style.display = '';
-        returnToMenu();
-      });
-    }
-
-    if (challengeBtn) {
-      challengeBtn.addEventListener('click', () => {
-        playClick();
-        const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд? Играй тут: @spam_santa_game_bot`;
-        if (navigator.share) {
-          navigator.share({ title: 'Вызов от Деда Мороза!', text: text }).catch((error) => console.log('Ошибка шаринга:', error));
-        } else {
-          navigator.clipboard.writeText(text)
-            .then(() => showToast('Текст скопирован!', '#3498db'))
-            .catch(() => showToast('Не удалось скопировать', '#e74c3c'));
-        }
-      });
-    }
+    document.getElementById('restartBtn')?.addEventListener('click', () => {
+      playClick(); profileWidget.style.display = ''; coinWidget.style.display = ''; startGame();
+    });
+    document.getElementById('toMenuBtn')?.addEventListener('click', () => {
+      playClick(); profileWidget.style.display = ''; coinWidget.style.display = ''; returnToMenu();
+    });
+    document.getElementById('challengeBtn')?.addEventListener('click', () => {
+      playClick();
+      const text = `🎅 Я набрал ${score} очков в игре "Ban the Spam, Santa"! Сможешь побить мой рекорд? Играй тут: @spam_santa_game_bot`;
+      if (navigator.share) navigator.share({ title: 'Вызов от Деда Мороза!', text }).catch(e=>console.log(e));
+      else navigator.clipboard.writeText(text).then(() => showToast('Текст скопирован!', '#3498db')).catch(() => showToast('Не удалось скопировать', '#e74c3c'));
+    });
   }, 0);
 }
 
@@ -1480,28 +1248,22 @@ window.addEventListener('load', () => {
   const urlParams = new URLSearchParams(window.location.search);
   const challenger = urlParams.get('challenger');
   const scoreStr = urlParams.get('score');
-
   if (challenger && scoreStr) {
     challengeBanner.innerHTML = `⚔️ Вызов от <b>${challenger}</b>!<br>Он набрал ${scoreStr} очков.<br>Побей его рекорд!`;
     challengeBanner.classList.add('show');
     setTimeout(() => challengeBanner.classList.remove('show'), 10000);
   }
 
-  // --- ЗАГРУЗОЧНЫЙ ЭКРАН НА ФОНЕ КОМНАТЫ ---
   const splash = document.getElementById('splashScreen');
   const loadingBarFill = document.getElementById('loadingBarFill');
-  
   const LOAD_DURATION = 5000;
   const startTime = Date.now();
-  
   function updateLoading() {
     const elapsed = Date.now() - startTime;
     const progress = Math.min(100, (elapsed / LOAD_DURATION) * 100);
     loadingBarFill.style.width = progress + '%';
-    
-    if (progress < 100) {
-      requestAnimationFrame(updateLoading);
-    } else {
+    if (progress < 100) requestAnimationFrame(updateLoading);
+    else {
       splash.classList.add('fade-out');
       setTimeout(() => {
         splash.classList.add('hidden');
@@ -1512,7 +1274,6 @@ window.addEventListener('load', () => {
       }, 800);
     }
   }
-  
   requestAnimationFrame(updateLoading);
 });
 
@@ -1524,7 +1285,6 @@ function initSnow() {
   }
 }
 
-// АНИМИРОВАННЫЙ ФОН В МЕНЮ
 let menuRoomAnimTime = 0;
 function drawMenuBackground(dt) {
   const bgImg = images.room;
@@ -1533,23 +1293,16 @@ function drawMenuBackground(dt) {
     const frame = Math.floor(menuRoomAnimTime * roomFPS) % roomTotalFrames;
     const sx = frame * roomFrameWidth;
     const scale = Math.max(W / roomFrameWidth, H / roomFrameHeight);
-    const dw = roomFrameWidth * scale;
-    const dh = roomFrameHeight * scale;
-    const dx = (W - dw) / 2;
-    const dy = (H - dh) / 2;
+    const dw = roomFrameWidth * scale, dh = roomFrameHeight * scale;
+    const dx = (W - dw) / 2, dy = (H - dh) / 2;
     ctx.drawImage(bgImg, sx, 0, roomFrameWidth, roomFrameHeight, dx, dy, dw, dh);
-  } else {
-    ctx.fillStyle = '#3a2a4d';
-    ctx.fillRect(0, 0, W, H);
-  }
-
+  } else { ctx.fillStyle = '#3a2a4d'; ctx.fillRect(0, 0, W, H); }
   for (const s of snowflakes) {
     s.y += s.vy * dt; s.x += s.vx * dt;
     if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
     ctx.fillStyle = 'rgba(255,255,255,.4)';
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
   }
-
   if (images.santa && images.santa.complete) {
     santaAnimTime += dt;
     const frame = Math.floor(santaAnimTime * santaFPS) % santaTotalFrames;
@@ -1565,45 +1318,37 @@ function drawMenuBackground(dt) {
 
 function drawBackground(dt) {
   let bgImg = currentLocation === LOCATIONS.ICE ? images.iceFon : images.room;
-  
   if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
     if (currentLocation === LOCATIONS.DEFAULT) {
       roomAnimTime += dt;
       const frame = Math.floor(roomAnimTime * roomFPS) % roomTotalFrames;
       const sx = frame * roomFrameWidth;
       const scale = Math.max(W / roomFrameWidth, H / roomFrameHeight);
-      const dw = roomFrameWidth * scale;
-      const dh = roomFrameHeight * scale;
-      const dx = (W - dw) / 2;
-      const dy = (H - dh) / 2;
+      const dw = roomFrameWidth * scale, dh = roomFrameHeight * scale;
+      const dx = (W - dw) / 2, dy = (H - dh) / 2;
       ctx.drawImage(bgImg, sx, 0, roomFrameWidth, roomFrameHeight, dx, dy, dw, dh);
     } else {
       const scale = Math.max(W / 1080, H / 1919);
-      const dw = 1080 * scale;
-      const dh = 1919 * scale;
-      const dx = (W - dw) / 2;
-      const dy = (H - dh) / 2;
+      const dw = 1080 * scale, dh = 1919 * scale;
+      const dx = (W - dw) / 2, dy = (H - dh) / 2;
       ctx.drawImage(bgImg, dx, dy, dw, dh);
     }
   } else {
     ctx.fillStyle = currentLocation === LOCATIONS.ICE ? '#1a2a4a' : '#3a2a4d';
     ctx.fillRect(0, 0, W, H);
   }
-
   for (const s of snowflakes) {
     s.y += s.vy * dt; s.x += s.vx * dt;
     if (s.y > H) { s.y = -5; s.x = Math.random() * W; }
     ctx.fillStyle = 'rgba(255,255,255,.4)';
     ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
   }
-
   if (state === STATE.PLAY || state === STATE.PAUSE) drawSantaSprite(dt);
 }
 
 function drawSantaSprite(dt) {
   let santaImg = currentLocation === LOCATIONS.ICE ? images.iceSanta : images.santa;
   if (!santaImg || !santaImg.complete) return;
-  
   let frameW, frameH, totalFrames, fps;
   if (currentLocation === LOCATIONS.ICE) {
     frameW = iceSantaFrameWidth; frameH = iceSantaFrameHeight; totalFrames = iceSantaTotalFrames; fps = iceSantaFPS;
@@ -1612,17 +1357,13 @@ function drawSantaSprite(dt) {
     frameW = santaFrameWidth; frameH = santaFrameHeight; totalFrames = santaTotalFrames; fps = santaFPS;
     santaAnimTime += dt;
   }
-  
   let animTime = currentLocation === LOCATIONS.ICE ? iceSantaAnimTime : santaAnimTime;
   const frame = Math.floor(animTime * fps) % totalFrames;
   const sx = frame * frameW;
-  
-  const scaleFactor = 1.2; 
-  const drawW = frameW * scaleFactor;
-  const drawH = frameH * scaleFactor;
+  const scaleFactor = 1.2;
+  const drawW = frameW * scaleFactor, drawH = frameH * scaleFactor;
   const drawX = W * 0.5 - drawW / 2;
-  const drawY = H * 0.72 - drawH / 2; 
-  
+  const drawY = H * 0.72 - drawH / 2;
   ctx.drawImage(santaImg, sx, 0, frameW, frameH, drawX, drawY, drawW, drawH);
 }
 
@@ -1630,73 +1371,45 @@ function drawCard(c) {
   ctx.save();
   ctx.translate(c.x + c.w / 2, c.y + c.h / 2);
   ctx.rotate(c.rot);
-
-  let img = images.cardSpam;
-  let textColor = '#fff';
-  let textShadow = '#000';
-
+  let img = images.cardSpam, textColor = '#fff', textShadow = '#000';
   if (!c.isSpam) {
     if (c.isGirl) { img = images.cardLetterGirl; textColor = '#d81b60'; textShadow = '#fff'; }
     else { img = images.cardLetterBoy; textColor = '#fff'; textShadow = '#000'; }
-  } else {
-    textColor = '#ffeb3b'; textShadow = '#b71c1c';
-  }
-
-  if (img && img.complete) {
-    ctx.drawImage(img, -c.w/2, -c.h/2, c.w, c.h);
-  } else {
-    ctx.fillStyle = '#333'; roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.fill();
-  }
-
-  if (c.selected) {
-    ctx.lineWidth = 6; ctx.strokeStyle = '#2ecc71';
-    roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.stroke();
-  }
-
+  } else { textColor = '#ffeb3b'; textShadow = '#b71c1c'; }
+  if (img && img.complete) ctx.drawImage(img, -c.w/2, -c.h/2, c.w, c.h);
+  else { ctx.fillStyle = '#333'; roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.fill(); }
+  if (c.selected) { ctx.lineWidth = 6; ctx.strokeStyle = '#2ecc71'; roundRect(-c.w/2, -c.h/2, c.w, c.h, 10); ctx.stroke(); }
   ctx.fillStyle = textColor;
   ctx.font = 'bold 16px "Comic Sans MS", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = textShadow;
-  
-  const textBoxW = c.w - 40; 
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3; ctx.strokeStyle = textShadow;
+  const textBoxW = c.w - 40;
   const lines = wrapTextLines(c.text, textBoxW);
   const lineHeight = 18;
   const totalH = lines.length * lineHeight;
-
   lines.forEach((line, i) => {
     const yOffset = -totalH / 2 + lineHeight / 2 + i * lineHeight;
     ctx.strokeText(line, 0, yOffset);
     ctx.fillText(line, 0, yOffset);
   });
-
   ctx.restore();
 }
 
 function wrapTextLines(text, maxWidth) {
   const words = text.split(' ');
-  let line = '';
-  let lines = [];
+  let line = '', lines = [];
   ctx.font = 'bold 16px "Comic Sans MS", sans-serif';
   for (let n = 0; n < words.length; n++) {
     const test = line + words[n] + ' ';
-    if (ctx.measureText(test).width > maxWidth && n > 0) {
-      lines.push(line.trim());
-      line = words[n] + ' ';
-    } else {
-      line = test;
-    }
+    if (ctx.measureText(test).width > maxWidth && n > 0) { lines.push(line.trim()); line = words[n] + ' '; }
+    else line = test;
   }
   lines.push(line.trim());
   return lines;
 }
 
 function drawGift(g) {
-  if (!images['gift'+g.type] || !images['gift'+g.type].complete) {
-    ctx.fillStyle = 'red'; ctx.fillRect(g.x, g.y, g.w, g.h);
-    return;
-  }
+  if (!images['gift'+g.type] || !images['gift'+g.type].complete) { ctx.fillStyle = 'red'; ctx.fillRect(g.x, g.y, g.w, g.h); return; }
   ctx.save();
   ctx.translate(g.x + g.w / 2, g.y + g.h / 2);
   ctx.rotate(Math.sin(g.y * 0.05) * 0.1);
@@ -1706,58 +1419,34 @@ function drawGift(g) {
 
 function drawIceObject(obj) {
   let img = obj.isGood ? images.iceYes : images.iceNo;
-  
-  if (!img || !img.complete) {
-    ctx.fillStyle = obj.isGood ? 'rgba(46, 204, 113, 0.8)' : 'rgba(231, 76, 60, 0.8)';
-    roundRect(obj.x, obj.y, obj.w, obj.h, 10); ctx.fill();
-    return;
-  }
-  
+  if (!img || !img.complete) { ctx.fillStyle = obj.isGood ? 'rgba(46,204,113,0.8)' : 'rgba(231,76,60,0.8)'; roundRect(obj.x, obj.y, obj.w, obj.h, 10); ctx.fill(); return; }
   ctx.save();
   ctx.translate(obj.x + obj.w / 2, obj.y + obj.h / 2);
   ctx.rotate(Math.sin(obj.wobble) * 0.05);
-  
   ctx.drawImage(img, -obj.w/2, -obj.h/2, obj.w, obj.h);
-  
-  if (obj.selected) {
-    ctx.lineWidth = 6;
-    ctx.strokeStyle = '#00ffff';
-    roundRect(-obj.w/2, -obj.h/2, obj.w, obj.h, 10);
-    ctx.stroke();
-  }
-  
+  if (obj.selected) { ctx.lineWidth = 6; ctx.strokeStyle = '#00ffff'; roundRect(-obj.w/2, -obj.h/2, obj.w, obj.h, 10); ctx.stroke(); }
   let textColor = obj.isGood ? '#e0ffff' : '#ff9999';
   let textShadow = obj.isGood ? '#003366' : '#660000';
-  
   ctx.fillStyle = textColor;
   ctx.font = 'bold 14px "Comic Sans MS", sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = textShadow;
-  
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 3; ctx.strokeStyle = textShadow;
   const textBoxW = obj.w - 30;
   const lines = wrapTextLines(obj.text, textBoxW);
   const lineHeight = 16;
   const totalH = lines.length * lineHeight;
-  
   lines.forEach((line, i) => {
     const yOffset = -totalH / 2 + lineHeight / 2 + i * lineHeight;
     ctx.strokeText(line, 0, yOffset);
     ctx.fillText(line, 0, yOffset);
   });
-  
   ctx.restore();
 }
 
 function roundRect(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 
 function drawParticles(dt) {
@@ -1774,95 +1463,75 @@ function drawParticles(dt) {
 function loop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
-
-  if (dt > 0.1) {
-    requestAnimationFrame(loop);
-    return;
-  }
-  
-  if (state === STATE.MENU) {
-    drawMenuBackground(dt);
-    requestAnimationFrame(loop);
-    return;
-  }
-  
+  if (dt > 0.1) { requestAnimationFrame(loop); return; }
+  if (state === STATE.MENU) { drawMenuBackground(dt); requestAnimationFrame(loop); return; }
   if (state === STATE.PAUSE) {
-    drawBackground(0); 
-    for (const c of cards) drawCard(c);
-    for (const g of gifts) drawGift(g);
-    for (const o of iceObjects) drawIceObject(o);
-    requestAnimationFrame(loop);
-    return;
-  }
-
-  drawBackground(dt);
-
-  if (state === STATE.PLAY) {
-    gameTime += dt; 
-    if (effectNoSpawnTime > 0) effectNoSpawnTime -= dt;
-    if (effectSlowFallTime > 0) effectSlowFallTime -= dt;
-    if (effectDoubleScoreTime > 0) effectDoubleScoreTime -= dt;
-    if (effectFreezeTime > 0) effectFreezeTime -= dt;
-
-    if (currentLocation === LOCATIONS.DEFAULT) {
-      spawnTimer -= dt;
-      if (spawnTimer <= 0 && effectFreezeTime <= 0) { 
-        spawnCard();
-        const chaos = Math.min(score / 100, 1);
-        baseSpawnInterval = 2.5 - chaos * 1.5; 
-        spawnTimer = Math.max(0.8, baseSpawnInterval * randRange(0.8, 1.2)); 
-        if (score >= 100 && Math.random() < 0.2) spawnCard(); 
-      }
-
-      for (let i = cards.length - 1; i >= 0; i--) {
-        const c = cards[i]; c.update(dt);
-        if (c.gone) cardFell(c);
-      }
-    } else {
-      iceSpawnTimer -= dt;
-      if (iceSpawnTimer <= 0 && effectFreezeTime <= 0) {
-        spawnIceObject();
-        const chaos = Math.min(score / 100, 1);
-        let interval = 1.8 - chaos * 0.8;
-        iceSpawnTimer = Math.max(0.6, interval * randRange(0.8, 1.2));
-      }
-      
-      for (let i = iceObjects.length - 1; i >= 0; i--) {
-        const o = iceObjects[i]; o.update(dt);
-        if (o.gone) iceObjFell(o);
-      }
-    }
-
-    if (Math.random() < 0.0005 && gifts.length === 0) spawnGift();
-
-    for (let i = gifts.length - 1; i >= 0; i--) {
-      const g = gifts[i]; g.update(dt);
-      if (g.gone) gifts.splice(i, 1);
-    }
-
-    drawParticles(dt);
-    if (currentLocation === LOCATIONS.DEFAULT) {
+    if (currentMode === 'basketball') drawBasketball(0);
+    else {
+      drawBackground(0);
       for (const c of cards) drawCard(c);
-    } else {
+      for (const g of gifts) drawGift(g);
       for (const o of iceObjects) drawIceObject(o);
     }
-    for (const g of gifts) drawGift(g);
-    
-    updateButtons();
-
-    if (shake > 0) {
-      const sx = randRange(-shake, shake);
-      const sy = randRange(-shake, shake);
-      canvas.style.transform = `translate(${sx}px, ${sy}px)`;
-      shake *= 0.85;
-      if (shake < 0.5) { shake = 0; canvas.style.transform = ''; }
-    } else {
-      canvas.style.transform = '';
-    }
-  } else {
-    drawParticles(dt);
+    requestAnimationFrame(loop); return;
   }
-
+  if (currentMode === 'basketball') {
+    updateBasketball(dt);
+    drawBasketball(dt);
+    document.getElementById('basketHits').textContent = basketballHits;
+    document.getElementById('basketStreak').textContent = basketballStreak;
+  } else {
+    drawBackground(dt);
+    if (state === STATE.PLAY) {
+      gameTime += dt;
+      if (effectNoSpawnTime > 0) effectNoSpawnTime -= dt;
+      if (effectSlowFallTime > 0) effectSlowFallTime -= dt;
+      if (effectDoubleScoreTime > 0) effectDoubleScoreTime -= dt;
+      if (effectFreezeTime > 0) effectFreezeTime -= dt;
+      if (currentLocation === LOCATIONS.DEFAULT) {
+        spawnTimer -= dt;
+        if (spawnTimer <= 0 && effectFreezeTime <= 0) {
+          spawnCard();
+          const chaos = Math.min(score / 100, 1);
+          baseSpawnInterval = 2.5 - chaos * 1.5;
+          spawnTimer = Math.max(0.8, baseSpawnInterval * randRange(0.8, 1.2));
+          if (score >= 100 && Math.random() < 0.2) spawnCard();
+        }
+        for (let i = cards.length - 1; i >= 0; i--) {
+          const c = cards[i]; c.update(dt);
+          if (c.gone) cardFell(c);
+        }
+      } else {
+        iceSpawnTimer -= dt;
+        if (iceSpawnTimer <= 0 && effectFreezeTime <= 0) {
+          spawnIceObject();
+          const chaos = Math.min(score / 100, 1);
+          let interval = 1.8 - chaos * 0.8;
+          iceSpawnTimer = Math.max(0.6, interval * randRange(0.8, 1.2));
+        }
+        for (let i = iceObjects.length - 1; i >= 0; i--) {
+          const o = iceObjects[i]; o.update(dt);
+          if (o.gone) iceObjFell(o);
+        }
+      }
+      if (Math.random() < 0.0005 && gifts.length === 0) spawnGift();
+      for (let i = gifts.length - 1; i >= 0; i--) {
+        const g = gifts[i]; g.update(dt);
+        if (g.gone) gifts.splice(i, 1);
+      }
+      drawParticles(dt);
+      if (currentLocation === LOCATIONS.DEFAULT) for (const c of cards) drawCard(c);
+      else for (const o of iceObjects) drawIceObject(o);
+      for (const g of gifts) drawGift(g);
+      updateButtons();
+      if (shake > 0) {
+        const sx = randRange(-shake, shake), sy = randRange(-shake, shake);
+        canvas.style.transform = `translate(${sx}px, ${sy}px)`;
+        shake *= 0.85;
+        if (shake < 0.5) { shake = 0; canvas.style.transform = ''; }
+      } else canvas.style.transform = '';
+    } else drawParticles(dt);
+  }
   requestAnimationFrame(loop);
 }
 
