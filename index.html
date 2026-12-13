@@ -401,6 +401,7 @@ const SPRITES = {
   mandarin: 'sprites/mandarin.png',
   kolco: 'sprites/kolco.png',
   billiardFon: 'sprites/billiard-fon.png',
+  billiardStol: 'sprites/stol.png', // Добавлен ваш стол
   gameBall: 'sprites/game-ball.png',
   bitok: 'sprites/bitok.png',
   kiy: 'sprites/kiy.png'
@@ -633,10 +634,11 @@ let billiardPower = 0.5;
 let billiardPottedCount = 0;
 let billiardBotTurn = false;
 let billiardBotTimer = 0;
-let billiardTable = { x: 0, y: 0, w: 0, h: 0 };
-let billiardFriction = 0.99;
-const BILLIARD_BALL_SIZE = 48;
-const BITOK_SIZE = 38;
+let billiardTable = { x: 0, y: 0, w: 0, h: 0, drawX: 0, drawY: 0, drawW: 0, drawH: 0, scale: 1 };
+let billiardFriction = 0.965;
+let billiardScoredThisTurn = false;
+const BILLIARD_BALL_SIZE = 38;
+const BITOK_SIZE = 30;
 const KIY_W = 512, KIY_H = 171;
 
 const LETTER_TEXTS = [
@@ -1025,6 +1027,7 @@ function startBilliard() {
   billiardPottedCount = 0;
   billiardBotTurn = false;
   billiardBotTimer = 0;
+  billiardScoredThisTurn = false;
   billiardBalls = [];
   billiardCueBall = null;
   billiardPockets = [];
@@ -1032,25 +1035,35 @@ function startBilliard() {
   billiardPower = 0.5;
   powerSlider.value = 0.5;
 
-  // Маленькие симметричные отступы сверху и снизу
-  const marginX = Math.max(20, W * 0.12);
-  const marginY = Math.max(20, H * 0.025);
-  billiardTable.x = marginX;
-  billiardTable.y = marginY;
-  billiardTable.w = W - marginX * 2;
-  billiardTable.h = H - marginY * 2;
+  // Координаты сукна и луз на вашей картинке 1080x1919
+  const IMG_W = 1080, IMG_H = 1919;
+  const FELT_X = 183, FELT_Y = 230, FELT_W = 714, FELT_H = 1459;
 
-  const pw = 36;
+  // Масштабируем картинку так, чтобы она красиво вписалась в экран (с отступами)
+  billiardTable.scale = Math.min(W / IMG_W, (H - 20) / IMG_H); 
+  billiardTable.drawW = IMG_W * billiardTable.scale;
+  billiardTable.drawH = IMG_H * billiardTable.scale;
+  billiardTable.drawX = (W - billiardTable.drawW) / 2;
+  billiardTable.drawY = (H - billiardTable.drawH) / 2;
+
+  // Вычисляем реальную зону сукна на экране для физики
+  billiardTable.x = billiardTable.drawX + FELT_X * billiardTable.scale;
+  billiardTable.y = billiardTable.drawY + FELT_Y * billiardTable.scale;
+  billiardTable.w = FELT_W * billiardTable.scale;
+  billiardTable.h = FELT_H * billiardTable.scale;
+
+  // Создаём лузы по точным координатам
+  const pocketR = 35 * billiardTable.scale; // радиус чёрного отверстия
   billiardPockets = [
-    { x: billiardTable.x, y: billiardTable.y, w: pw, h: pw },
-    { x: billiardTable.x + billiardTable.w / 2 - pw / 2, y: billiardTable.y, w: pw, h: pw },
-    { x: billiardTable.x + billiardTable.w - pw, y: billiardTable.y, w: pw, h: pw },
-    { x: billiardTable.x, y: billiardTable.y + billiardTable.h - pw, w: pw, h: pw },
-    { x: billiardTable.x + billiardTable.w / 2 - pw / 2, y: billiardTable.y + billiardTable.h - pw, w: pw, h: pw },
-    { x: billiardTable.x + billiardTable.w - pw, y: billiardTable.y + billiardTable.h - pw, w: pw, h: pw }
+    { x: billiardTable.x, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВЛ
+    { x: billiardTable.x + billiardTable.w / 2 - pocketR, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВЦ
+    { x: billiardTable.x + billiardTable.w - pocketR*2, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВП
+    { x: billiardTable.x, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 }, // НЛ
+    { x: billiardTable.x + billiardTable.w / 2 - pocketR, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 }, // НЦ
+    { x: billiardTable.x + billiardTable.w - pocketR*2, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 } // НП
   ];
 
-  // Биток — по центру по X, в верхней части стола (привязан к новым краям)
+  // Биток — в верхней части сукна (по центру)
   billiardCueBall = {
     x: billiardTable.x + billiardTable.w / 2,
     y: billiardTable.y + billiardTable.h * 0.20,
@@ -1059,11 +1072,11 @@ function startBilliard() {
     active: true
   };
 
-  // Треугольник — по центру по X, в нижней части, растёт вниз
+  // Треугольник — в нижней части сукна (вершиной вниз)
   const startX = billiardTable.x + billiardTable.w / 2;
   const startY = billiardTable.y + billiardTable.h * 0.66;
   const ballRadius = BILLIARD_BALL_SIZE / 2;
-  const spacing = BILLIARD_BALL_SIZE * 0.78;
+  const spacing = BILLIARD_BALL_SIZE * 0.8;
   let ballCount = 0;
   for (let row = 0; row < 5; row++) {
     for (let col = 0; col <= row; col++) {
@@ -1099,7 +1112,7 @@ function updateBilliard(dt) {
     const balls = [billiardCueBall, ...billiardBalls.filter(b => !b.potted)];
 
     for (const b of balls) {
-      if (Math.abs(b.vx) < 1 && Math.abs(b.vy) < 1) {
+      if (Math.abs(b.vx) < 0.5 && Math.abs(b.vy) < 0.5) {
         b.vx = 0; b.vy = 0;
         continue;
       }
@@ -1145,7 +1158,10 @@ function updateBilliard(dt) {
     for (const ball of [billiardCueBall, ...billiardBalls]) {
       if (ball.potted) continue;
       for (const p of billiardPockets) {
-        if (ball.x > p.x && ball.x < p.x + p.w && ball.y > p.y && ball.y < p.y + p.h) {
+        const cx = p.x + p.w / 2;
+        const cy = p.y + p.h / 2;
+        const dist = Math.sqrt((ball.x - cx) ** 2 + (ball.y - cy) ** 2);
+        if (dist < p.w / 2 - 4) {
           ball.potted = true;
           ball.vx = 0; ball.vy = 0; ball.x = -1000; ball.y = -1000;
           if (ball === billiardCueBall) {
@@ -1154,8 +1170,10 @@ function updateBilliard(dt) {
             billiardCueBall.x = billiardTable.x + billiardTable.w / 2;
             billiardCueBall.y = billiardTable.y + billiardTable.h * 0.20;
             billiardCueBall.vx = 0; billiardCueBall.vy = 0;
+            billiardScoredThisTurn = false;
           } else {
             billiardPottedCount++;
+            billiardScoredThisTurn = true;
             showToast(`Забито! ${billiardPottedCount}/8`, '#2ecc71');
             if (billiardPottedCount >= 8) {
               endGame(true);
@@ -1168,16 +1186,30 @@ function updateBilliard(dt) {
 
     if (allStopped) {
       if (billiardState === 'moving') {
-        billiardBotTurn = true;
-        billiardState = 'botAim';
-        billiardBotTimer = 1.0;
-        document.getElementById('billiardTurn').textContent = 'Ход бота...';
-        billiardHitBtn.disabled = true;
+        if (billiardScoredThisTurn) {
+          billiardState = 'aim';
+          document.getElementById('billiardTurn').textContent = 'Ваш ход';
+          billiardHitBtn.disabled = false;
+        } else {
+          billiardBotTurn = true;
+          billiardState = 'botAim';
+          billiardBotTimer = 1.0;
+          document.getElementById('billiardTurn').textContent = 'Ход бота...';
+          billiardHitBtn.disabled = true;
+        }
       } else if (billiardState === 'botMoving') {
-        billiardBotTurn = false;
-        billiardState = 'aim';
-        document.getElementById('billiardTurn').textContent = 'Ваш ход';
-        billiardHitBtn.disabled = false;
+        if (billiardScoredThisTurn) {
+          billiardBotTurn = true;
+          billiardState = 'botAim';
+          billiardBotTimer = 1.0;
+          document.getElementById('billiardTurn').textContent = 'Ход бота...';
+          billiardHitBtn.disabled = true;
+        } else {
+          billiardBotTurn = false;
+          billiardState = 'aim';
+          document.getElementById('billiardTurn').textContent = 'Ваш ход';
+          billiardHitBtn.disabled = false;
+        }
       }
     }
   }
@@ -1203,12 +1235,14 @@ function updateBilliard(dt) {
           showToast('Бот промазал!', '#2ecc71');
         }
       }
+      billiardScoredThisTurn = false;
       billiardState = 'botMoving';
     }
   }
 }
 
 function drawBilliard(dt) {
+  // 1. Рисуем фон комнаты
   const bgImg = images.billiardFon;
   if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
     const scale = Math.max(W / 1080, H / 1919);
@@ -1220,71 +1254,22 @@ function drawBilliard(dt) {
     ctx.fillRect(0, 0, W, H);
   }
 
-  const tx = billiardTable.x, ty = billiardTable.y;
-  const tw = billiardTable.w, th = billiardTable.h;
-  const railW = 14;
-
-  ctx.save();
-  ctx.shadowColor = 'rgba(0,0,0,0.6)';
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetY = 10;
-  ctx.fillStyle = '#5a3218';
-  roundRect(tx - railW, ty - railW, tw + railW * 2, th + railW * 2, 18);
-  ctx.fill();
-  ctx.restore();
-
-  const woodGrad = ctx.createLinearGradient(tx, ty, tx, ty + th);
-  woodGrad.addColorStop(0, '#8a5a2b');
-  woodGrad.addColorStop(0.5, '#6b3f1d');
-  woodGrad.addColorStop(1, '#4a2a12');
-  ctx.fillStyle = woodGrad;
-  roundRect(tx - railW, ty - railW, tw + railW * 2, th + railW * 2, 18);
-  ctx.fill();
-
-  ctx.strokeStyle = 'rgba(255, 220, 160, 0.35)';
-  ctx.lineWidth = 3;
-  roundRect(tx - railW + 3, ty - railW + 3, tw + railW * 2 - 6, th + railW * 2 - 6, 16);
-  ctx.stroke();
-
-  const feltGrad = ctx.createRadialGradient(
-    tx + tw / 2, ty + th / 2, 20,
-    tx + tw / 2, ty + th / 2, Math.max(tw, th) * 0.7
-  );
-  feltGrad.addColorStop(0, '#0f7a3a');
-  feltGrad.addColorStop(1, '#075022');
-  ctx.fillStyle = feltGrad;
-  roundRect(tx, ty, tw, th, 10);
-  ctx.fill();
-
-  ctx.save();
-  ctx.strokeStyle = 'rgba(0,0,0,0.35)';
-  ctx.lineWidth = 6;
-  roundRect(tx + 3, ty + 3, tw - 6, th - 6, 8);
-  ctx.stroke();
-  ctx.restore();
-
-  for (const p of billiardPockets) {
-    const cx = p.x + p.w / 2;
-    const cy = p.y + p.h / 2;
-    const r = p.w / 2;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.beginPath(); ctx.arc(cx, cy + 2, r + 2, 0, Math.PI * 2); ctx.fill();
-    const holeGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, r);
-    holeGrad.addColorStop(0, '#000');
-    holeGrad.addColorStop(1, '#1a1a1a');
-    ctx.fillStyle = holeGrad;
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#c9a066';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cx, cy, r - 1, 0, Math.PI * 2); ctx.stroke();
+  // 2. Рисуем ваш стол
+  if (images.billiardStol && images.billiardStol.complete) {
+    ctx.drawImage(images.billiardStol, billiardTable.drawX, billiardTable.drawY, billiardTable.drawW, billiardTable.drawH);
+  } else {
+    ctx.fillStyle = '#0a5c2a';
+    ctx.fillRect(billiardTable.x, billiardTable.y, billiardTable.w, billiardTable.h);
   }
 
+  // 3. Рисуем прицел, рикошет и кий (только если ваш ход)
   if (billiardState === 'aim' && !billiardBotTurn && billiardCueBall && !billiardCueBall.potted) {
     const dx = Math.cos(billiardAimAngle);
     const dy = Math.sin(billiardAimAngle);
     let hitBall = null;
     let hitT = Infinity;
     const cueR = billiardCueBall.radius;
+    
     for (const b of billiardBalls) {
       if (b.potted) continue;
       const ox = b.x - billiardCueBall.x;
@@ -1300,11 +1285,13 @@ function drawBilliard(dt) {
       const t = proj - back;
       if (t > 0 && t < hitT) { hitT = t; hitBall = b; }
     }
+
     let wallT = Infinity;
-    if (dx > 0) wallT = Math.min(wallT, (tx + tw - cueR - billiardCueBall.x) / dx);
-    if (dx < 0) wallT = Math.min(wallT, (tx + cueR - billiardCueBall.x) / dx);
-    if (dy > 0) wallT = Math.min(wallT, (ty + th - cueR - billiardCueBall.y) / dy);
-    if (dy < 0) wallT = Math.min(wallT, (ty + cueR - billiardCueBall.y) / dy);
+    if (dx > 0) wallT = Math.min(wallT, (billiardTable.x + billiardTable.w - cueR - billiardCueBall.x) / dx);
+    if (dx < 0) wallT = Math.min(wallT, (billiardTable.x + cueR - billiardCueBall.x) / dx);
+    if (dy > 0) wallT = Math.min(wallT, (billiardTable.y + billiardTable.h - cueR - billiardCueBall.y) / dy);
+    if (dy < 0) wallT = Math.min(wallT, (billiardTable.y + cueR - billiardCueBall.y) / dy);
+    
     const aimLen = Math.min(hitT, wallT, 2000);
 
     ctx.save();
@@ -1333,8 +1320,8 @@ function drawBilliard(dt) {
       refAngle = Math.atan2(dy - 2 * dot * (ny / nl), dx - 2 * dot * (nx / nl));
     } else if (wallT < Infinity && wallT <= hitT) {
       let rx = dx, ry = dy;
-      if (dx !== 0 && Math.abs((billiardCueBall.x + dx * wallT) - (dx > 0 ? tx + tw - cueR : tx + cueR)) < 1) rx = -dx;
-      if (dy !== 0 && Math.abs((billiardCueBall.y + dy * wallT) - (dy > 0 ? ty + th - cueR : ty + cueR)) < 1) ry = -dy;
+      if (dx !== 0 && Math.abs((billiardCueBall.x + dx * wallT) - (dx > 0 ? billiardTable.x + billiardTable.w - cueR : billiardTable.x + cueR)) < 1) rx = -dx;
+      if (dy !== 0 && Math.abs((billiardCueBall.y + dy * wallT) - (dy > 0 ? billiardTable.y + billiardTable.h - cueR : billiardTable.y + cueR)) < 1) ry = -dy;
       refAngle = Math.atan2(ry, rx);
     }
     if (refAngle !== null) {
@@ -1350,7 +1337,6 @@ function drawBilliard(dt) {
       ctx.restore();
     }
 
-    // Кий — спрайт, повёрнут на 180°, отодвинут от битка
     if (images.kiy && images.kiy.complete && images.kiy.naturalWidth > 0) {
       const pullBack = 110 + billiardPower * 70;
       const kx = billiardCueBall.x - dx * pullBack;
@@ -1362,28 +1348,10 @@ function drawBilliard(dt) {
       ctx.rotate(billiardAimAngle);
       ctx.drawImage(images.kiy, -kiyDrawW / 2, -kiyDrawH / 2, kiyDrawW, kiyDrawH);
       ctx.restore();
-    } else {
-      const pullBack = 110 + billiardPower * 70;
-      const kiyThickness = 14;
-      const kiyLen = 140;
-      const kx = billiardCueBall.x - dx * pullBack;
-      const ky = billiardCueBall.y - dy * pullBack;
-      ctx.save();
-      ctx.translate(kx, ky);
-      ctx.rotate(billiardAimAngle);
-      const grad = ctx.createLinearGradient(-kiyLen, 0, 0, 0);
-      grad.addColorStop(0, '#d2a679');
-      grad.addColorStop(1, '#8b5a2b');
-      ctx.fillStyle = grad;
-      ctx.strokeStyle = '#3a1f0a';
-      ctx.lineWidth = 2;
-      roundRect(-kiyLen, -kiyThickness / 2, kiyLen, kiyThickness, 4);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
     }
   }
 
+  // 4. Рисуем шары
   for (const b of billiardBalls) {
     if (b.potted) continue;
     ctx.save();
@@ -1393,14 +1361,13 @@ function drawBilliard(dt) {
     if (images.gameBall && images.gameBall.complete) {
       ctx.drawImage(images.gameBall, b.x - BILLIARD_BALL_SIZE / 2, b.y - BILLIARD_BALL_SIZE / 2, BILLIARD_BALL_SIZE, BILLIARD_BALL_SIZE);
     } else {
-      const g = ctx.createRadialGradient(b.x - b.radius * 0.3, b.y - b.radius * 0.3, 2, b.x, b.y, b.radius);
-      g.addColorStop(0, '#ffe066');
-      g.addColorStop(1, '#c9a000');
-      ctx.fillStyle = g;
+      ctx.fillStyle = '#ffe066';
       ctx.beginPath(); ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
   }
+
+  // 5. Рисуем биток
   if (billiardCueBall && !billiardCueBall.potted) {
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
@@ -1409,10 +1376,7 @@ function drawBilliard(dt) {
     if (images.bitok && images.bitok.complete) {
       ctx.drawImage(images.bitok, billiardCueBall.x - BITOK_SIZE / 2, billiardCueBall.y - BITOK_SIZE / 2, BITOK_SIZE, BITOK_SIZE);
     } else {
-      const g = ctx.createRadialGradient(billiardCueBall.x - billiardCueBall.radius * 0.3, billiardCueBall.y - billiardCueBall.radius * 0.3, 2, billiardCueBall.x, billiardCueBall.y, billiardCueBall.radius);
-      g.addColorStop(0, '#ffffff');
-      g.addColorStop(1, '#cccccc');
-      ctx.fillStyle = g;
+      ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(billiardCueBall.x, billiardCueBall.y, billiardCueBall.radius, 0, Math.PI * 2); ctx.fill();
     }
     ctx.restore();
@@ -1430,8 +1394,19 @@ function updateAimFromPointer(e) {
     billiardAimAngle = Math.atan2(dy, dx);
   }
 }
+
 canvas.addEventListener('pointerdown', updateAimFromPointer);
 canvas.addEventListener('pointermove', updateAimFromPointer);
+canvas.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 0) return;
+  updateAimFromPointer(e.touches[0]);
+  e.preventDefault();
+}, { passive: false });
+canvas.addEventListener('touchmove', (e) => {
+  if (e.touches.length === 0) return;
+  updateAimFromPointer(e.touches[0]);
+  e.preventDefault();
+}, { passive: false });
 
 billiardHitBtn.addEventListener('click', (e) => {
   e.preventDefault();
@@ -1443,6 +1418,7 @@ billiardHitBtn.addEventListener('click', (e) => {
   billiardCueBall.vx = Math.cos(billiardAimAngle) * speed;
   billiardCueBall.vy = Math.sin(billiardAimAngle) * speed;
   billiardState = 'moving';
+  billiardScoredThisTurn = false;
   billiardHitBtn.disabled = true;
 });
 
