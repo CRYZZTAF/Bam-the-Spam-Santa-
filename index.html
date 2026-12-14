@@ -1245,7 +1245,7 @@ function startBilliard() {
     active: true
   };
 
-  // Треугольник — ниже середины, вершиной вверх
+  // Треугольник — ниже середины, вершиной ВНИЗ (повёрнут на 180°)
   const startX = billiardTable.x + billiardTable.w / 2;
   const startY = billiardTable.y + billiardTable.h * 0.68;
   const ballRadius = BILLIARD_BALL_SIZE / 2;
@@ -1255,7 +1255,7 @@ function startBilliard() {
     for (let col = 0; col <= row; col++) {
       if (ballCount >= 15) break;
       const bx = startX - (col - row / 2) * spacing;
-      const by = startY - row * spacing * 0.866;
+      const by = startY + row * spacing * 0.866;
       billiardBalls.push({
         x: bx, y: by,
         vx: 0, vy: 0,
@@ -1298,7 +1298,7 @@ function updateBilliard(dt) {
       b.vx *= billiardFriction;
       b.vy *= billiardFriction;
 
-      // 1. ЛУНКИ (сначала — с увеличенным захватом)
+      // 1. ЛУНКИ
       let pottedInPocket = false;
       for (const p of billiardPockets) {
         const cx = p.x + p.w / 2;
@@ -1334,7 +1334,7 @@ function updateBilliard(dt) {
         continue;
       }
 
-      // 2. БОРТИКИ (жёлтый контур), но с «карманами» у лун
+      // 2. БОРТИКИ с «карманами» у лун
       const inMouth = BILLIARD_POCKET_MOUTHS.some(m => {
         const mx = billiardTable.drawX + m.x * billiardTable.scale;
         const my = billiardTable.drawY + m.y * billiardTable.scale;
