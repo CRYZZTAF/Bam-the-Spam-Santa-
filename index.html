@@ -153,7 +153,7 @@
   #overlay h1 { font-size: 26px; margin: 0 0 10px; color: #ffe66d; text-shadow: 3px 3px 0 #000; line-height: 1.1; }
   #mainMenu { position: relative; z-index: 12; }
 
-  #nicknameModal, #statsModal, #pauseModal, #locationMenu, #modeMenu {
+  #nicknameModal, #statsModal, #pauseModal, #locationMenu, #modeMenu, #billiardMenu, #converterMenu, #billiardShopMenu {
     position: absolute; inset: 0;
     background: rgba(0,0,0,0.85);
     display: flex; justify-content: center; align-items: center;
@@ -263,6 +263,80 @@
     text-shadow: 2px 2px 0 #000; pointer-events: none;
     white-space: nowrap;
   }
+
+  /* НОВОЕ МЕНЮ БИЛЬЯРДА */
+  #billiardMenu {
+    background: transparent;
+    z-index: 20;
+  }
+  #billiardMenu canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .billiard-menu-btn {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 21;
+  }
+  #bmPlayBtn { left: 53.5%; top: 6%; width: 19.5%; height: 25%; }
+  #bmShopBtn { left: 35.5%; top: 6%; width: 17%; height: 25%; }
+  #bmConverterBtn { left: 18.5%; top: 6%; width: 16%; height: 25%; }
+
+  /* НОВОЕ МЕНЮ КОНВЕРТЕРА */
+  #converterMenu {
+    background: transparent;
+    z-index: 20;
+  }
+  #converterMenu canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  .conv-input {
+    position: absolute;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    z-index: 22;
+    width: 12%;
+    height: 8%;
+    transform: rotate(90deg);
+    transform-origin: center;
+  }
+  .conv-input::-webkit-outer-spin-button,
+  .conv-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .conv-input { -moz-appearance: textfield; }
+
+  #convSnowInput { left: 27%; top: 23%; }
+  #convChipInput { left: 27%; top: 73.5%; }
+  
+  .conv-btn {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 22;
+  }
+  #convUpBtn { left: 40%; top: 45%; width: 20%; height: 10%; }
+  #convDownBtn { left: 50%; top: 55%; width: 20%; height: 10%; }
+  #convBackBtn { left: 3.5%; top: 3%; width: 15.5%; height: 22%; }
+
+  /* НОВОЕ МЕНЮ МАГАЗИНА БИЛЬЯРДА */
+  #billiardShopMenu {
+    background: transparent;
+    z-index: 20;
+  }
+  #billiardShopMenu canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  }
+  #bsBackBtn { left: 22%; top: 3%; width: 20%; height: 25%; }
 </style>
 </head>
 <body>
@@ -293,6 +367,27 @@
       <input type="range" id="powerSlider" min="0" max="1" step="0.05" value="0.5">
     </div>
     <button id="billiardHitBtn">УДАР</button>
+  </div>
+
+  <div id="billiardMenu" class="hidden">
+    <canvas id="billiardMenuCanvas"></canvas>
+    <button id="bmPlayBtn" class="billiard-menu-btn"></button>
+    <button id="bmShopBtn" class="billiard-menu-btn"></button>
+    <button id="bmConverterBtn" class="billiard-menu-btn"></button>
+  </div>
+
+  <div id="converterMenu" class="hidden">
+    <canvas id="converterMenuCanvas"></canvas>
+    <input type="number" id="convSnowInput" class="conv-input" placeholder="0" min="0">
+    <input type="number" id="convChipInput" class="conv-input" placeholder="0" min="0">
+    <button id="convUpBtn" class="conv-btn"></button>
+    <button id="convDownBtn" class="conv-btn"></button>
+    <button id="convBackBtn" class="conv-btn"></button>
+  </div>
+
+  <div id="billiardShopMenu" class="hidden">
+    <canvas id="billiardShopMenuCanvas"></canvas>
+    <button id="bsBackBtn" class="conv-btn"></button>
   </div>
 
   <div id="overlay">
@@ -381,7 +476,7 @@
 
 <script>
 // ============================================================
-//  BAN THE SPAM, SANTA! + BASKETBALL + BILLIARD
+//  BAN THE SPAM, SANTA! + BASKETBALL + BILLIARD + CONVERTER + SHOP
 // ============================================================
 
 const SPRITES = {
@@ -400,10 +495,10 @@ const SPRITES = {
   zal: 'sprites/zal 1.png',
   mandarin: 'sprites/mandarin.png',
   kolco: 'sprites/kolco.png',
-  billiardFon: 'sprites/billiard-fon.png',
-  billiardStol: 'sprites/stol.png', // Добавлен ваш стол
-  gameBall: 'sprites/game-ball.png',
-  bitok: 'sprites/bitok.png',
+  billiardGame: 'sprites/billiard-game.png',
+  billiardMenu: 'sprites/billiard-menu.png', 
+  converterMenu: 'sprites/billiard-konverter.png',
+  billiardShop: 'sprites/billiard-shop.png',
   kiy: 'sprites/kiy.png'
 };
 const images = {};
@@ -418,6 +513,8 @@ bgMusic.loop = true; bgMusic.preload = 'auto';
 const battleMusic = new Audio('Christmas_Song_-_Jingle_Bells_Time_77072086.mp3');
 battleMusic.loop = true; battleMusic.preload = 'auto';
 const clickSound = new Audio('button.mp3'); clickSound.preload = 'auto';
+const stukSound = new Audio('stuk.mp3'); stukSound.preload = 'auto';
+const popalSound = new Audio('popal.mp3'); popalSound.preload = 'auto';
 
 let masterVolume = parseFloat(localStorage.getItem('santa_vol')) || 0.5;
 
@@ -436,6 +533,7 @@ let playerXp = parseInt(localStorage.getItem('santa_xp')) || 0;
 let playerLevel = parseInt(localStorage.getItem('santa_level')) || 1;
 let xpNeeded = 1000 + (playerLevel - 1) * 250;
 let playerCoins = parseInt(localStorage.getItem('santa_coins')) || 0;
+let playerChips = parseInt(localStorage.getItem('billiard_chips')) || 0;
 let topRecords = JSON.parse(localStorage.getItem('santa_records')) || [];
 
 const SHOP_ITEMS = [
@@ -451,8 +549,13 @@ let ownedItems = JSON.parse(localStorage.getItem('santa_owned')) || [];
 bgMusic.volume = masterVolume;
 battleMusic.volume = masterVolume;
 clickSound.volume = masterVolume;
+stukSound.volume = masterVolume;
+popalSound.volume = masterVolume;
 
 function playClick() { clickSound.currentTime = 0; clickSound.volume = masterVolume; clickSound.play().catch(e=>{}); }
+function playStuk() { stukSound.currentTime = 0; stukSound.volume = masterVolume; stukSound.play().catch(e=>{}); }
+function playPopal() { popalSound.currentTime = 0; popalSound.volume = masterVolume; popalSound.play().catch(e=>{}); }
+
 function playMenuMusic() { bgMusic.volume = masterVolume; bgMusic.play().catch(e=>{}); }
 function stopMenuMusic() { bgMusic.pause(); bgMusic.currentTime = 0; }
 function playBattleMusic() { battleMusic.volume = masterVolume; battleMusic.play().catch(e=>{}); }
@@ -482,6 +585,12 @@ function addXp(amount) {
 function addCoins(amount) {
   playerCoins += amount;
   localStorage.setItem('santa_coins', playerCoins);
+  updateProfileUI();
+}
+
+function addChips(amount) {
+  playerChips += amount;
+  localStorage.setItem('billiard_chips', playerChips);
   updateProfileUI();
 }
 
@@ -531,6 +640,9 @@ const mainMenu = document.getElementById('mainMenu');
 const settingsMenu = document.getElementById('settingsMenu');
 const shopMenu = document.getElementById('shopMenu');
 const uiOverlay = document.getElementById('ui');
+const billiardMenu = document.getElementById('billiardMenu');
+const converterMenu = document.getElementById('converterMenu');
+const billiardShopMenu = document.getElementById('billiardShopMenu');
 
 const startBtn = document.getElementById('startBtn');
 const modeBtn = document.getElementById('modeBtn');
@@ -580,6 +692,24 @@ const billiardTurn = document.getElementById('billiardTurn');
 const powerSlider = document.getElementById('powerSlider');
 const billiardHitBtn = document.getElementById('billiardHitBtn');
 
+const billiardMenuCanvas = document.getElementById('billiardMenuCanvas');
+const bmCtx = billiardMenuCanvas.getContext('2d');
+const bmPlayBtn = document.getElementById('bmPlayBtn');
+const bmShopBtn = document.getElementById('bmShopBtn');
+const bmConverterBtn = document.getElementById('bmConverterBtn');
+
+const converterMenuCanvas = document.getElementById('converterMenuCanvas');
+const convCtx = converterMenuCanvas.getContext('2d');
+const convSnowInput = document.getElementById('convSnowInput');
+const convChipInput = document.getElementById('convChipInput');
+const convUpBtn = document.getElementById('convUpBtn');
+const convDownBtn = document.getElementById('convDownBtn');
+const convBackBtn = document.getElementById('convBackBtn');
+
+const billiardShopMenuCanvas = document.getElementById('billiardShopMenuCanvas');
+const bsCtx = billiardShopMenuCanvas.getContext('2d');
+const bsBackBtn = document.getElementById('bsBackBtn');
+
 let W = 0, H = 0, DPR = 1;
 function resize() {
   const wrap = document.getElementById('gameWrap');
@@ -587,11 +717,23 @@ function resize() {
   DPR = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = W * DPR; canvas.height = H * DPR;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  
+  billiardMenuCanvas.width = W * DPR;
+  billiardMenuCanvas.height = H * DPR;
+  bmCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  converterMenuCanvas.width = W * DPR;
+  converterMenuCanvas.height = H * DPR;
+  convCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+  billiardShopMenuCanvas.width = W * DPR;
+  billiardShopMenuCanvas.height = H * DPR;
+  bsCtx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 window.addEventListener('resize', resize);
 resize();
 
-const STATE = { MENU: 0, PLAY: 1, OVER: 2, PAUSE: 3 };
+const STATE = { MENU: 0, PLAY: 1, OVER: 2, PAUSE: 3, BILLIARD_MENU: 4, CONVERTER_MENU: 5, BILLIARD_SHOP: 6 };
 let state = STATE.MENU;
 const LOCATIONS = { DEFAULT: 'default', ICE: 'ice' };
 let currentLocation = LOCATIONS.DEFAULT;
@@ -605,7 +747,6 @@ let lastTime = 0, shake = 0, particles = [];
 let effectNoSpawnTime = 0, effectSlowFallTime = 0, effectDoubleScoreTime = 0, effectFreezeTime = 0;
 let catSaveUsed = false, speedModifier = 1.0;
 
-// Санта
 const santaFrameWidth = 256, santaFrameHeight = 256, santaTotalFrames = 8, santaFPS = 2;
 let santaAnimTime = 0;
 const iceSantaFrameWidth = 256, iceSantaFrameHeight = 320, iceSantaTotalFrames = 8, iceSantaFPS = 2;
@@ -615,7 +756,6 @@ let roomAnimTime = 0;
 const zalFrameWidth = 1080, zalFrameHeight = 1919, zalTotalFrames = 2, zalFPS = 2;
 let zalAnimTime = 0;
 
-// Баскетбол
 let basketballHits = 0, basketballStreak = 0;
 let mandarin = null;
 let hoop = { x: 0, y: 0, w: 100, h: 100 };
@@ -624,7 +764,32 @@ let dragStart = null, dragCurrent = null, isDragging = false;
 let basketballHUD = null;
 const MANDARIN_SIZE = 90, KOLCO_SIZE = 128;
 
-// Бильярд — вертикальный стол
+// ===== БИЛЬЯРД: РОВНО ПО РАЗМЕТКЕ 1080x1918 =====
+const BILLIARD_IMG_W = 1080, BILLIARD_IMG_H = 1918;
+
+// Зелёное сукно (внутри жёлтого контура)
+const BILLIARD_FELT_IMG = { x: 290, y: 365, w: 500, h: 1190 };
+
+// 6 белых лунок — ровно по симметрии
+const BILLIARD_POCKETS_IMG = [
+  { x: 268,  y: 330,  r: 64 }, // верх-лево
+  { x: 812,  y: 330,  r: 64 }, // верх-право
+  { x: 268,  y: 960,  r: 64 }, // середина-лево
+  { x: 812,  y: 960,  r: 64 }, // середина-право
+  { x: 268,  y: 1590, r: 64 }, // низ-лево
+  { x: 812,  y: 1590, r: 64 }  // низ-право
+];
+
+// Зоны, где бортик НЕ отбивает шар (чтобы он влетал в лузу)
+const BILLIARD_POCKET_MOUTHS = [
+  { x: 268,  y: 330,  r: 105 },
+  { x: 812,  y: 330,  r: 105 },
+  { x: 268,  y: 960,  r: 105 },
+  { x: 812,  y: 960,  r: 105 },
+  { x: 268,  y: 1590, r: 105 },
+  { x: 812,  y: 1590, r: 105 }
+];
+
 let billiardBalls = [];
 let billiardCueBall = null;
 let billiardPockets = [];
@@ -635,11 +800,21 @@ let billiardPottedCount = 0;
 let billiardBotTurn = false;
 let billiardBotTimer = 0;
 let billiardTable = { x: 0, y: 0, w: 0, h: 0, drawX: 0, drawY: 0, drawW: 0, drawH: 0, scale: 1 };
-let billiardFriction = 0.965;
+let billiardFriction = 0.985;
 let billiardScoredThisTurn = false;
-const BILLIARD_BALL_SIZE = 38;
-const BITOK_SIZE = 30;
+let isBreak = true; 
+const BILLIARD_BALL_SIZE = 18;
+const BITOK_SIZE = 16;
 const KIY_W = 512, KIY_H = 171;
+
+const bmFrameWidth = 1080, bmFrameHeight = 1918, bmTotalFrames = 2, bmFPS = 2;
+let bmAnimTime = 0;
+const convFrameWidth = 1080, convFrameHeight = 1918, convTotalFrames = 2, convFPS = 2;
+let convAnimTime = 0;
+const bsFrameWidth = 1080, bsFrameHeight = 1918, bsTotalFrames = 2, bsFPS = 2;
+let bsAnimTime = 0;
+const gameFrameWidth = 1080, gameFrameHeight = 1918, gameTotalFrames = 2, gameFPS = 2;
+let gameAnimTime = 0;
 
 const LETTER_TEXTS = [
   'Хочу щенка!', 'Подари робота!', 'Сделай, чтобы папа не храпел',
@@ -739,11 +914,13 @@ function selectCard(card) {
   if (selectedCard) selectedCard.selected = false;
   if (selectedIceObj) { selectedIceObj.selected = false; selectedIceObj = null; }
   selectedCard = card; card.selected = true; playClick();
+  updateButtons();
 }
 function selectIceObj(obj) {
   if (selectedCard) { selectedCard.selected = false; selectedCard = null; }
   if (selectedIceObj) selectedIceObj.selected = false;
   selectedIceObj = obj; obj.selected = true; playClick();
+  updateButtons();
 }
 
 function doAction(action) {
@@ -821,6 +998,7 @@ function doAction(action) {
     selectedIceObj = null;
   }
   updateHUD();
+  updateButtons();
   if (lives <= 0) endGame(false);
 }
 
@@ -836,7 +1014,7 @@ function cardFell(card) {
   lives--; shake = 12; showToast('Не успел! ❌', '#ff6b6b');
   cards = cards.filter(c => c !== card);
   if (selectedCard === card) selectedCard = null;
-  updateHUD();
+  updateHUD(); updateButtons();
   if (lives <= 0) endGame(false);
 }
 
@@ -844,7 +1022,7 @@ function iceObjFell(obj) {
   lives--; shake = 12; showToast('Не успел! ❌', '#ff6b6b');
   iceObjects = iceObjects.filter(o => o !== obj);
   if (selectedIceObj === obj) selectedIceObj = null;
-  updateHUD();
+  updateHUD(); updateButtons();
   if (lives <= 0) endGame(false);
 }
 
@@ -895,6 +1073,7 @@ function startBasketball() {
 
   overlay.classList.add('hidden');
   uiOverlay.classList.add('hidden');
+  billiardUI.classList.remove('active');
   pauseBtn.classList.remove('hidden');
 
   hoop.w = 100; hoop.h = 100;
@@ -1020,14 +1199,17 @@ function handleBasketballTouchEnd() {
   isDragging = false; dragStart = null; dragCurrent = null;
 }
 
-// ===== БИЛЬЯРД (вертикальный стол) =====
+// ===== БИЛЬЯРД =====
 function startBilliard() {
   currentMode = 'billiard';
+  stopBattleMusic();
+  stopMenuMusic();
   billiardState = 'aim';
   billiardPottedCount = 0;
   billiardBotTurn = false;
   billiardBotTimer = 0;
   billiardScoredThisTurn = false;
+  isBreak = true;
   billiardBalls = [];
   billiardCueBall = null;
   billiardPockets = [];
@@ -1035,54 +1217,45 @@ function startBilliard() {
   billiardPower = 0.5;
   powerSlider.value = 0.5;
 
-  // Координаты сукна и луз на вашей картинке 1080x1919
-  const IMG_W = 1080, IMG_H = 1919;
-  const FELT_X = 183, FELT_Y = 230, FELT_W = 714, FELT_H = 1459;
-
-  // Масштабируем картинку так, чтобы она красиво вписалась в экран (с отступами)
-  billiardTable.scale = Math.min(W / IMG_W, (H - 20) / IMG_H); 
+  const IMG_W = BILLIARD_IMG_W, IMG_H = BILLIARD_IMG_H;
+  billiardTable.scale = Math.min(W / IMG_W, (H - 20) / IMG_H);
   billiardTable.drawW = IMG_W * billiardTable.scale;
   billiardTable.drawH = IMG_H * billiardTable.scale;
   billiardTable.drawX = (W - billiardTable.drawW) / 2;
   billiardTable.drawY = (H - billiardTable.drawH) / 2;
 
-  // Вычисляем реальную зону сукна на экране для физики
-  billiardTable.x = billiardTable.drawX + FELT_X * billiardTable.scale;
-  billiardTable.y = billiardTable.drawY + FELT_Y * billiardTable.scale;
-  billiardTable.w = FELT_W * billiardTable.scale;
-  billiardTable.h = FELT_H * billiardTable.scale;
+  billiardTable.x = billiardTable.drawX + BILLIARD_FELT_IMG.x * billiardTable.scale;
+  billiardTable.y = billiardTable.drawY + BILLIARD_FELT_IMG.y * billiardTable.scale;
+  billiardTable.w = BILLIARD_FELT_IMG.w * billiardTable.scale;
+  billiardTable.h = BILLIARD_FELT_IMG.h * billiardTable.scale;
 
-  // Создаём лузы по точным координатам
-  const pocketR = 35 * billiardTable.scale; // радиус чёрного отверстия
-  billiardPockets = [
-    { x: billiardTable.x, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВЛ
-    { x: billiardTable.x + billiardTable.w / 2 - pocketR, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВЦ
-    { x: billiardTable.x + billiardTable.w - pocketR*2, y: billiardTable.y, w: pocketR*2, h: pocketR*2 }, // ВП
-    { x: billiardTable.x, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 }, // НЛ
-    { x: billiardTable.x + billiardTable.w / 2 - pocketR, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 }, // НЦ
-    { x: billiardTable.x + billiardTable.w - pocketR*2, y: billiardTable.y + billiardTable.h - pocketR*2, w: pocketR*2, h: pocketR*2 } // НП
-  ];
+  billiardPockets = BILLIARD_POCKETS_IMG.map(p => ({
+    x: billiardTable.drawX + p.x * billiardTable.scale,
+    y: billiardTable.drawY + p.y * billiardTable.scale,
+    w: p.r * 2 * billiardTable.scale,
+    h: p.r * 2 * billiardTable.scale
+  }));
 
-  // Биток — в верхней части сукна (по центру)
+  // Биток — сверху по центру
   billiardCueBall = {
     x: billiardTable.x + billiardTable.w / 2,
-    y: billiardTable.y + billiardTable.h * 0.20,
+    y: billiardTable.y + billiardTable.h * 0.30,
     vx: 0, vy: 0,
     radius: BITOK_SIZE / 2,
     active: true
   };
 
-  // Треугольник — в нижней части сукна (вершиной вниз)
+  // Треугольник — ниже середины, вершиной вверх
   const startX = billiardTable.x + billiardTable.w / 2;
-  const startY = billiardTable.y + billiardTable.h * 0.66;
+  const startY = billiardTable.y + billiardTable.h * 0.68;
   const ballRadius = BILLIARD_BALL_SIZE / 2;
-  const spacing = BILLIARD_BALL_SIZE * 0.8;
+  const spacing = BILLIARD_BALL_SIZE * 1.05;
   let ballCount = 0;
   for (let row = 0; row < 5; row++) {
     for (let col = 0; col <= row; col++) {
       if (ballCount >= 15) break;
       const bx = startX - (col - row / 2) * spacing;
-      const by = startY + row * spacing * 0.866;
+      const by = startY - row * spacing * 0.866;
       billiardBalls.push({
         x: bx, y: by,
         vx: 0, vy: 0,
@@ -1100,6 +1273,9 @@ function startBilliard() {
   state = STATE.PLAY;
   uiOverlay.classList.add('hidden');
   overlay.classList.add('hidden');
+  billiardMenu.classList.add('hidden');
+  converterMenu.classList.add('hidden');
+  billiardShopMenu.classList.add('hidden');
   pauseBtn.classList.remove('hidden');
   basketballHUD?.classList.add('hidden');
   lastTime = performance.now();
@@ -1112,7 +1288,7 @@ function updateBilliard(dt) {
     const balls = [billiardCueBall, ...billiardBalls.filter(b => !b.potted)];
 
     for (const b of balls) {
-      if (Math.abs(b.vx) < 0.5 && Math.abs(b.vy) < 0.5) {
+      if (Math.abs(b.vx) < 0.2 && Math.abs(b.vy) < 0.2) { 
         b.vx = 0; b.vy = 0;
         continue;
       }
@@ -1122,19 +1298,69 @@ function updateBilliard(dt) {
       b.vx *= billiardFriction;
       b.vy *= billiardFriction;
 
-      if (b.x - b.radius < billiardTable.x) { b.x = billiardTable.x + b.radius; b.vx *= -0.8; }
-      if (b.x + b.radius > billiardTable.x + billiardTable.w) { b.x = billiardTable.x + billiardTable.w - b.radius; b.vx *= -0.8; }
-      if (b.y - b.radius < billiardTable.y) { b.y = billiardTable.y + b.radius; b.vy *= -0.8; }
-      if (b.y + b.radius > billiardTable.y + billiardTable.h) { b.y = billiardTable.y + billiardTable.h - b.radius; b.vy *= -0.8; }
+      // 1. ЛУНКИ (сначала — с увеличенным захватом)
+      let pottedInPocket = false;
+      for (const p of billiardPockets) {
+        const cx = p.x + p.w / 2;
+        const cy = p.y + p.h / 2;
+        const dist = Math.sqrt((b.x - cx) ** 2 + (b.y - cy) ** 2);
+        if (dist < p.w / 2 + b.radius * 0.9) {
+          pottedInPocket = true;
+          break;
+        }
+      }
+
+      if (pottedInPocket) {
+        b.potted = true;
+        b.vx = 0; b.vy = 0; b.x = -1000; b.y = -1000;
+        playPopal();
+        if (b === billiardCueBall) {
+          showToast('Биток в лузе!', '#e74c3c');
+          billiardCueBall.potted = false;
+          billiardCueBall.x = billiardTable.x + billiardTable.w / 2;
+          billiardCueBall.y = billiardTable.y + billiardTable.h * 0.30;
+          billiardCueBall.vx = 0; billiardCueBall.vy = 0;
+          billiardScoredThisTurn = false;
+          isBreak = false;
+        } else {
+          billiardPottedCount++;
+          billiardScoredThisTurn = true;
+          showToast(`Забито! ${billiardPottedCount}/8`, '#2ecc71');
+          if (billiardPottedCount >= 8) {
+            endGame(true);
+            return;
+          }
+        }
+        continue;
+      }
+
+      // 2. БОРТИКИ (жёлтый контур), но с «карманами» у лун
+      const inMouth = BILLIARD_POCKET_MOUTHS.some(m => {
+        const mx = billiardTable.drawX + m.x * billiardTable.scale;
+        const my = billiardTable.drawY + m.y * billiardTable.scale;
+        const mr = m.r * billiardTable.scale;
+        return Math.sqrt((b.x - mx) ** 2 + (b.y - my) ** 2) < mr;
+      });
+
+      if (!inMouth) {
+        if (b.x - b.radius < billiardTable.x) { b.x = billiardTable.x + b.radius; b.vx *= -0.8; playStuk(); }
+        if (b.x + b.radius > billiardTable.x + billiardTable.w) { b.x = billiardTable.x + billiardTable.w - b.radius; b.vx *= -0.8; playStuk(); }
+        if (b.y - b.radius < billiardTable.y) { b.y = billiardTable.y + b.radius; b.vy *= -0.8; playStuk(); }
+        if (b.y + b.radius > billiardTable.y + billiardTable.h) { b.y = billiardTable.y + billiardTable.h - b.radius; b.vy *= -0.8; playStuk(); }
+      }
     }
 
     for (let i = 0; i < balls.length; i++) {
       for (let j = i + 1; j < balls.length; j++) {
         const a = balls[i], b = balls[j];
+        if (a.potted || b.potted) continue;
+
         const dx = b.x - a.x, dy = b.y - a.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         const minDist = a.radius + b.radius;
         if (dist < minDist && dist > 0) {
+          if (isBreak && (a === billiardCueBall || b === billiardCueBall)) isBreak = false;
+          playStuk();
           const angle = Math.atan2(dy, dx);
           const sin = Math.sin(angle), cos = Math.cos(angle);
           const v1x = a.vx * cos + a.vy * sin;
@@ -1151,35 +1377,6 @@ function updateBilliard(dt) {
           a.y -= Math.sin(angle) * overlap / 2;
           b.x += Math.cos(angle) * overlap / 2;
           b.y += Math.sin(angle) * overlap / 2;
-        }
-      }
-    }
-
-    for (const ball of [billiardCueBall, ...billiardBalls]) {
-      if (ball.potted) continue;
-      for (const p of billiardPockets) {
-        const cx = p.x + p.w / 2;
-        const cy = p.y + p.h / 2;
-        const dist = Math.sqrt((ball.x - cx) ** 2 + (ball.y - cy) ** 2);
-        if (dist < p.w / 2 - 4) {
-          ball.potted = true;
-          ball.vx = 0; ball.vy = 0; ball.x = -1000; ball.y = -1000;
-          if (ball === billiardCueBall) {
-            showToast('Биток в лузе!', '#e74c3c');
-            billiardCueBall.potted = false;
-            billiardCueBall.x = billiardTable.x + billiardTable.w / 2;
-            billiardCueBall.y = billiardTable.y + billiardTable.h * 0.20;
-            billiardCueBall.vx = 0; billiardCueBall.vy = 0;
-            billiardScoredThisTurn = false;
-          } else {
-            billiardPottedCount++;
-            billiardScoredThisTurn = true;
-            showToast(`Забито! ${billiardPottedCount}/8`, '#2ecc71');
-            if (billiardPottedCount >= 8) {
-              endGame(true);
-              return;
-            }
-          }
         }
       }
     }
@@ -1223,13 +1420,13 @@ function updateBilliard(dt) {
         const dy = targetBall.y - billiardCueBall.y;
         const angle = Math.atan2(dy, dx);
         if (Math.random() < 0.5) {
-          const speed = 600;
+          const speed = 900;
           billiardCueBall.vx = Math.cos(angle) * speed;
           billiardCueBall.vy = Math.sin(angle) * speed;
           showToast('Бот попал!', '#e74c3c');
         } else {
           const wrongAngle = angle + randRange(-0.8, 0.8);
-          const speed = 600;
+          const speed = 900;
           billiardCueBall.vx = Math.cos(wrongAngle) * speed;
           billiardCueBall.vy = Math.sin(wrongAngle) * speed;
           showToast('Бот промазал!', '#2ecc71');
@@ -1237,32 +1434,26 @@ function updateBilliard(dt) {
       }
       billiardScoredThisTurn = false;
       billiardState = 'botMoving';
+      isBreak = false;
     }
   }
 }
 
 function drawBilliard(dt) {
-  // 1. Рисуем фон комнаты
-  const bgImg = images.billiardFon;
+  const bgImg = images.billiardGame;
   if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-    const scale = Math.max(W / 1080, H / 1919);
-    const dw = 1080 * scale, dh = 1919 * scale;
+    gameAnimTime += dt;
+    const frame = Math.floor(gameAnimTime * gameFPS) % gameTotalFrames;
+    const sx = frame * gameFrameWidth;
+    const scale = Math.max(W / gameFrameWidth, H / gameFrameHeight);
+    const dw = gameFrameWidth * scale, dh = gameFrameHeight * scale;
     const dx = (W - dw) / 2, dy = (H - dh) / 2;
-    ctx.drawImage(bgImg, dx, dy, dw, dh);
+    ctx.drawImage(bgImg, sx, 0, gameFrameWidth, gameFrameHeight, dx, dy, dw, dh);
   } else {
     ctx.fillStyle = '#2d1b3d';
     ctx.fillRect(0, 0, W, H);
   }
 
-  // 2. Рисуем ваш стол
-  if (images.billiardStol && images.billiardStol.complete) {
-    ctx.drawImage(images.billiardStol, billiardTable.drawX, billiardTable.drawY, billiardTable.drawW, billiardTable.drawH);
-  } else {
-    ctx.fillStyle = '#0a5c2a';
-    ctx.fillRect(billiardTable.x, billiardTable.y, billiardTable.w, billiardTable.h);
-  }
-
-  // 3. Рисуем прицел, рикошет и кий (только если ваш ход)
   if (billiardState === 'aim' && !billiardBotTurn && billiardCueBall && !billiardCueBall.potted) {
     const dx = Math.cos(billiardAimAngle);
     const dy = Math.sin(billiardAimAngle);
@@ -1338,47 +1529,44 @@ function drawBilliard(dt) {
     }
 
     if (images.kiy && images.kiy.complete && images.kiy.naturalWidth > 0) {
-      const pullBack = 110 + billiardPower * 70;
+      const pullBack = 120 + billiardPower * 80;
       const kx = billiardCueBall.x - dx * pullBack;
       const ky = billiardCueBall.y - dy * pullBack;
-      const kiyDrawW = Math.min(220, billiardTable.h * 0.45);
+      const kiyDrawW = Math.min(250, billiardTable.h * 0.5);
       const kiyDrawH = kiyDrawW * (KIY_H / KIY_W);
+      const kiyAngle = billiardAimAngle;
       ctx.save();
       ctx.translate(kx, ky);
-      ctx.rotate(billiardAimAngle);
+      ctx.rotate(kiyAngle);
       ctx.drawImage(images.kiy, -kiyDrawW / 2, -kiyDrawH / 2, kiyDrawW, kiyDrawH);
       ctx.restore();
     }
   }
 
-  // 4. Рисуем шары
   for (const b of billiardBalls) {
     if (b.potted) continue;
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 3;
-    if (images.gameBall && images.gameBall.complete) {
-      ctx.drawImage(images.gameBall, b.x - BILLIARD_BALL_SIZE / 2, b.y - BILLIARD_BALL_SIZE / 2, BILLIARD_BALL_SIZE, BILLIARD_BALL_SIZE);
-    } else {
-      ctx.fillStyle = '#ffe066';
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2); ctx.fill();
-    }
+    const g = ctx.createRadialGradient(b.x - b.radius * 0.3, b.y - b.radius * 0.3, 2, b.x, b.y, b.radius);
+    g.addColorStop(0, '#ffe066');
+    g.addColorStop(1, '#c9a000');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
-  // 5. Рисуем биток
   if (billiardCueBall && !billiardCueBall.potted) {
     ctx.save();
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 3;
-    if (images.bitok && images.bitok.complete) {
-      ctx.drawImage(images.bitok, billiardCueBall.x - BITOK_SIZE / 2, billiardCueBall.y - BITOK_SIZE / 2, BITOK_SIZE, BITOK_SIZE);
-    } else {
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(billiardCueBall.x, billiardCueBall.y, billiardCueBall.radius, 0, Math.PI * 2); ctx.fill();
-    }
+    const g = ctx.createRadialGradient(billiardCueBall.x - billiardCueBall.radius * 0.3, billiardCueBall.y - billiardCueBall.radius * 0.3, 2, billiardCueBall.x, billiardCueBall.y, billiardCueBall.radius);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(1, '#cccccc');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(billiardCueBall.x, billiardCueBall.y, billiardCueBall.radius, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 }
@@ -1413,8 +1601,8 @@ billiardHitBtn.addEventListener('click', (e) => {
   if (state !== STATE.PLAY || currentMode !== 'billiard') return;
   if (billiardState !== 'aim' || billiardBotTurn) return;
   if (!billiardCueBall || billiardCueBall.potted) return;
-  playClick();
-  const speed = 600 * (0.2 + billiardPower * 1.5);
+  playClick(); playStuk();
+  const speed = 950 * (0.2 + billiardPower * 1.8);
   billiardCueBall.vx = Math.cos(billiardAimAngle) * speed;
   billiardCueBall.vy = Math.sin(billiardAimAngle) * speed;
   billiardState = 'moving';
@@ -1478,7 +1666,7 @@ btnReply.addEventListener('click', () => doAction('reply'));
 btnBan.addEventListener('click', () => doAction('ban'));
 
 function updateButtons() {
-  if (state !== STATE.PLAY) { btnReply.disabled = true; btnBan.disabled = true; return; }
+  if (state !== STATE.PLAY || currentMode !== 'classic') { btnReply.disabled = true; btnBan.disabled = true; return; }
   if (currentLocation === LOCATIONS.DEFAULT) {
     btnReply.disabled = !selectedCard; btnBan.disabled = !selectedCard;
   } else {
@@ -1501,7 +1689,7 @@ resumeBtn.addEventListener('click', () => {
   state = STATE.PLAY;
   pauseModal.classList.add('hidden');
   uiOverlay.classList.remove('hidden');
-  playBattleMusic();
+  if (currentMode !== 'billiard') playBattleMusic();
   if (currentMode === 'billiard') billiardUI.classList.add('active');
   lastTime = performance.now();
 });
@@ -1519,6 +1707,8 @@ volSlider.addEventListener('input', (e) => {
   bgMusic.volume = masterVolume;
   battleMusic.volume = masterVolume;
   clickSound.volume = masterVolume;
+  stukSound.volume = masterVolume;
+  popalSound.volume = masterVolume;
   localStorage.setItem('santa_vol', masterVolume);
 });
 
@@ -1598,12 +1788,17 @@ btnModeBasketball.addEventListener('click', () => {
 
 btnModeBilliard.addEventListener('click', () => {
   playClick();
+  stopMenuMusic();
+  stopBattleMusic();
   modeMenu.classList.add('hidden');
-  startBilliard();
+  overlay.classList.add('hidden');
+  billiardMenu.classList.remove('hidden');
+  state = STATE.BILLIARD_MENU;
 });
 
 btnModeBack.addEventListener('click', () => {
   playClick();
+  playMenuMusic();
   modeMenu.classList.add('hidden');
   locationMenu.classList.remove('hidden');
 });
@@ -1642,6 +1837,9 @@ function startGame() {
   pauseModal.classList.add('hidden');
   locationMenu.classList.add('hidden');
   modeMenu.classList.add('hidden');
+  billiardMenu.classList.add('hidden');
+  converterMenu.classList.add('hidden');
+  billiardShopMenu.classList.add('hidden');
   billiardUI.classList.remove('active');
 
   speedModifier = 1.0;
@@ -1789,12 +1987,162 @@ window.addEventListener('load', () => {
         mainMenu.classList.remove('hidden');
         profileWidget.classList.remove('hidden');
         coinWidget.classList.remove('hidden');
+        updateProfileUI();
       }, 800);
     }
   }
   requestAnimationFrame(updateLoading);
 });
 
+bmPlayBtn.addEventListener('click', () => { playClick(); startBilliard(); });
+bmShopBtn.addEventListener('click', () => {
+  playClick();
+  billiardMenu.classList.add('hidden');
+  billiardShopMenu.classList.remove('hidden');
+  state = STATE.BILLIARD_SHOP;
+});
+bmConverterBtn.addEventListener('click', () => {
+  playClick();
+  billiardMenu.classList.add('hidden');
+  converterMenu.classList.remove('hidden');
+  state = STATE.CONVERTER_MENU;
+  convSnowInput.value = '';
+  convChipInput.value = '';
+});
+
+function drawBilliardMenu(dt) {
+  if (!images.billiardMenu || !images.billiardMenu.complete) return;
+  bmAnimTime += dt;
+  const frame = Math.floor(bmAnimTime * bmFPS) % bmTotalFrames;
+  const sx = frame * bmFrameWidth;
+  const scale = Math.max(W / bmFrameWidth, H / bmFrameHeight);
+  const dw = bmFrameWidth * scale, dh = bmFrameHeight * scale;
+  const dx = (W - dw) / 2, dy = (H - dh) / 2;
+  bmCtx.clearRect(0, 0, W, H);
+  bmCtx.drawImage(images.billiardMenu, sx, 0, bmFrameWidth, bmFrameHeight, dx, dy, dw, dh);
+}
+
+convSnowInput.addEventListener('input', () => {
+  const val = parseInt(convSnowInput.value) || 0;
+  if (val > playerCoins) {
+    convSnowInput.value = playerCoins;
+    convChipInput.value = playerCoins * 10;
+  } else {
+    convChipInput.value = val * 10;
+  }
+});
+
+convChipInput.addEventListener('input', () => {
+  const val = parseInt(convChipInput.value) || 0;
+  if (val > playerChips) {
+    convChipInput.value = playerChips;
+    convSnowInput.value = Math.floor(playerChips / 10);
+  } else {
+    convSnowInput.value = Math.floor(val / 10);
+  }
+});
+
+convUpBtn.addEventListener('click', () => {
+  playClick();
+  const val = parseInt(convChipInput.value) || 0;
+  if (val > 0 && val <= playerChips && val % 10 === 0) {
+    playerChips -= val;
+    playerCoins += val / 10;
+    localStorage.setItem('billiard_chips', playerChips);
+    localStorage.setItem('santa_coins', playerCoins);
+    updateProfileUI();
+    showToast(`Обменяно ${val} фишек на ${val / 10} ❄️`, '#2ecc71');
+    convSnowInput.value = '';
+    convChipInput.value = '';
+  } else {
+    showToast('Нужно число кратное 10 и не больше баланса', '#e74c3c');
+  }
+});
+
+convDownBtn.addEventListener('click', () => {
+  playClick();
+  const val = parseInt(convSnowInput.value) || 0;
+  if (val > 0 && val <= playerCoins) {
+    playerCoins -= val;
+    playerChips += val * 10;
+    localStorage.setItem('billiard_chips', playerChips);
+    localStorage.setItem('santa_coins', playerCoins);
+    updateProfileUI();
+    showToast(`Обменяно ${val} ❄️ на ${val * 10} фишек`, '#2ecc71');
+    convSnowInput.value = '';
+    convChipInput.value = '';
+  } else {
+    showToast('Недостаточно снежинок', '#e74c3c');
+  }
+});
+
+convBackBtn.addEventListener('click', () => {
+  playClick();
+  converterMenu.classList.add('hidden');
+  billiardMenu.classList.remove('hidden');
+  state = STATE.BILLIARD_MENU;
+});
+
+function drawConverterMenu(dt) {
+  if (!images.converterMenu || !images.converterMenu.complete) return;
+  convAnimTime += dt;
+  const frame = Math.floor(convAnimTime * convFPS) % convTotalFrames;
+  const sx = frame * convFrameWidth;
+  const scale = Math.max(W / convFrameWidth, H / convFrameHeight);
+  const dw = convFrameWidth * scale, dh = convFrameHeight * scale;
+  const dx = (W - dw) / 2, dy = (H - dh) / 2;
+  convCtx.clearRect(0, 0, W, H);
+  convCtx.drawImage(images.converterMenu, sx, 0, convFrameWidth, convFrameHeight, dx, dy, dw, dh);
+}
+
+bsBackBtn.addEventListener('click', () => {
+  playClick();
+  billiardShopMenu.classList.add('hidden');
+  billiardMenu.classList.remove('hidden');
+  state = STATE.BILLIARD_MENU;
+});
+
+function drawBilliardShopMenu(dt) {
+  if (!images.billiardShop || !images.billiardShop.complete) return;
+  bsAnimTime += dt;
+  const frame = Math.floor(bsAnimTime * bsFPS) % bsTotalFrames;
+  const sx = frame * bsFrameWidth;
+  const scale = Math.max(W / bsFrameWidth, H / bsFrameHeight);
+  const dw = bsFrameWidth * scale, dh = bsFrameHeight * scale;
+  const dx = (W - dw) / 2, dy = (H - dh) / 2;
+  bsCtx.clearRect(0, 0, W, H);
+  bsCtx.drawImage(images.billiardShop, sx, 0, bsFrameWidth, bsFrameHeight, dx, dy, dw, dh);
+}
+
+// ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ РИСОВАНИЯ =====
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapTextLines(text, maxWidth) {
+  const words = text.split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+// ===== ИГРОВОЙ ЦИКЛ =====
 let snowflakes = [];
 function initSnow() {
   snowflakes = [];
@@ -1802,6 +2150,7 @@ function initSnow() {
     snowflakes.push({ x: Math.random() * W, y: Math.random() * H, r: randRange(1.5, 3.5), vy: randRange(15, 45), vx: randRange(-8, 8) });
   }
 }
+initSnow();
 
 let menuRoomAnimTime = 0;
 function drawMenuBackground(dt) {
@@ -1903,71 +2252,57 @@ function drawCard(c) {
   ctx.lineWidth = 3; ctx.strokeStyle = textShadow;
   const textBoxW = c.w - 40;
   const lines = wrapTextLines(c.text, textBoxW);
-  const lineHeight = 18;
-  const totalH = lines.length * lineHeight;
-  lines.forEach((line, i) => {
-    const yOffset = -totalH / 2 + lineHeight / 2 + i * lineHeight;
-    ctx.strokeText(line, 0, yOffset);
-    ctx.fillText(line, 0, yOffset);
-  });
-  ctx.restore();
-}
-
-function wrapTextLines(text, maxWidth) {
-  const words = text.split(' ');
-  let line = '', lines = [];
-  ctx.font = 'bold 16px "Comic Sans MS", sans-serif';
-  for (let n = 0; n < words.length; n++) {
-    const test = line + words[n] + ' ';
-    if (ctx.measureText(test).width > maxWidth && n > 0) { lines.push(line.trim()); line = words[n] + ' '; }
-    else line = test;
+  const lineHeight = 20;
+  let startY = -(lines.length - 1) * lineHeight / 2;
+  for (let i = 0; i < lines.length; i++) {
+    const y = startY + i * lineHeight;
+    ctx.strokeText(lines[i], 0, y);
+    ctx.fillText(lines[i], 0, y);
   }
-  lines.push(line.trim());
-  return lines;
+  ctx.restore();
 }
 
 function drawGift(g) {
-  if (!images['gift'+g.type] || !images['gift'+g.type].complete) { ctx.fillStyle = 'red'; ctx.fillRect(g.x, g.y, g.w, g.h); return; }
-  ctx.save();
-  ctx.translate(g.x + g.w / 2, g.y + g.h / 2);
-  ctx.rotate(Math.sin(g.y * 0.05) * 0.1);
-  ctx.drawImage(images['gift'+g.type], -g.w / 2, -g.h / 2, g.w, g.h);
-  ctx.restore();
+  const img = g.type === 1 ? images.gift1 : g.type === 2 ? images.gift2 : images.gift3;
+  if (img && img.complete) ctx.drawImage(img, g.x, g.y, g.w, g.h);
+  else {
+    ctx.fillStyle = g.type === 1 ? '#3498db' : g.type === 2 ? '#f1c40f' : '#e74c3c';
+    ctx.fillRect(g.x, g.y, g.w, g.h);
+  }
 }
 
-function drawIceObject(obj) {
-  let img = obj.isGood ? images.iceYes : images.iceNo;
-  if (!img || !img.complete) { ctx.fillStyle = obj.isGood ? 'rgba(46,204,113,0.8)' : 'rgba(231,76,60,0.8)'; roundRect(obj.x, obj.y, obj.w, obj.h, 10); ctx.fill(); return; }
-  ctx.save();
-  ctx.translate(obj.x + obj.w / 2, obj.y + obj.h / 2);
-  ctx.rotate(Math.sin(obj.wobble) * 0.05);
-  ctx.drawImage(img, -obj.w/2, -obj.h/2, obj.w, obj.h);
-  if (obj.selected) { ctx.lineWidth = 6; ctx.strokeStyle = '#00ffff'; roundRect(-obj.w/2, -obj.h/2, obj.w, obj.h, 10); ctx.stroke(); }
-  let textColor = obj.isGood ? '#e0ffff' : '#ff9999';
-  let textShadow = obj.isGood ? '#003366' : '#660000';
-  ctx.fillStyle = textColor;
-  ctx.font = 'bold 14px "Comic Sans MS", sans-serif';
+function drawIceObj(o) {
+  const img = o.isGood ? images.iceYes : images.iceNo;
+  if (img && img.complete) ctx.drawImage(img, o.x, o.y, o.w, o.h);
+  else {
+    ctx.fillStyle = o.isGood ? '#2ecc71' : '#e74c3c';
+    ctx.fillRect(o.x, o.y, o.w, o.h);
+  }
+  if (o.selected) {
+    ctx.lineWidth = 6; ctx.strokeStyle = '#ffe66d';
+    ctx.strokeRect(o.x, o.y, o.w, o.h);
+  }
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 12px "Comic Sans MS", sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.lineWidth = 3; ctx.strokeStyle = textShadow;
-  const textBoxW = obj.w - 30;
-  const lines = wrapTextLines(obj.text, textBoxW);
-  const lineHeight = 16;
-  const totalH = lines.length * lineHeight;
-  lines.forEach((line, i) => {
-    const yOffset = -totalH / 2 + lineHeight / 2 + i * lineHeight;
-    ctx.strokeText(line, 0, yOffset);
-    ctx.fillText(line, 0, yOffset);
-  });
-  ctx.restore();
+  ctx.lineWidth = 2; ctx.strokeStyle = '#000';
+  const lines = wrapTextLines(o.text, o.w - 16);
+  const lh = 14;
+  let sy = o.y + o.h / 2 - (lines.length - 1) * lh / 2;
+  for (let i = 0; i < lines.length; i++) {
+    ctx.strokeText(lines[i], o.x + o.w / 2, sy + i * lh);
+    ctx.fillText(lines[i], o.x + o.w / 2, sy + i * lh);
+  }
 }
 
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
-
-function drawParticles(dt) {
+function drawClassic(dt) {
+  drawBackground(dt);
+  if (currentLocation === LOCATIONS.DEFAULT) {
+    for (const c of cards) drawCard(c);
+  } else {
+    for (const o of iceObjects) drawIceObj(o);
+  }
+  for (const g of gifts) drawGift(g);
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.life -= dt;
@@ -1978,95 +2313,91 @@ function drawParticles(dt) {
   ctx.globalAlpha = 1;
 }
 
-function loop(now) {
-  const dt = Math.min((now - lastTime) / 1000, 0.05);
-  lastTime = now;
-  if (dt > 0.1) { requestAnimationFrame(loop); return; }
-  if (state === STATE.MENU) { drawMenuBackground(dt); requestAnimationFrame(loop); return; }
-  if (state === STATE.PAUSE) {
-    if (currentMode === 'basketball') drawBasketball(0);
-    else if (currentMode === 'billiard') drawBilliard(0);
-    else {
-      drawBackground(0);
-      for (const c of cards) drawCard(c);
-      for (const g of gifts) drawGift(g);
-      for (const o of iceObjects) drawIceObject(o);
+function updateClassic(dt) {
+  gameTime += dt;
+  spawnTimer -= dt;
+  const interval = Math.max(0.6, baseSpawnInterval - score * 0.004);
+  if (spawnTimer <= 0) {
+    spawnTimer = interval;
+    if (currentLocation === LOCATIONS.DEFAULT) spawnCard();
+    else spawnIceObject();
+  }
+  if (Math.random() < dt * 0.08) spawnGift();
+
+  if (effectNoSpawnTime > 0) effectNoSpawnTime -= dt;
+  if (effectSlowFallTime > 0) effectSlowFallTime -= dt;
+  if (effectDoubleScoreTime > 0) effectDoubleScoreTime -= dt;
+  if (effectFreezeTime > 0) effectFreezeTime -= dt;
+
+  if (currentLocation === LOCATIONS.DEFAULT) {
+    for (const c of cards) {
+      c.update(dt);
+      if (c.gone) cardFell(c);
     }
-    requestAnimationFrame(loop); return;
-  }
-  if (currentMode === 'basketball') {
-    updateBasketball(dt);
-    drawBasketball(dt);
-    document.getElementById('basketHits').textContent = basketballHits;
-    document.getElementById('basketStreak').textContent = basketballStreak;
-  } else if (currentMode === 'billiard') {
-    updateBilliard(dt);
-    drawBilliard(dt);
+    cards = cards.filter(c => !c.gone);
   } else {
-    drawBackground(dt);
-    if (state === STATE.PLAY) {
-      gameTime += dt;
-      if (effectNoSpawnTime > 0) effectNoSpawnTime -= dt;
-      if (effectSlowFallTime > 0) effectSlowFallTime -= dt;
-      if (effectDoubleScoreTime > 0) effectDoubleScoreTime -= dt;
-      if (effectFreezeTime > 0) effectFreezeTime -= dt;
-      if (currentLocation === LOCATIONS.DEFAULT) {
-        spawnTimer -= dt;
-        if (spawnTimer <= 0 && effectFreezeTime <= 0) {
-          spawnCard();
-          const chaos = Math.min(score / 100, 1);
-          baseSpawnInterval = 2.5 - chaos * 1.5;
-          spawnTimer = Math.max(0.8, baseSpawnInterval * randRange(0.8, 1.2));
-          if (score >= 100 && Math.random() < 0.2) spawnCard();
-        }
-        for (let i = cards.length - 1; i >= 0; i--) {
-          const c = cards[i]; c.update(dt);
-          if (c.gone) cardFell(c);
-        }
-      } else {
-        iceSpawnTimer -= dt;
-        if (iceSpawnTimer <= 0 && effectFreezeTime <= 0) {
-          spawnIceObject();
-          const chaos = Math.min(score / 100, 1);
-          let interval = 1.8 - chaos * 0.8;
-          iceSpawnTimer = Math.max(0.6, interval * randRange(0.8, 1.2));
-        }
-        for (let i = iceObjects.length - 1; i >= 0; i--) {
-          const o = iceObjects[i]; o.update(dt);
-          if (o.gone) iceObjFell(o);
-        }
-      }
-      if (Math.random() < 0.0005 && gifts.length === 0) spawnGift();
-      for (let i = gifts.length - 1; i >= 0; i--) {
-        const g = gifts[i]; g.update(dt);
-        if (g.gone) gifts.splice(i, 1);
-      }
-      drawParticles(dt);
-      if (currentLocation === LOCATIONS.DEFAULT) for (const c of cards) drawCard(c);
-      else for (const o of iceObjects) drawIceObject(o);
-      for (const g of gifts) drawGift(g);
-      updateButtons();
-      if (shake > 0) {
-        const sx = randRange(-shake, shake), sy = randRange(-shake, shake);
-        canvas.style.transform = `translate(${sx}px, ${sy}px)`;
-        shake *= 0.85;
-        if (shake < 0.5) { shake = 0; canvas.style.transform = ''; }
-      } else canvas.style.transform = '';
-    } else drawParticles(dt);
+    for (const o of iceObjects) {
+      o.update(dt);
+      if (o.gone) iceObjFell(o);
+    }
+    iceObjects = iceObjects.filter(o => !o.gone);
   }
+  for (const g of gifts) g.update(dt);
+  gifts = gifts.filter(g => !g.gone);
+
+  if (shake > 0) {
+    shake -= dt * 40;
+    if (shake < 0) shake = 0;
+    const dx = randRange(-shake, shake), dy = randRange(-shake, shake);
+    canvas.style.transform = `translate(${dx}px, ${dy}px)`;
+  } else {
+    canvas.style.transform = '';
+  }
+}
+
+function draw(dt) {
+  if (state === STATE.MENU) {
+    drawMenuBackground(dt);
+  } else if (state === STATE.PLAY || state === STATE.PAUSE) {
+    if (currentMode === 'classic') {
+      drawClassic(dt);
+    } else if (currentMode === 'basketball') {
+      drawBasketball(dt);
+    } else if (currentMode === 'billiard') {
+      drawBilliard(dt);
+    }
+  } else if (state === STATE.OVER) {
+    drawMenuBackground(dt);
+  } else if (state === STATE.BILLIARD_MENU) {
+    drawBilliardMenu(dt);
+  } else if (state === STATE.CONVERTER_MENU) {
+    drawConverterMenu(dt);
+  } else if (state === STATE.BILLIARD_SHOP) {
+    drawBilliardShopMenu(dt);
+  }
+}
+
+function update(dt) {
+  if (state === STATE.PLAY) {
+    if (currentMode === 'classic') updateClassic(dt);
+    else if (currentMode === 'basketball') updateBasketball(dt);
+    else if (currentMode === 'billiard') updateBilliard(dt);
+  }
+}
+
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastTime) / 1000 || 0);
+  lastTime = now;
+  update(dt);
+  draw(dt);
   requestAnimationFrame(loop);
 }
 
-document.addEventListener('pointerdown', () => {
-  if (bgMusic.paused && state === STATE.MENU) bgMusic.play().catch(()=>{});
-  if (battleMusic.paused && state === STATE.PLAY) battleMusic.play().catch(()=>{});
-}, { once: true });
+requestAnimationFrame((t) => {
+  lastTime = t;
+  requestAnimationFrame(loop);
+});
 
-updateProfileUI();
-initSnow();
-updateHUD();
-requestAnimationFrame((t) => { lastTime = t; loop(t); });
-window.addEventListener('resize', () => { initSnow(); });
 </script>
 </body>
 </html>
